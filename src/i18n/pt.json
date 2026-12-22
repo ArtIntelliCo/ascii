@@ -32,6 +32,7 @@
   },
   "greeting": {
     "tree": "Feliz Natal e Feliz Ano Novo!",
+    "santa": "Ho ho ho!",
     "flower": "É para ti!",
     "aurora": "Pede um desejo",
     "fireworks": "Viva! Vamos festejar!",
@@ -44,6 +45,7 @@
   },
   "sceneAlt": {
     "tree": "Uma árvore de Natal em ASCII a rodar, com fitas douradas, bolas, luzes a piscar, uma estrela no topo e presentes por baixo",
+    "santa": "Um Pai Natal corado de barba branca ergue uma garrafa de refrigerante e pisca o olho, em baixo crianças abrem presentes",
     "flower": "Uma flor com pétalas escritas com palavras: abre-se, a câmara entra a voar e volta a sair",
     "aurora": "Aurora boreal sobre montanhas e um lago, com estrelas e o reflexo na água",
     "fireworks": "Fogo de artifício sobre uma cidade à noite junto a um rio",
@@ -70,6 +72,7 @@
   },
   "names": {
     "tree": "Árvore de Natal",
+    "santa": "Pai Natal de cartaz",
     "flower": "Flor de palavras",
     "aurora": "Aurora boreal",
     "fireworks": "Fogo de artifício",

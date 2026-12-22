@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { encodeCard } from '../src/card/link';
 
-const names = ['tree', 'flower', 'aurora', 'fireworks', 'heart', 'cake', 'globe', 'balloons', 'space', 'rain'];
+const names = ['tree', 'santa', 'flower', 'aurora', 'fireworks', 'heart', 'cake', 'globe', 'balloons', 'space', 'rain'];
 
 test('галерея: все сцены, оживает одна, каждая открывается', async ({ page }) => {
   await page.goto('/ru/');
@@ -52,7 +52,7 @@ test('«Ещё одну» меняет сцену и сохраняет текс
   await page.fill('#text', 'Катя');
   await page.click('[data-look=dots]');
   await page.click('#next');
-  await expect(page).toHaveURL(/\/ru\/s\/flower\/$/);
+  await expect(page).toHaveURL(/\/ru\/s\/santa\/$/);
   await expect(page.locator('#text')).toHaveValue('Катя');
   await expect(page.locator('[data-look=dots]')).toHaveAttribute('aria-pressed', 'true');
 });

@@ -32,6 +32,7 @@
   },
   "greeting": {
     "tree": "Joyeux Noël et bonne année !",
+    "santa": "Ho ho ho !",
     "flower": "C’est pour toi !",
     "aurora": "Fais un vœu",
     "fireworks": "Hourra ! C’est la fête !",
@@ -44,6 +45,7 @@
   },
   "sceneAlt": {
     "tree": "Un sapin de Noël en ASCII qui tourne, avec guirlande, boules, lumières scintillantes, une étoile au sommet et des cadeaux au pied",
+    "santa": "Un Père Noël aux joues roses et à la barbe blanche lève une bouteille de soda et fait un clin d’œil, en bas des enfants ouvrent des cadeaux",
     "flower": "Une fleur aux pétales écrits avec des mots : elle s’ouvre, la caméra y entre puis en ressort",
     "aurora": "Une aurore boréale au-dessus des montagnes et d’un lac, avec des étoiles et leur reflet dans l’eau",
     "fireworks": "Un feu d’artifice au-dessus d’une ville la nuit, au bord d’un fleuve",
@@ -70,6 +72,7 @@
   },
   "names": {
     "tree": "Sapin de Noël",
+    "santa": "Père Noël d’affiche",
     "flower": "Fleur de mots",
     "aurora": "Aurore boréale",
     "fireworks": "Feu d’artifice",

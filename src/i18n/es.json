@@ -32,6 +32,7 @@
   },
   "greeting": {
     "tree": "¡Feliz Navidad y próspero Año Nuevo!",
+    "santa": "¡Jo, jo, jo!",
     "flower": "¡Es para ti!",
     "aurora": "Pide un deseo",
     "fireworks": "¡Hurra! ¡A celebrar!",
@@ -44,6 +45,7 @@
   },
   "sceneAlt": {
     "tree": "Un árbol de Navidad en ASCII que gira, con espumillón, bolas, luces parpadeantes, una estrella en la punta y regalos debajo",
+    "santa": "Un Papá Noel de mejillas sonrosadas y barba blanca levanta una botella de refresco y guiña un ojo, abajo unos niños abren regalos",
     "flower": "Una flor con pétalos escritos con palabras: se abre, la cámara entra volando y vuelve a salir",
     "aurora": "Aurora boreal sobre montañas y un lago, con estrellas y su reflejo en el agua",
     "fireworks": "Fuegos artificiales sobre una ciudad de noche junto a un río",
@@ -70,6 +72,7 @@
   },
   "names": {
     "tree": "Árbol de Navidad",
+    "santa": "Papá Noel de cartel",
     "flower": "Flor de palabras",
     "aurora": "Aurora boreal",
     "fireworks": "Fuegos artificiales",

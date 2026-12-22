@@ -32,6 +32,7 @@
   },
   "greeting": {
     "tree": "Frohe Weihnachten und ein gutes neues Jahr!",
+    "santa": "Ho ho ho!",
     "flower": "Für dich!",
     "aurora": "Wünsch dir was",
     "fireworks": "Hurra! Lass uns feiern!",
@@ -44,6 +45,7 @@
   },
   "sceneAlt": {
     "tree": "Ein sich drehender ASCII-Weihnachtsbaum mit Lametta, Kugeln, funkelnden Lichtern, einem Stern an der Spitze und Geschenken darunter",
+    "santa": "Ein rotwangiger Weihnachtsmann mit weißem Bart hebt eine Flasche Limonade und zwinkert, unten packen Kinder Geschenke aus",
     "flower": "Eine Blume mit Blütenblättern aus Worten: Sie öffnet sich, die Kamera fliegt hinein und wieder heraus",
     "aurora": "Polarlicht über Bergen und einem See, mit Sternen und Spiegelung im Wasser",
     "fireworks": "Feuerwerk über einer nächtlichen Stadt am Fluss",
@@ -70,6 +72,7 @@
   },
   "names": {
     "tree": "Weihnachtsbaum",
+    "santa": "Plakat-Weihnachtsmann",
     "flower": "Blume aus Worten",
     "aurora": "Polarlicht",
     "fireworks": "Feuerwerk",

@@ -2,6 +2,8 @@ import type { Specs } from '../card/call';
 import type { SceneDef } from '../engine/types';
 import tree from './tree.js';
 import treeSource from './tree.js?raw';
+import santa from './santa.js';
+import santaSource from './santa.js?raw';
 import flower from './flower.js';
 import flowerSource from './flower.js?raw';
 import aurora from './aurora.js';
@@ -24,6 +26,7 @@ import rainSource from './rain.js?raw';
 /** Порядок задаёт галерею и кнопку «ещё одну». */
 const all: [SceneDef, string][] = [
   [tree as SceneDef, treeSource],
+  [santa as SceneDef, santaSource],
   [flower as SceneDef, flowerSource],
   [aurora as SceneDef, auroraSource],
   [fireworks as SceneDef, fireworksSource],

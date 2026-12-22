@@ -32,6 +32,7 @@
   },
   "greeting": {
     "tree": "Buon Natale e felice anno nuovo!",
+    "santa": "Oh oh oh!",
     "flower": "È per te!",
     "aurora": "Esprimi un desiderio",
     "fireworks": "Evviva! Si festeggia!",
@@ -44,6 +45,7 @@
   },
   "sceneAlt": {
     "tree": "Un albero di Natale in ASCII che ruota, con festoni, palline, luci scintillanti, una stella in cima e regali sotto",
+    "santa": "Un Babbo Natale dalle guance rosse e la barba bianca alza una bottiglia di bibita e fa l’occhiolino, sotto i bambini aprono i regali",
     "flower": "Un fiore con i petali scritti a parole: si apre, la camera vola dentro e poi torna fuori",
     "aurora": "Aurora boreale sopra le montagne e un lago, con le stelle e il riflesso nell’acqua",
     "fireworks": "Fuochi d’artificio su una città di notte lungo un fiume",
@@ -70,6 +72,7 @@
   },
   "names": {
     "tree": "Albero di Natale",
+    "santa": "Babbo Natale da poster",
     "flower": "Fiore di parole",
     "aurora": "Aurora boreale",
     "fireworks": "Fuochi d’artificio",
