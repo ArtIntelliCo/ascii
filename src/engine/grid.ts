@@ -25,7 +25,7 @@ const INK: Record<string, number> = {
   '.': 0.12, ',': 0.12, "'": 0.12, '`': 0.1, ':': 0.22, '-': 0.24, '~': 0.3, '^': 0.3, '"': 0.25, '=': 0.42, '+': 0.42, '*': 0.5,
   '|': 0.4, '/': 0.4, '\\': 0.4, '(': 0.4, ')': 0.4, '!': 0.35, l: 0.45, r: 0.45, i: 0.45, o: 0.6, v: 0.55, x: 0.62, X: 0.75, '%': 0.85, '&': 0.9, '#': 0.95, '@': 1,
 };
-const UNDER = 0.62;
+const UNDER = 0.72;
 
 /** Сетка символов: в каждой ячейке остаётся ближайший к зрителю знак (больший z). */
 export class Grid {
@@ -55,6 +55,11 @@ export class Grid {
   private readonly size: number;
   /** Картинка из случайных точек: цвет под знаками усредняем по соседям, чтобы не рябил. */
   private soft = false;
+
+  /** Насколько близко к зрителю то, что сейчас видно в клетке. */
+  depth(col: number, row: number): number {
+    return col < 0 || row < 0 || col >= this.cols || row >= this.rows ? -Infinity : this.z[row * this.cols + col]!;
+  }
 
   clear(): void { this.z.fill(-Infinity); }
 
@@ -90,7 +95,8 @@ export class Grid {
     }
   }
 
-  flush(out: Batch): void {
+  /** Отдаёт кадр: слой цвета и знаки. signs = false — только цвет: знаки сцена рисует сама. */
+  flush(out: Batch, signs = true): void {
     const { under } = this;
     under.fill(0);
     out.backdrop = { cols: this.cols, rows: this.rows, cellW: this.cellW, cellH: this.cellH, data: under };
@@ -100,7 +106,7 @@ export class Grid {
       const c = this.color[i]!, k = (this.soft ? Math.max(0.3, INK[this.ch[i]!] ?? 0.65) : INK[this.ch[i]!] ?? 0.65) * UNDER;
       for (let j = 0; j < 3; j++) under[i * 4 + j] = Math.min(1, Math.max(0, c[j]!)) * k * 255;
       under[i * 4 + 3] = k * 255;
-      out.push(lookChar(this.look, this.ch[i]!, c, col, row), (col + 0.5) * this.cellW, (row + 0.5) * this.cellH, this.size, c, 1, this.glow[i]!);
+      if (signs) out.push(lookChar(this.look, this.ch[i]!, c, col, row), (col + 0.5) * this.cellW, (row + 0.5) * this.cellH, this.size, c, 1, this.glow[i]!);
     }
     if (this.soft) this.blur();
   }

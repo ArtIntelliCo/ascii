@@ -85,6 +85,10 @@ export const fine = (v, k) => ({ ...v, cell: Math.max(4.2, v.cell * k) });
 /** Puts a character into the grid cell under a screen point. */
 export const plot = (grid, x, y, z, ch, c, glow = 0) => grid.put(Math.floor(x / grid.cellW), Math.floor(y / grid.cellH), z, ch, c, glow);
 
+/** Fills one cell with solid daylight colour: the brighter it is, the denser the character. */
+export const paint = (grid, col, row, z, c, glow = 0) =>
+  grid.put(col, row, z, '+oxX%&#@'[Math.min(7, Math.floor(clamp(c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15) * 8))], c, glow);
+
 /** Paints one cell of the sky: every cell gets some colour, brighter ones a denser character. */
 export const paintSky = (grid, col, row, z, c, light, glow = 0) =>
   grid.put(col, row, z, '.:-~=+*oxX%'[Math.min(10, Math.floor(clamp(light) * 11))], lit(c, 0.35 + light), glow);

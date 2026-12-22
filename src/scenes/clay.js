@@ -100,7 +100,7 @@ export function sculpt(grid, parts, cx, cy, size, t, rimColor = [0, 0.6, 0.4]) {
       }
       keep = (1 - 0.6 * shadow) * (1 - 0.5 * Math.min(1, fold * 1.6));
     }
-    const c = lit(p.fur ? blend(p.under ?? [0.5, 0.56, 0.54], paint, clamp(light * 1.4)) : paint, 0.12 + light, Math.max(0, light - 0.92) * 0.9);
+    const c = lit(p.fur ? blend(p.under ?? [0.56, 0.49, 0.4], paint, clamp(light * 1.4)) : paint, 0.12 + light, Math.max(0, light - 0.92) * 0.9);
     const at = Math.min(10, Math.floor(k * 11));
     grid.put(col, row, here, RAMP[at && Math.max(1, Math.round(at * (0.35 + 0.65 * keep)))],
       [clamp(c[0] + rim * rimColor[0]) * keep, clamp(c[1] + rim * rimColor[1]) * keep, clamp(c[2] + rim * rimColor[2]) * Math.min(1, keep * 1.08)], p.glow ?? (p.fur ? 0.1 : k * 0.12));

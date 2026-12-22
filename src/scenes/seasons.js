@@ -2,13 +2,15 @@
 
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
-import { TAU, clamp, mix, smooth, lit, blend, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine, paintSky, clouds } from './kit';
+import { TAU, clamp, mix, smooth, lit, blend, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine, paint, noise, clouds } from './kit';
 
 const SEASON = 5; // seconds
 //            spring                summer                autumn                winter
 const LEAF = [[[1, 0.66, 0.8], [1, 0.85, 0.92]], [[0.2, 0.72, 0.25], [0.5, 0.92, 0.35]], [[1, 0.5, 0.14], [1, 0.78, 0.22]], [[0.85, 0.92, 1], [1, 1, 1]]];
-const SKY = [[0.42, 0.5, 0.85], [0.16, 0.46, 0.9], [0.62, 0.34, 0.3], [0.2, 0.26, 0.46]];
-const GRASS = [[0.35, 0.72, 0.35], [0.22, 0.62, 0.22], [0.66, 0.42, 0.16], [0.82, 0.88, 1]];
+const SKY = [[0.4, 0.68, 1], [0.12, 0.5, 0.96], [0.5, 0.62, 0.86], [0.5, 0.6, 0.8]];
+const HAZE = [[1, 0.88, 0.92], [0.72, 0.92, 1], [1, 0.8, 0.5], [0.84, 0.89, 0.97]];
+const WOODS = [[0.42, 0.66, 0.5], [0.16, 0.46, 0.36], [0.72, 0.38, 0.2], [0.5, 0.57, 0.7]];
+const GRASS = [[0.5, 0.82, 0.32], [0.36, 0.72, 0.18], [0.86, 0.6, 0.2], [0.82, 0.88, 1]];
 
 function growTree() {
   const rnd = mulberry(8), wood = [], leaves = [];
@@ -19,9 +21,9 @@ function growTree() {
       const w = thick * (1 - (i / steps) * 0.4) + (depth === 5 ? 0.05 * Math.max(0, 1 - i / 14) ** 2 : 0);
       for (let q = -w; q <= w; q += 0.009) wood.push({ x: x + q, y, z: z + Math.sqrt(Math.max(0, w * w - q * q)), side: q / (w || 1), top: a < 0.9 || a > 2.2 ? 1 : 0, born: (5 - depth) * 0.3 + (i / steps) * 0.35, rnd: rnd() });
     }
-    if (depth < 3) for (let k = 0; k < 26; k++) {
-      const th = rnd() * TAU, up = 2 * rnd() - 1, s = Math.sqrt(1 - up * up), r = 0.17 * Math.cbrt(rnd());
-      leaves.push({ x: x + Math.cos(th) * s * r, y: y + up * r * 0.8, z: z + Math.sin(th) * s * r, light: 0.5 + 0.35 * up - 0.2 * Math.cos(th) * s, rnd: rnd(), turn: rnd() });
+    if (depth < 3) for (let k = 0; k < 60; k++) {
+      const th = rnd() * TAU, up = 2 * rnd() - 1, s = Math.sqrt(1 - up * up), r = 0.2 * Math.cbrt(rnd());
+      leaves.push({ x: x + Math.cos(th) * s * r, y: y + up * r * 0.8, z: z + Math.sin(th) * s * r, light: 0.42 + 0.42 * up - 0.24 * Math.cos(th) * s, rnd: rnd(), turn: rnd() });
     }
     if (depth) { const n = depth > 3 ? 3 : 2; for (let k = 0; k < n; k++) branch(x, y, z, a + (k - (n - 1) / 2) * (0.62 + 0.2 * rnd()), length * (0.68 + 0.14 * rnd()), thick * 0.56, depth - 1); }
   };
@@ -57,20 +59,26 @@ export default {
         const size = Math.min(v.width * 0.62, v.height * 0.5), cx = v.width / 2, cy = v.height * 0.5, ground = cy + size * 0.7, fade = smooth(-0.8, 1.4, t);
         /** How much of a season there is right now, 0..1. */
         const share = (s) => (s === now ? 1 - change : 0) + (s === next ? change : 0);
-        const sky = blend(SKY[now], SKY[next], change), grass = blend(GRASS[now], GRASS[next], change);
+        const sky = blend(SKY[now], SKY[next], change), grass = blend(GRASS[now], GRASS[next], change), haze = blend(HAZE[now], HAZE[next], change), woods = blend(WOODS[now], WOODS[next], change);
         const sunny = 1 - share(3) * 0.75, sx = cx + size * (0.6 - 0.2 * ((year % 4) / 4)), sy = Math.max(size * 0.2, cy - size * (0.88 - 0.05 * Math.cos((year % 4) * (TAU / 4)))), sr = size * 0.13;
 
         for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
           const x = (col + 0.5) * cellW, y = (row + 0.5) * cellH, n = hash2(col, row), hill = ground - size * 0.09 * Math.cos((x - cx) / size / 1.1);
           if (y > hill) {
-            const deep = (y - hill) / size, shadow = 1 - 0.45 * Math.exp(-(((x - cx) / size / 0.55) ** 2) - ((deep - 0.08) / 0.1) ** 2);
-            const flower = n > 0.975 && share(0) + share(1) * 0.5 > hash2(row, col);
-            grid.put(col, row, -5, flower ? '*' : share(3) > n ? '.' : n > 0.6 ? '"' : n > 0.3 ? ',' : '~', lit(flower ? LEAF[0][1] : grass, (1.15 - deep * 0.6) * shadow * fade * (0.75 + 0.35 * n)));
+            // Sunlight falls through the leaves in patches; under the tree it is shady.
+            const deep = (y - hill) / size, shadow = Math.exp(-(((x - cx - size * 0.12) / size / 0.62) ** 2) - ((deep - 0.13) / 0.13) ** 2) * (0.85 - 0.45 * share(3));
+            const patch = smooth(0.35, 0.65, clouds(hash2, x / 60 + 0.06 * Math.sin(t * 0.7), y / 24)), dapple = smooth(0.55, 0.7, noise(hash2, x / 17 + 0.3 * Math.sin(t * 0.7), y / 10));
+            const flower = n > 0.965 && share(0) + share(1) * 0.5 > hash2(row, col), fallen = n > 0.8 && share(2) * Math.exp(-(((x - cx) / size / 0.8) ** 2)) > hash2(row, col);
+            const c = flower ? LEAF[0][1] : fallen ? LEAF[2][0] : grass;
+            paint(grid, col, row, -5, lit(c, (0.55 + 0.4 * patch + 0.2 * share(3)) * (0.8 + 0.3 * n) * (1 - shadow * (1 - 0.6 * dapple)) * (1 - 0.22 * deep) * fade));
             continue;
           }
           const d = Math.hypot(x - sx, y - sy) / sr, cloud = smooth(0.48, 0.75, clouds(hash2, x / 110 + t * 0.06, y / 42)), glow = Math.exp(-Math.max(0, d - 1) * 0.7) * sunny;
-          if (d < 1 && sunny > 0.4) { grid.put(col, row, -8, '@', lit([1, 0.88, 0.5], fade * sunny), 0.6 * sunny); continue; }
-          paintSky(grid, col, row, -9, blend(blend(sky, [1, 1, 1], cloud * 0.6), [1, 0.8, 0.45], glow * 0.6), (0.16 + 0.26 * (y / ground) + 0.36 * cloud + 0.4 * glow) * fade);
+          if (d < 1 && sunny > 0.4) { grid.put(col, row, -8, '@', lit([1, 0.95, 0.72], fade), 0.5 * sunny * fade); continue; }
+          const up = clamp(y / ground), far = ground - size * (0.2 + 0.16 * noise(hash2, x / 60, 2) + 0.05 * noise(hash2, x / 11, 7));
+          const air = blend(sky, haze, up ** 1.4), lightness = 1.15 - 0.2 * smooth(0.45, 0.75, clouds(hash2, x / 110 + t * 0.06, y / 42 + 0.2));
+          const c = y > far ? blend(lit(woods, 0.75 + 0.5 * noise(hash2, x / 8, y / 6)), haze, 0.25 + 0.3 * smooth(far, ground, y)) : blend(blend(air, lit([1, 0.99, 0.97], lightness), cloud * 0.85), [1, 0.93, 0.68], glow * 0.6);
+          paint(grid, col, row, -9, lit(c, fade), glow * 0.12 * fade);
         }
 
         const sway = (p) => (0.006 + 0.01 * share(2)) * Math.sin(t * 1.5 + p.x * 3) * (p.y + 0.72);
@@ -87,7 +95,7 @@ export default {
           const turned = part > 0.72 + 0.26 * p.turn, s = turned ? next : now;
           if (t < 1.5 + p.rnd * 1.6 || (s === 3 && p.rnd > 0.16)) { if (s === 3 && now === 2 && i % 9 === 0) falling.push(p); return; }
           const [x, y, z] = at(p, 0.005 * Math.sin(t * 2.4 + i));
-          plot(grid, x, y, z + 0.05, s === 3 ? '*' : s === 0 ? '&%*@'[i % 4] : '#%&@'[i % 4], lit(blend(LEAF[s][0], LEAF[s][1], p.rnd), clamp(p.light + 0.3 + 0.12 * z)), 0.05);
+          plot(grid, x, y, z + 0.05, s === 3 ? '*' : s === 0 ? '&%*@'[i % 4] : '#%&@'[i % 4], lit(blend(LEAF[s][0], LEAF[s][1], p.rnd), clamp(p.light + 0.3 + 0.16 * z + 0.12 * p.rnd)), 0.05);
           if (s === 2 && i % 23 === 0) falling.push(p);
         });
         for (const p of falling) { // leaves drift down

@@ -45,3 +45,30 @@ test('слой цвета темнеет под надписью вместе с
   const box = (text: string) => { const b = new Batch(); scenes.heart!.create({ text }, { width: 600, height: 600, cell: 8 }).draw(20, b); return at(b, 300, 312)[0]!; };
   expect(box('Ж')).toBeLessThan(box('') * 0.6);
 });
+
+const frame = (name: string, t: number, params = {}) => { const b = new Batch(); scenes[name]!.create({ text: '', ...params }, { width: 390, height: 640, cell: 7 }).draw(t, b); return b; };
+/** Доля закрашенных клеток и средняя яркость слоя цвета. */
+const cover = (b: Batch) => {
+  const d = b.backdrop!, n = d.cols * d.rows; let full = 0, light = 0;
+  for (let i = 0; i < n; i++) { if (d.data[i * 4 + 3]! > 30) full++; light += (d.data[i * 4]! + d.data[i * 4 + 1]! + d.data[i * 4 + 2]!) / 3; }
+  return { full: full / n, light: light / n };
+};
+
+test.each([['sakura', 6], ['seasons', 8]])('дневная сцена %s залита цветом до краёв и светлая', (name, t) => {
+  const { full, light } = cover(frame(name as string, t as number));
+  expect(full).toBeGreaterThan(0.97);
+  expect(light).toBeGreaterThan(55);
+});
+
+test('в сакуре день сменяется закатом: синего меньше, чем красного', () => {
+  const sky = (t: number) => { const d = frame('sakura', t).backdrop!, i = (Math.floor(d.rows * 0.42) * d.cols + d.cols - 3) * 4; return d.data[i]! - d.data[i + 2]!; };
+  expect(sky(6)).toBeLessThan(0);
+  expect(sky(18)).toBeGreaterThan(0);
+});
+
+test('у цветка из слов плотные лепестки: под буквами есть цвет, а дальние буквы закрыты', () => {
+  const b = frame('flower', 14.5, { text: 'Катя' });
+  expect(cover(b).full).toBeGreaterThan(0.12);
+  let hidden = 0; for (let i = 0; i < b.count; i++) if (b.alpha[i]! < 0.3) hidden++;
+  expect(hidden).toBeGreaterThan(b.count * 0.15);
+});

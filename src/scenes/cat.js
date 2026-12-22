@@ -80,7 +80,7 @@ export default {
       resize,
       draw(t, out) {
         grid.clear();
-        const size = Math.min(v.width * 0.6, v.height * 0.46), cx = v.width / 2, cy = v.height * 0.5, { cellW, cellH } = grid;
+        const size = Math.min(v.width * 0.68, v.height * 0.5), cx = v.width / 2, cy = v.height * 0.47, { cellW, cellH } = grid;
         // The window: night sky, a moon, a frame and a sill.
         const w = size * 0.98, top = cy - size * 1.02, sill = cy + size * 0.98, mx = cx - size * 0.62, my = cy - size * 0.62, r = size * 0.2;
         const fade = smooth(-0.6, 1.2, t);

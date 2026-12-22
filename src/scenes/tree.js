@@ -5,7 +5,7 @@
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
 import { LOOKS } from '../engine/types';
-import { placeGreeting, drawGreeting, fine } from './kit';
+import { placeGreeting, drawGreeting, fine, noise, blend, smooth, paintSky } from './kit';
 
 /** @typedef {import('../engine/types').RGB} RGB */
 /** @typedef {import('../engine/types').Viewport} Viewport */
@@ -34,7 +34,6 @@ const RED = shades([96, 14, 16], [255, 98, 88]);
 const BLUE = shades([22, 40, 128], [125, 165, 255]);
 const BROWN = shades([56, 32, 16], [142, 94, 54]);
 const PURPLE = shades([64, 26, 104], [205, 140, 255]);
-const GROUND = shades([24, 29, 40], [58, 66, 86]);
 const WARM = shades([120, 92, 40], [255, 246, 205]);
 const BULBS = [shades([130, 28, 28], [255, 124, 112]), shades([28, 108, 40], [160, 255, 150]),
   shades([40, 60, 150], [145, 185, 255]), shades([128, 38, 100], [255, 145, 222])];
@@ -45,7 +44,7 @@ const shade = (/** @type {RGB[]} */ color, /** @type {number} */ light) => color
 const BOTTOM = 0.13, TOP = 1, RADIUS = 0.44;
 const CORE = 0, NEEDLE = 1, FROST = 2, TINSEL_BIT = 3, BAUBLE = 4, LIGHT = 5, TRUNK = 6, BOX = 7, RIBBON = 8;
 /** Decorations sit slightly in front of the branches, the dark core slightly behind them. */
-const LIFT = [-0.03, 0, 0.005, 0.012, 0.02, 0.03, 0, 0, 0.004];
+const LIFT = [-0.03, 0, 0.005, 0.035, 0.05, 0.03, 0, 0, 0.004];
 
 /** Radius of the crown at height y. */
 const crown = (/** @type {number} */ y) => {
@@ -75,27 +74,27 @@ function plantTree() {
   }
 
   // Branches: tiers of drooping twigs, longer and denser at the bottom.
-  const TIERS = 26;
+  const TIERS = 15;
   for (let tier = 0; tier < TIERS; tier++) {
     const base = BOTTOM + 0.02 + (TOP - BOTTOM - 0.08) * (tier / (TIERS - 1));
     const up = (base - BOTTOM) / (TOP - BOTTOM), twigs = Math.round(6 + 12 * (1 - up)), droop = 0.04 + 0.05 * (1 - up);
     for (let b = 0; b < twigs; b++) {
       const a = (TAU * (b + 0.5 * rnd())) / twigs + tier * 0.77;
       const length = (crown(base) + 0.035 * (1 - up)) * (0.85 + 0.23 * rnd());
-      const needles = Math.max(8, Math.round(length * 190));
+      const needles = Math.max(8, Math.round(length * 330));
       for (let i = 0; i < needles; i++) {
         const s = (i + rnd()) / needles, spread = 0.01 + 0.028 * s, frosty = s > 0.55 && rnd() < 0.06 * s;
         const y = base + 0.018 * s - droop * s * s + gauss() * spread * 0.55;
         add(Math.cos(a) * length * s + gauss() * spread, y, Math.sin(a) * length * s + gauss() * spread,
-          [Math.cos(a), 0.45 - 0.5 * s, Math.sin(a)], growAt(y), frosty ? FROST : NEEDLE, frosty ? SNOW : GREEN);
+          [Math.cos(a) * (0.3 + s), 0.9 - 0.7 * s, Math.sin(a) * (0.3 + s)], growAt(y), frosty ? FROST : NEEDLE, frosty ? SNOW : GREEN);
       }
     }
   }
   // Needles over the whole surface: one solid tree rather than separate twigs.
   for (let i = 0; i < 9000; i++) {
     const y = height() * 0.985, tier = Math.abs(((y - BOTTOM) / (TOP - BOTTOM)) * TIERS) % 1, a = rnd() * TAU;
-    const r = crown(y) * (0.84 + 0.16 * tier) * (0.9 + 0.12 * rnd()), frosty = tier > 0.8 && rnd() < 0.05;
-    add(Math.cos(a) * r, y, Math.sin(a) * r, [Math.cos(a), 0.45, Math.sin(a)], growAt(y), frosty ? FROST : NEEDLE, frosty ? SNOW : GREEN);
+    const r = crown(y) * (1.02 - 0.24 * tier) * (0.9 + 0.12 * rnd()), frosty = tier < 0.2 && rnd() < 0.05;
+    add(Math.cos(a) * r, y, Math.sin(a) * r, [Math.cos(a), 1 - 1.5 * tier, Math.sin(a)], growAt(y), frosty ? FROST : NEEDLE, frosty ? SNOW : GREEN);
   }
   for (let i = 0; i < 70; i++) {
     const y = TOP - 0.07 + 0.08 * rnd(), a = rnd() * TAU, r = 0.012 * rnd();
@@ -106,24 +105,25 @@ function plantTree() {
     add(Math.cos(a) * 0.045, 0.005 + (BOTTOM + 0.02) * rnd(), Math.sin(a) * 0.045, [Math.cos(a), 0, Math.sin(a)], 0.1 + 0.2 * rnd(), TRUNK, BROWN);
   }
 
-  // Tinsel: a golden spiral that sags between the points where it is pinned.
+  // Tinsel: a wide golden ribbon that sags between the points where it is pinned.
   const HANG = TAU / 5.5;
-  for (let i = 0; i < 2400; i++) {
-    const s = i / 2400, turn = TAU * 4.6 * s, a = turn + gauss() * 0.01;
+  for (let i = 0; i < 9000; i++) {
+    const s = i / 9000, turn = TAU * 4 * s, a = turn + gauss() * 0.01;
     const pinned = BOTTOM + 0.07 + Math.pow(s, 1.35) * (TOP - BOTTOM - 0.2), up = (pinned - BOTTOM) / (TOP - BOTTOM);
     const y = pinned - 0.04 * (1 - up * 0.6) * Math.sin(((turn % HANG) / HANG) * Math.PI), r = crown(y) * 1.02 + 0.006;
-    add(Math.cos(a) * r, y + gauss() * 0.004, Math.sin(a) * r, [Math.cos(a), 0.2, Math.sin(a)],
+    const across = 2 * rnd() - 1;
+    add(Math.cos(a) * r, y + across * (0.011 + 0.006 * (1 - up)), Math.sin(a) * r, [Math.cos(a), 0.2 + across * 0.6, Math.sin(a)],
       TINSEL[0] + (TINSEL[1] - TINSEL[0]) * s, TINSEL_BIT, GOLD, rnd() * TAU);
   }
 
   // Baubles: small spheres.
   for (let k = 0; k < 34; k++) {
     const up = 0.05 + 0.8 * (1 - Math.sqrt(rnd())), y = BOTTOM + (TOP - BOTTOM) * up, a = k * 2.39996 + rnd() * 0.4;
-    const size = 0.026 + 0.018 * (1 - up), r = crown(y) * 0.98, born = BAUBLES[0] + (BAUBLES[1] - BAUBLES[0]) * rnd();
-    for (let q = 0; q < 46; q++) {
-      const ny = 1 - (2 * (q + 0.5)) / 46, ring = Math.sqrt(1 - ny * ny), th = q * 2.39996;
+    const size = 0.03 + 0.016 * (1 - up), r = crown(y) * 0.98, born = BAUBLES[0] + (BAUBLES[1] - BAUBLES[0]) * rnd();
+    for (let q = 0; q < 150; q++) {
+      const ny = 1 - (2 * (q + 0.5)) / 150, ring = Math.sqrt(1 - ny * ny), th = q * 2.39996;
       const nx = Math.cos(th) * ring, nz = Math.sin(th) * ring;
-      add(Math.cos(a) * r + nx * size, y + (ny - 0.6) * size, Math.sin(a) * r + nz * size, [nx, ny, nz], born, BAUBLE, k % 3 === 2 ? GOLD : RED);
+      add(Math.cos(a) * r + nx * size, y + (ny - 0.6) * size, Math.sin(a) * r + nz * size, [nx, ny, nz], born, BAUBLE, [RED, RED, GOLD, RED, BLUE][k % 5]);
     }
   }
 
@@ -175,13 +175,13 @@ function look(p, t, lit, front) {
     case CORE: return [pick(r, '..:-'), shade(INNER, 0.2 + 0.5 * r), 0];
     case NEEDLE: {
       if (age < 0.25) return [pick(r, '*+'), shade(SNOW, 1 - age), 0]; // a new branch flashes white
-      const b = 0.3 + 0.55 * lit + 0.18 * front + 0.25 * (r - 0.5);
+      const b = 0.16 + 0.75 * lit + 0.2 * front + 0.25 * (r - 0.5);
       return [pick(clamp(b * 0.75 + r * 0.4), RAMP), shade(GREEN, b), 0];
     }
     case FROST: return [pick(r, '**+.'), shade(SNOW, 0.45 + 0.55 * lit), 0];
     case TINSEL_BIT:
       if (age < 0.16) return ['*', SNOW[7], 1];
-      return [pick(r, '~~==-'), shade(GOLD, 0.3 + 0.6 * lit + 0.18 * Math.sin(t * 5 + p.phase)), 0];
+      return [pick(r, '%#&%X'), shade(GOLD, 0.4 + 0.6 * lit + 0.12 * Math.sin(t * 5 + p.phase)), 0];
     case BAUBLE: {
       if (age < 0.12) return ['@', SNOW[7], 1];
       if (lit > 0.94) return ['o', SNOW[7], 0];
@@ -250,9 +250,10 @@ export default {
     const drawGround = () => {
       const horizon = Math.max(0, Math.floor((floor - 0.13 * scale) / grid.cellH));
       for (let row = horizon; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
-        const near = (row - horizon) / Math.max(1, grid.rows - horizon), v = hash2(col, row);
-        if (v > 0.27 + 0.08 * near) continue;
-        grid.put(col, row, -1e8, v < 0.2 + 0.08 * near ? '-' : '.', GROUND[Math.min(7, 2 + Math.round(near * 3))], 0);
+        // Snowdrifts: light from the tree near it, blue shadow far away.
+        const near = (row - horizon) / Math.max(1, grid.rows - horizon), x = (col + 0.5) * grid.cellW, y = (row + 0.5) * grid.cellH;
+        const drift = noise(hash2, x / 70, y / 16) * 0.6 + noise(hash2, x / 19, y / 6) * 0.4, warm = Math.exp(-(((x - centre) / scale / 0.62) ** 2) - ((y - floor) / scale / 0.16) ** 2);
+        paintSky(grid, col, row, -1e8, blend([0.42, 0.52, 0.8], [1, 0.85, 0.6], warm * 0.7), (0.1 + 0.3 * drift + 0.3 * warm) * (0.5 + 0.5 * smooth(0, 0.12, near)) * (1 - 0.5 * near));
       }
     };
 
