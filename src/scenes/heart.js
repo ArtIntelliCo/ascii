@@ -4,7 +4,7 @@
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
 import { graphemes } from '../card/text';
-import { clamp, mix, smooth, lit, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, plot } from './kit';
+import { clamp, mix, smooth, lit, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, plot, fine } from './kit';
 
 const inside = (x, y) => x * x * y * y * y - (x * x + y * y - 1) ** 3;
 /** Two quick beats, then a pause. */
@@ -22,7 +22,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.8), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.02);
     };
     resize(viewport);
@@ -41,7 +41,7 @@ export default {
           // The heart fills up from the bottom, with a ragged edge.
           if ((y + 1.1) / 2.4 > smooth(0, 3.2, t) * 1.15 - 0.12 * hash2(col, row)) continue;
           const depth = Math.min(1, Math.cbrt(f)), slope = 1 - depth;
-          const light = clamp(0.5 + 0.5 * depth + 0.4 * slope * (-x * 0.7 + y * 0.6) + 0.22 * Math.sin(sway * 2 + x) + 0.16 * pulse);
+          const light = clamp(0.22 + 0.72 * depth + 0.62 * slope * (-x * 0.7 + y * 0.6) + 0.22 * Math.sin(sway * 2 + x) + 0.16 * pulse);
           const shine = Math.exp(-((x + 0.48 - sway * 0.5) ** 2 + (y - 0.62) ** 2) / 0.045);
           // Words run along the rows and slowly drift.
           const ch = words[(((col + row * 5 + Math.floor(t * 2.5) * (row % 2 ? 1 : -1)) % words.length) + words.length) % words.length];

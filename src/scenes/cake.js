@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
-import { TAU, clamp, smooth, lit, blend, COLORS, TEXT, LOOK, placeGreeting, drawGreeting, orbit, plot } from './kit';
+import { TAU, clamp, smooth, lit, blend, COLORS, TEXT, LOOK, placeGreeting, drawGreeting, orbit, plot, fine } from './kit';
 
 const CREAM = [1, 0.93, 0.82], CHOCOLATE = [0.72, 0.4, 0.22], BERRY = [1, 0.3, 0.42], PLATE = [0.6, 0.68, 0.82];
 const PINK = [1, 0.5, 0.66], MINT = [0.45, 0.9, 0.78];
@@ -64,7 +64,7 @@ export default {
     let v, grid, greeting, blown = -Infinity;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.62), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.16);
     };
     resize(viewport);
@@ -122,6 +122,7 @@ export default {
 
         confetti(t - 5.6, w / 2, h * 0.42, Math.min(w, h) * 0.75);
         confetti(out0, w / 2, h * 0.3, Math.min(w, h) * 0.75);
+        grid.mend();
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 5.8, fly: 1.5, from: (i, n) => ({ x: w * (0.1 + 0.8 * hash2(i, n)), y: h * 0.15 * hash2(n, i) }) });
       },

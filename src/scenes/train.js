@@ -3,7 +3,7 @@
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
 import { clay, sculpt } from './clay';
-import { TAU, clamp, smooth, lit, blend, noise, TEXT, LOOK, placeGreeting, drawGreeting, plot } from './kit';
+import { TAU, clamp, smooth, lit, blend, noise, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine } from './kit';
 
 const GREEN = [0.12, 0.52, 0.34], RED = [0.9, 0.18, 0.16], GOLD = [1, 0.76, 0.3], IRON = [0.32, 0.36, 0.44], LIT = [1, 0.84, 0.45], SNOW = [0.8, 0.88, 1];
 const RAIL = -0.42, FUNNEL = { x: 0.52, y: 0.4 };
@@ -45,7 +45,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.5, v.cell * 0.74) }, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.56), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.45);
     };
     resize(viewport);

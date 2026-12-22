@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
-import { TAU, clamp, smooth, lit, COLORS, TEXT, LOOK, placeGreeting, drawGreeting, plot } from './kit';
+import { TAU, clamp, smooth, lit, COLORS, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine } from './kit';
 
 const PALETTE = Object.values(COLORS), EVERY = 0.62, RISE = 0.9, LIFE = 2.9, GREETING = 6.2;
 
@@ -16,7 +16,7 @@ export default {
     let v, grid, greeting, shore;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.66), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 'below');
       shore = Math.floor(Math.min(v.height * 0.84, greeting.stage.h) / grid.cellH);
     };

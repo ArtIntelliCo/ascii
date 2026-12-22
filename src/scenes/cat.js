@@ -3,7 +3,7 @@
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
 import { clay, sculpt } from './clay';
-import { TAU, clamp, mix, smooth, lit, blend, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, plot } from './kit';
+import { TAU, clamp, mix, smooth, lit, blend, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, plot, fine } from './kit';
 
 const GINGER = { fur: 1, under: [0.42, 0.17, 0.06] }, WHITE = { fur: 1 }, FLAT = { flat: 1 };
 const COAT = [1, 0.6, 0.22], STRIPE = [0.74, 0.32, 0.1], CHEST = [1, 0.95, 0.86], PINK = [1, 0.55, 0.55], EYE = [0.55, 0.95, 0.4], BLACK = [0.05, 0.05, 0.06];
@@ -12,9 +12,9 @@ function pose(t, heart) {
   const { parts, ball, limb, place } = clay(), up = (1 - smooth(0.2, 1.8, t)) * -2, breath = 0.012 * Math.sin(t * 1.6);
   // Tail: a chain that sways, the tip more than the root.
   let x = 0.36, y = -0.86, a = 0.15;
-  for (let i = 0; i < 20; i++) {
-    ball(x, y + up, -0.05, 0.085 - i * 0.0016, 0.085 - i * 0.0016, i % 5 > 2 ? STRIPE : i > 17 ? CHEST : COAT, 0, 0.08, GINGER);
-    a += 0.1 + 0.035 * Math.sin(t * 1.4 - i * 0.22); x += Math.cos(a) * 0.055; y += Math.sin(a) * 0.055;
+  for (let i = 0; i < 20; i += 0.25) {
+    ball(x, y + up, -0.05, 0.085 - i * 0.0016, 0.085 - i * 0.0016, i % 5 > 3 ? STRIPE : i > 17 ? CHEST : COAT, 0, 0.08, GINGER);
+    a += (0.1 + 0.035 * Math.sin(t * 1.4 - i * 0.22)) / 4; x += Math.cos(a) * 0.01375; y += Math.sin(a) * 0.01375;
   }
   ball(0, -0.6 + up, 0, 0.4 + breath, 0.46 + breath, COAT, 0, 0.3, GINGER);
   ball(0, -0.46 + up, 0.2, 0.2, 0.32, CHEST, 0, 0.16, WHITE);
@@ -50,8 +50,8 @@ function pose(t, heart) {
   const grow = smooth(2.6, 3.8, t) * (1 + 0.07 * Math.sin(t * 5) ** 3), hy = -0.6 + 0.02 * Math.sin(t * 1.6);
   if (grow > 0.02) {
     const k = 0.24 * grow, g = { glow: 0.55 };
-    for (let i = 0; i <= 8; i++) for (const s of [-1, 1]) {
-      const q = i / 8, r = mix(0.52, 0.1, q) * k;
+    for (let i = 0; i <= 32; i++) for (const s of [-1, 1]) {
+      const q = i / 32, r = mix(0.52, 0.1, q) * k;
       ball(s * 0.42 * k * (1 - q) ** 0.8, hy + mix(0.35, -0.95, q) * k, 0.62, r, r, heart, 0, r, g);
     }
     ball(-0.45 * k, hy + 0.5 * k, 0.76, 0.13 * k, 0.09 * k, [1, 1, 1], 0.5, 0.02, FLAT);
@@ -71,7 +71,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.5, v.cell * 0.72) }, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.56), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.58);
     };
     resize(viewport);

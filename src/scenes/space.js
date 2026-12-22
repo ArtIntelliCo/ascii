@@ -3,7 +3,7 @@
 import { Grid, lookChar } from '../engine/grid';
 import { hash2 } from '../engine/random';
 import { graphemes } from '../card/text';
-import { TAU, clamp, mix, smooth, lit, blend, noise, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, orbit, plot } from './kit';
+import { TAU, clamp, mix, smooth, lit, blend, noise, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, orbit, plot, fine } from './kit';
 
 const RAMP = '.:-=+*oX%#@';
 
@@ -19,7 +19,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, look);
+      grid = new Grid(fine(v, 0.6), look);
       greeting = placeGreeting(String(params.text ?? ''), v, 0.19);
     };
     resize(viewport);

@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
-import { TAU, clamp, mix, smooth, lit, blend, noise, TEXT, LOOK, placeGreeting, drawGreeting, plot } from './kit';
+import { TAU, clamp, mix, smooth, lit, blend, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine, clouds } from './kit';
 
 const DUSK = [0.36, 0.24, 0.72], ROSE = [0.95, 0.4, 0.5], AMBER = [1, 0.7, 0.4], BARK = [0.42, 0.26, 0.24], PINKS = [[1, 0.62, 0.76], [1, 0.76, 0.85], [0.95, 0.45, 0.63], [1, 0.9, 0.94]];
 const CYCLE = 14;
@@ -39,7 +39,7 @@ export default {
     let v, grid, greeting, shore;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.8, v.cell * 0.78) }, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.62), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 'below');
       shore = Math.round((v.height * 0.62) / grid.cellH);
     };
@@ -60,9 +60,9 @@ export default {
             return [snow ? '%' : ':', snow ? lit([1, 0.82, 0.88], 0.8 - 0.25 * n) : lit([0.36, 0.26, 0.55], 0.75 - 0.2 * n), 0];
           }
           if (d < 1) return ['@', lit([1, 0.72, 0.42], 1, (1 - d) * 0.5), 0.5];
-          const cloud = smooth(0.55, 0.75, noise(hash2, x / 60 + t * 0.06, y / 13));
+          const cloud = smooth(0.46, 0.74, clouds(hash2, x / 120 + t * 0.03, y / 30));
           const c = blend(blend(DUSK, ROSE, clamp(up * 1.3)), AMBER, Math.max(cloud * 0.5, Math.exp(-(d - 1) * 0.9) * 0.8));
-          return [cloud > 0.4 ? '=' : n > 0.5 ? '~' : '-', lit(c, 0.7 + 0.35 * cloud + 0.35 * Math.exp(-(d - 1))), 0];
+          return [cloud > 0.6 ? '+' : cloud > 0.25 ? '=' : '~', lit(c, 0.7 + 0.35 * cloud + 0.35 * Math.exp(-(d - 1))), 0];
         };
         // The train: three carriages with lit windows.
         const length = short * 1.05, pass = (t + 1) % CYCLE, front = mix(-0.05, 1.05, (pass - 2) / 7) * (v.width + length), deck = 5;
@@ -107,6 +107,7 @@ export default {
           const x = ((hash2(i, 3) + q * 0.5 + 0.1 * gust * q) % 1) * v.width + Math.sin(t * 1.4 + i) * 9, y = (q * 1.1 - 0.05) * v.height;
           if (t > 2 + hash2(i, 4) * 2) plot(grid, x, y, 40, Math.sin(t * 3 + i) > 0 ? ',' : '*', lit(PINKS[i % 4], 0.95));
         }
+        grid.mend();
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 4.6, span: 1.8, fly: 1.5, color: [1, 0.92, 0.94], from: (i, n) => ({ x: ox + left + (hash2(i, n) - 0.5) * k * 0.8, y: v.height * (0.15 + 0.25 * hash2(n, i)) }) });
       },

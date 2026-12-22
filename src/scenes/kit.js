@@ -46,10 +46,18 @@ export function placeGreeting(text, v, where = 0) {
 export function drawGreeting(out, greeting, t, { start, span = 1.6, fly = 0.7, color: c = [1, 0.96, 0.82], from }) {
   const { letters, size, cx, cy, width, height } = greeting, dark = letters.length ? smooth(start, start + span * 0.6 + 0.3, t) : 0;
   // The picture goes dim behind the words, softly towards the edges, so that they are easy to read.
+  const dim = (x, y) => {
+    const away = Math.hypot(Math.max(0, Math.abs(x - cx) - width / 2 - size * 0.2), Math.max(0, Math.abs(y - cy) - height / 2)) / size;
+    return away > 1.6 ? 1 : 1 - 0.76 * dark * (1 - smooth(0.1, 1.6, away));
+  };
+  const under = out.backdrop;
+  if (dark > 0 && under) for (let i = 0; i < under.cols * under.rows; i++) {
+    const keep = dim(((i % under.cols) + 0.5) * under.cellW, (Math.floor(i / under.cols) + 0.5) * under.cellH);
+    if (keep < 1) for (let j = 0; j < 4; j++) under.data[i * 4 + j] *= keep;
+  }
   if (dark > 0) for (let i = 0; i < out.count; i++) {
-    const away = Math.hypot(Math.max(0, Math.abs(out.x[i] - cx) - width / 2 - size * 0.2), Math.max(0, Math.abs(out.y[i] - cy) - height / 2)) / size;
-    if (away > 1.6) continue;
-    const keep = 1 - 0.76 * dark * (1 - smooth(0.1, 1.6, away));
+    const keep = dim(out.x[i], out.y[i]);
+    if (keep === 1) continue;
     out.alpha[i] *= keep; out.glow[i] *= keep * keep;
   }
   letters.forEach((l, i) => {
@@ -71,8 +79,18 @@ export function orbit({ angle, tilt, distance = 3.4, scale, x: cx, y: cy }) {
   };
 }
 
+/** A grid finer than the usual one: k is the size of its characters. */
+export const fine = (v, k) => ({ ...v, cell: Math.max(4.2, v.cell * k) });
+
 /** Puts a character into the grid cell under a screen point. */
 export const plot = (grid, x, y, z, ch, c, glow = 0) => grid.put(Math.floor(x / grid.cellW), Math.floor(y / grid.cellH), z, ch, c, glow);
+
+/** Paints one cell of the sky: every cell gets some colour, brighter ones a denser character. */
+export const paintSky = (grid, col, row, z, c, light, glow = 0) =>
+  grid.put(col, row, z, '.:-~=+*oxX%'[Math.min(10, Math.floor(clamp(light) * 11))], lit(c, 0.35 + light), glow);
+
+/** Soft clouds 0..1: three layers of noise. */
+export const clouds = (hash2, x, y) => noise(hash2, x, y) * 0.55 + noise(hash2, x * 2.1 + 7, y * 2.1 + 3) * 0.3 + noise(hash2, x * 4.3 + 1, y * 4.3 + 9) * 0.15;
 
 /** Smooth noise 0..1. */
 export function noise(hash2, x, y) {

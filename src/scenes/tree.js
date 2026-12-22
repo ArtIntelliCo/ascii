@@ -5,7 +5,7 @@
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
 import { LOOKS } from '../engine/types';
-import { placeGreeting, drawGreeting } from './kit';
+import { placeGreeting, drawGreeting, fine } from './kit';
 
 /** @typedef {import('../engine/types').RGB} RGB */
 /** @typedef {import('../engine/types').Viewport} Viewport */
@@ -238,7 +238,7 @@ export default {
 
     const resize = (/** @type {Viewport} */ v) => {
       view = v;
-      grid = new Grid(v, style);
+      grid = new Grid(fine(v, 0.66), style);
       greeting = placeGreeting(text, v, 0.27);
       scale = Math.min((v.height * 0.94) / 1.36, (v.width * 0.94) / 1.34);
       centre = v.width / 2;
@@ -307,6 +307,7 @@ export default {
         drawSnow(t);
         drawTree(t);
         drawStar(t);
+        grid.mend();
         grid.flush(out);
         // The greeting lights up letter by letter and then stays still.
         drawGreeting(out, greeting, t, { start: GREETING, span: 2.1, fly: 0.4, color: WARM[7] });

@@ -1,4 +1,4 @@
-import type { Batch } from './batch';
+import type { Backdrop, Batch } from './batch';
 import { ADVANCE } from './layout';
 import type { Viewport } from './types';
 
@@ -52,6 +52,14 @@ uniform sampler2D image;
 out vec4 o;
 void main() { o = vec4(texture(image, uv).rgb * 1.3, 0.); }`;
 
+const UNDER_FS = `#version 300 es
+precision mediump float;
+in vec2 uv;
+uniform sampler2D image;
+uniform vec2 scale;
+out vec4 o;
+void main() { o = texture(image, vec2(uv.x, 1. - uv.y) * scale); }`;
+
 const CELL = 64; // ячейка атласа, пиксели
 const FLOATS = 13;
 interface Target { texture: WebGLTexture; frame: WebGLFramebuffer; w: number; h: number }
@@ -74,6 +82,8 @@ export class Renderer {
   private sprites!: WebGLProgram;
   private blur!: WebGLProgram;
   private glow!: WebGLProgram;
+  private under!: WebGLProgram;
+  private underlay!: WebGLTexture;
   private spriteVao!: WebGLVertexArrayObject;
   private screenVao!: WebGLVertexArrayObject;
   private instances!: WebGLBuffer;
@@ -112,6 +122,14 @@ export class Renderer {
     this.fill(batch);
     this.upload(n);
 
+    const backdrop = (d: Backdrop) => {
+      gl.useProgram(this.under);
+      gl.bindVertexArray(this.screenVao);
+      gl.bindTexture(gl.TEXTURE_2D, this.underlay);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, d.cols, d.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, d.data);
+      gl.uniform2f(gl.getUniformLocation(this.under, 'scale'), this.view.width / (d.cols * d.cellW), this.view.height / (d.rows * d.cellH));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
     const spritesTo = (frame: WebGLFramebuffer | null, w: number, h: number, glowPass: boolean) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
       gl.viewport(0, 0, w, h);
@@ -119,6 +137,7 @@ export class Renderer {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      if (!glowPass && batch.backdrop) backdrop(batch.backdrop);
       gl.useProgram(this.sprites);
       gl.uniform2f(gl.getUniformLocation(this.sprites, 'view'), this.view.width, this.view.height);
       gl.uniform1f(gl.getUniformLocation(this.sprites, 'glowPass'), glowPass ? 1 : 0);
@@ -229,6 +248,8 @@ export class Renderer {
     this.sprites = program(SPRITES_VS, SPRITES_FS);
     this.blur = program(SCREEN_VS, BLUR_FS);
     this.glow = program(SCREEN_VS, GLOW_FS);
+    this.under = program(SCREEN_VS, UNDER_FS);
+    this.underlay = this.texture(gl.LINEAR);
     this.screenVao = gl.createVertexArray()!;
     this.spriteVao = gl.createVertexArray()!;
     gl.bindVertexArray(this.spriteVao);

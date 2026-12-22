@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
-import { TAU, clamp, mix, smooth, lit, TEXT, LOOK, placeGreeting, drawGreeting, orbit, plot } from './kit';
+import { TAU, clamp, mix, smooth, lit, TEXT, LOOK, placeGreeting, drawGreeting, orbit, plot, fine } from './kit';
 
 const WHITE = [0.92, 0.95, 1], WOOD = [0.62, 0.38, 0.2], GOLD = [1, 0.78, 0.35], GREEN = [0.25, 0.75, 0.4];
 const COAT = [0.95, 0.62, 0.2], TROUSERS = [0.25, 0.36, 0.85], DRESS = [0.35, 0.68, 1], RED = [1, 0.28, 0.3], SKIN = [1, 0.78, 0.62], HAIR = [0.45, 0.28, 0.16];
@@ -62,7 +62,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.62), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.3);
     };
     resize(viewport);
@@ -108,6 +108,7 @@ export default {
           const x = hash2(i, 60) * v.width, y = hash2(i, 61) * v.height;
           plot(grid, x, y, -50, '.', lit([0.7, 0.78, 1], 0.2 + 0.2 * Math.sin(t + i)));
         }
+        grid.mend();
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 6.6, fly: 1.4, color: [0.93, 0.97, 1], from: (i, n) => ({ x: greeting.letters[i].x + (hash2(i, n) - 0.5) * 80, y: greeting.letters[i].y - h * (0.4 + 0.4 * hash2(n, i)) }) });
       },

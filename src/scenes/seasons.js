@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
-import { TAU, clamp, mix, smooth, lit, blend, noise, TEXT, LOOK, placeGreeting, drawGreeting, plot } from './kit';
+import { TAU, clamp, mix, smooth, lit, blend, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine, paintSky, clouds } from './kit';
 
 const SEASON = 5; // seconds
 //            spring                summer                autumn                winter
@@ -44,7 +44,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.8, v.cell * 0.78) }, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.6), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.36);
     };
     resize(viewport);
@@ -68,11 +68,9 @@ export default {
             grid.put(col, row, -5, flower ? '*' : share(3) > n ? '.' : n > 0.6 ? '"' : n > 0.3 ? ',' : '~', lit(flower ? LEAF[0][1] : grass, (1.15 - deep * 0.6) * shadow * fade * (0.75 + 0.35 * n)));
             continue;
           }
-          const d = Math.hypot(x - sx, y - sy) / sr, cloud = smooth(0.56, 0.78, noise(hash2, x / 70 + t * 0.12, y / 20)), glow = Math.exp(-Math.max(0, d - 1) * 0.7) * sunny;
+          const d = Math.hypot(x - sx, y - sy) / sr, cloud = smooth(0.48, 0.75, clouds(hash2, x / 110 + t * 0.06, y / 42)), glow = Math.exp(-Math.max(0, d - 1) * 0.7) * sunny;
           if (d < 1 && sunny > 0.4) { grid.put(col, row, -8, '@', lit([1, 0.88, 0.5], fade * sunny), 0.6 * sunny); continue; }
-          const light = 0.42 + 0.36 * (y / ground) + 0.4 * cloud + 0.45 * glow;
-          if (n > 0.55 + cloud * 0.45 + glow * 0.4) continue;
-          grid.put(col, row, -9, cloud > 0.45 ? '=' : n > 0.3 ? '-' : '.', lit(blend(blend(sky, [1, 1, 1], cloud * 0.6), [1, 0.8, 0.45], glow * 0.6), light * fade));
+          paintSky(grid, col, row, -9, blend(blend(sky, [1, 1, 1], cloud * 0.6), [1, 0.8, 0.45], glow * 0.6), (0.16 + 0.26 * (y / ground) + 0.36 * cloud + 0.4 * glow) * fade);
         }
 
         const sway = (p) => (0.006 + 0.01 * share(2)) * Math.sin(t * 1.5 + p.x * 3) * (p.y + 0.72);
@@ -102,6 +100,7 @@ export default {
           const y = ((hash2(i, 5) + t * (0.05 + 0.07 * hash2(i, 6))) % 1) * v.height, x = hash2(i, 4) * v.width + Math.sin(t + i) * 12;
           plot(grid, x, y, 6, winter ? '*.'[i % 2] : ',', winter ? [0.9, 0.95, 1] : LEAF[0][0]);
         }
+        grid.mend();
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 3.6, span: 1.6, fly: 1.4, color: [1, 0.97, 0.88], from: (i, n) => ({ x: cx + (hash2(i, n) - 0.5) * size, y: cy - size * 0.6 * hash2(n, i) }) });
       },

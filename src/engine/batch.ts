@@ -1,5 +1,8 @@
 import type { RGB } from './types';
 
+/** Мягкий цвет под знаками: маленькая картинка, пиксель на ячейку сетки, RGBA с умноженной прозрачностью. */
+export interface Backdrop { cols: number; rows: number; cellW: number; cellH: number; data: Uint8Array }
+
 /** Список знаков одного кадра. x, y — центр знака в CSS-пикселях, size — кегль. */
 export class Batch {
   count = 0;
@@ -19,9 +22,10 @@ export class Batch {
   /** Номер знака в chars. */
   glyph = new Uint16Array(1024);
   readonly chars: string[] = [];
+  backdrop: Backdrop | null = null;
   private ids = new Map<string, number>();
 
-  clear(): void { this.count = 0; }
+  clear(): void { this.count = 0; this.backdrop = null; }
   charAt(i: number): string { return this.chars[this.glyph[i]!]!; }
 
   push(ch: string, x: number, y: number, size: number, c: RGB, alpha: number, glow: number): void {

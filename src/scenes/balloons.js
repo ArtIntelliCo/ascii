@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
-import { clamp, mix, smooth, lit, blend, noise, COLORS, TEXT, LOOK, placeGreeting, drawGreeting, plot } from './kit';
+import { clamp, mix, smooth, lit, blend, COLORS, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine, paintSky, clouds } from './kit';
 
 const PALETTE = [COLORS.red, COLORS.gold, COLORS.pink, COLORS.blue, COLORS.violet, COLORS.green, [1, 0.5, 0.25]];
 const NIGHT = [0.07, 0.09, 0.26], ROSE = [0.62, 0.26, 0.42], PEACH = [1, 0.6, 0.32];
@@ -17,7 +17,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.62), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 'below');
     };
     resize(viewport);
@@ -27,15 +27,14 @@ export default {
       for (let row = 0; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
         const x = (col + 0.5) * grid.cellW, y = (row + 0.5) * grid.cellH, down = y / v.height / horizon;
         if (down > 1) { // hills in the shadow
-          if (hash2(col, row) < 0.4) grid.put(col, row, 0, '^', lit([0.2, 0.14, 0.26], 0.9), 0);
+          grid.put(col, row, 0, hash2(col, row) < 0.4 ? '^' : ':', lit([0.2, 0.14, 0.26], 0.9), 0);
           continue;
         }
-        const cloud = noise(hash2, x / 46 + t * 0.12, y / 15) * 0.6 + noise(hash2, x / 17 + t * 0.2, y / 7 + 9) * 0.4;
+        const cloud = clouds(hash2, x / 90 + t * 0.06, y / 34);
         const sun = Math.exp(-(((x / v.width - 0.5) * 1.6) ** 2 + ((down - 1) * 1.5) ** 2) * 5) * dawn;
         const base = down < 0.6 ? blend(NIGHT, ROSE, (down / 0.6) * dawn) : blend(blend(NIGHT, ROSE, dawn), PEACH, ((down - 0.6) / 0.4) * dawn);
-        const puff = smooth(0.52, 0.75, cloud), light = 0.5 + 0.5 * puff + sun * 0.8;
-        if (hash2(col, row) > 0.45 + puff * 0.5 + sun * 0.6) continue;
-        grid.put(col, row, 0, puff > 0.5 ? '%' : puff > 0.15 ? '=' : sun > 0.5 ? '+' : '.', lit(blend(base, [1, 0.8, 0.7], puff * 0.35 * dawn), light * 0.8), sun * 0.4);
+        const puff = smooth(0.45, 0.75, cloud) * (0.4 + 0.6 * dawn);
+        paintSky(grid, col, row, 0, blend(base, [1, 0.78, 0.68], puff * 0.45 * dawn), 0.2 + 0.4 * puff + sun * 0.65, sun * 0.3);
       }
     };
 

@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2, mulberry } from '../engine/random';
-import { TAU, clamp, mix, smooth, lit, blend, noise, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, orbit, plot } from './kit';
+import { TAU, clamp, mix, smooth, lit, blend, noise, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, orbit, plot, fine } from './kit';
 
 /** Half-thickness of the body from the nose (s = 0) to the tail (s = 1). */
 const back = (s) => 0.25 * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.62)), 0.75) * (1 - 0.25 * s) + 0.022;
@@ -43,7 +43,7 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.8, v.cell * 0.78) }, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.62), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 0.27);
     };
     resize(viewport);
@@ -90,6 +90,7 @@ export default {
           const lead = ((t * 0.05 + 0.3) % 1.5) * 1.4 - 0.4, x = (lead - (i % 7) * 0.028 - 0.02 * hash2(i, 9)) * w, y = h * (0.8 + 0.03 * (i % 5) + 0.012 * Math.sin(t * 2 + i));
           plot(grid, x, y, 10, '>', lit([1, 0.82, 0.45], 0.9)); plot(grid, x - cellW, y, 10, Math.sin(t * 9 + i) > 0 ? '=' : '-', lit([1, 0.7, 0.35], 0.75));
         }
+        grid.mend();
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 4.2, fly: 1.5, color: lit(c, 1, 0.85), from: (i, n) => ({ x: greeting.letters[i].x + Math.sin(i * 2) * 20, y: h * (1.05 + 0.1 * hash2(i, n)) }) });
       },

@@ -3,7 +3,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
-import { clamp, mix, smooth, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting } from './kit';
+import { clamp, mix, smooth, COLORS, TEXT, LOOK, color, placeGreeting, drawGreeting, fine } from './kit';
 
 const RAMP = '.:!lriYftVXZB8@';
 
@@ -18,7 +18,7 @@ export default {
     let v, grid, greeting, sky, ridge;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.5, v.cell * 0.72) }, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.72), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v, 'below');
       sky = new Float32Array(grid.cols * grid.rows * 3);
       ridge = Array.from({ length: grid.cols }, (_, x) => {

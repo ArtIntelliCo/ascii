@@ -2,7 +2,7 @@
 
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
-import { clamp, smooth, lit, noise, TEXT, LOOK, placeGreeting, drawGreeting } from './kit';
+import { clamp, smooth, lit, noise, TEXT, LOOK, placeGreeting, drawGreeting, fine } from './kit';
 
 const LAMPS = [[1, 0.62, 0.25], [1, 0.35, 0.3], [0.35, 0.6, 1], [1, 0.85, 0.5], [0.4, 0.9, 0.75], [0.85, 0.4, 0.8]];
 const RAMP = ':-=+ox%#@';
@@ -17,7 +17,7 @@ export default {
     let v, grid, greeting, lamps, drops;
     const resize = (next) => {
       v = next;
-      grid = new Grid(v, params.look ?? 'original');
+      grid = new Grid(fine(v, 0.72), params.look ?? 'original');
       greeting = placeGreeting(String(params.text ?? ''), v);
       const size = Math.min(v.width, v.height);
       lamps = Array.from({ length: Math.round(16 + v.width / 50) }, (_, i) => ({
@@ -59,7 +59,7 @@ export default {
           const light = fade * (mist + trail * 0.9 + (bead ? 0.5 : 0)), tone = [clamp(r * light), clamp(g * light), clamp(b * light)];
           const bright = Math.max(...tone);
           if (bright < 0.035) continue;
-          grid.put(col, row, trail > 0.05 ? 2 : 1, bead ? "'" : trail > 0.05 ? (trail > 0.7 ? '|' : ':') : RAMP[Math.min(8, Math.floor(bright * 9 + hash2(row, col) * 1.5))], tone, trail > 0.8 ? 0.3 : bright * 0.25);
+          grid.put(col, row, trail > 0.05 ? 2 : 1, bead ? 'o' : trail > 0.05 ? (trail > 0.7 ? '|' : ':') : RAMP[Math.min(8, Math.floor(bright * 9 + hash2(row, col) * 1.5))], tone, trail > 0.8 ? 0.3 : bright * 0.25);
         }
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 2.4, span: 3, fly: 0.6, color: [0.9, 0.96, 1] });

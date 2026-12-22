@@ -4,9 +4,9 @@
 import { Grid } from '../engine/grid';
 import { hash2 } from '../engine/random';
 import { clay, sculpt } from './clay';
-import { TAU, mix, smooth, lit, noise, TEXT, LOOK, placeGreeting, drawGreeting, plot } from './kit';
+import { TAU, mix, smooth, lit, noise, TEXT, LOOK, placeGreeting, drawGreeting, plot, fine, paintSky } from './kit';
 
-const RED = [0.95, 0.14, 0.17], FUR = [1, 0.96, 0.88], SKIN = [1, 0.7, 0.52], BLUSH = [1, 0.42, 0.36], DARK = [0.16, 0.08, 0.07];
+const RED = [0.95, 0.14, 0.17], FUR = [1, 0.96, 0.88], SKIN = [1, 0.7, 0.52], BLUSH = [1, 0.58, 0.46], DARK = [0.16, 0.08, 0.07];
 const GREEN = [0.12, 0.62, 0.36], GOLD = [1, 0.76, 0.28], CREAM = [0.98, 0.84, 0.58], BLUE = [0.36, 0.62, 1];
 const PINK = [1, 0.48, 0.52], HAIR = [0.95, 0.7, 0.32], COLA = [0.42, 0.2, 0.12], GLASS = [0.45, 0.8, 0.62];
 
@@ -49,17 +49,23 @@ function pose(t) {
   for (let i = 0; i < 5; i++) ball(0.32 + 0.04 * Math.sin(i * 2.4), 0.06 - i * 0.085, -0.03, 0.1, 0.065, FUR, 0.6 - i * 0.2, 0.07, { fur: 1 });
   const wink = smooth(5.2, 5.35, t % 9) - smooth(5.9, 6.05, t % 9), blink = Math.exp(-(((t % 3.7) - 3) ** 2) / 0.004);
   for (const s of [-1, 1]) {
-    const shut = Math.max(blink, s === 1 ? wink : 0), open = 0.03 * (1 - shut) + 0.007;
+    const shut = Math.max(blink, s === 1 ? wink : 0), open = 0.021 * (1 - shut) + 0.006;
     ball(s * 0.115, 0.062, 0.235, 0.066, 0.05, [0.86, 0.48, 0.36], 0, 0.02); // the hollow of the eye
-    ball(s * 0.115, 0.06, 0.255, 0.05, open, shut > 0.6 ? DARK : [1, 1, 1], 0, 0.01, { flat: 1 });
-    if (shut < 0.6) ball(s * 0.115 - 0.004, 0.06, 0.27, 0.023, Math.min(0.028, open), [0.1, 0.16, 0.26], 0, 0.01, { flat: 1 });
-    ball(s * 0.12, 0.135 + s * 0.012, 0.26, 0.085, 0.026, FUR, s * -0.22, 0.03, { shine: 1 });
-    ball(s * 0.165, -0.05, 0.19, 0.085, 0.066, BLUSH, s * 0.2, 0.06);
+    ball(s * 0.115, 0.06, 0.255, 0.043, open, shut > 0.6 ? DARK : [1, 1, 1], 0, 0.01, { flat: 1 });
+    if (shut < 0.6) ball(s * 0.115 - 0.004, 0.06, 0.27, 0.021, Math.min(0.024, open), [0.12, 0.2, 0.34], 0, 0.01, { flat: 1 });
+    ball(s * 0.115, 0.09 - 0.01 * shut, 0.25, 0.06, 0.022, SKIN, s * -0.15, 0.03); // eyelids
+    ball(s * 0.115, 0.022, 0.24, 0.055, 0.02, SKIN, s * 0.12, 0.03);
+    if (shut < 0.6) ball(s * 0.115 - 0.013, 0.069, 0.285, 0.006, 0.006, [1, 1, 1], 0, 0.01, { flat: 1 });
+    ball(s * 0.036, -0.055, 0.29, 0.03, 0.026, [1, 0.55, 0.44], 0, 0.03);
+    // Merry brows: a high arch.
+    ball(s * 0.085, 0.142, 0.26, 0.05, 0.022, FUR, s * 0.42, 0.03, { shine: 1 }); ball(s * 0.155, 0.146, 0.24, 0.055, 0.02, FUR, s * -0.35, 0.03, { shine: 1 });
+    ball(s * 0.15, -0.045, 0.185, 0.1, 0.07, BLUSH, s * 0.25, 0.055);
+    ball(s * 0.075, -0.18, 0.31, 0.045, 0.024, [0.45, 0.04, 0.06], s * 0.75, 0.02, { flat: 1 }); // corners of the smile
     ball(s * 0.1, -0.135, 0.3, 0.135, 0.05, FUR, s * -0.4, 0.05, { shine: 1 });
     ball(s * 0.215, -0.16, 0.27, 0.07, 0.036, FUR, s * 0.45, 0.04, { shine: 1 });
   }
   ball(0, 0.01, 0.27, 0.036, 0.07, SKIN, 0, 0.05);
-  ball(0, -0.042, 0.31, 0.062, 0.05, [1, 0.42, 0.35], 0, 0.055);
+  ball(0, -0.042, 0.31, 0.05, 0.042, [1, 0.56, 0.46], 0, 0.05);
   ball(0, -0.2, 0.31, 0.085, 0.036 + 0.02 * chuckle, [0.45, 0.04, 0.06], 0, 0.02, { flat: 1 });
   ball(0, -0.243, 0.32, 0.065, 0.017, [0.95, 0.4, 0.36], 0, 0.02);
   ball(0.02, -0.36, 0.06, 0.3, 0.25, FUR, 0, 0.22, { fur: 1 });
@@ -114,8 +120,8 @@ export default {
     let v, grid, greeting;
     const resize = (next) => {
       v = next;
-      grid = new Grid({ ...v, cell: Math.max(4.5, v.cell * 0.72) }, params.look ?? 'original');
-      greeting = placeGreeting(String(params.text ?? ''), v, 0.21);
+      grid = new Grid(fine(v, 0.56), params.look ?? 'original');
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.19);
     };
     resize(viewport);
 
@@ -129,8 +135,7 @@ export default {
         for (let row = 0; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
           const x = (col + 0.5) * grid.cellW, y = (row + 0.5) * grid.cellH;
           const d = Math.hypot((x - cx) / size, (y - cy + size * 0.3) / size) / 1.5, light = Math.exp(-d * d * 1.6) * glow * (0.62 + 0.5 * noise(hash2, x / 38, y / 26 + t * 0.05));
-          if (light < 0.08) continue;
-          grid.put(col, row, -50, light > 0.62 ? '+' : light > 0.4 ? '-' : light > 0.2 ? ':' : '.', [0.05 * light, 0.62 * light, 0.42 * light], 0);
+          paintSky(grid, col, row, -50, [0.05, 0.62, 0.42], light * 0.62);
         }
         const { parts, mouth } = pose(t);
         for (const p of parts) if (p.z < 0.5 && p.color === RED) p.sink = [-1.05, -0.45];
