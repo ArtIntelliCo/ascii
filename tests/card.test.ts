@@ -13,8 +13,8 @@ const ok = (s: string) => { const r = parseCall(s, specs); if (!r.ok) throw new 
 const code = (s: string) => { const r = parseCall(s, specs); return r.ok ? 'ok' : r.code; };
 
 test('принимает обычную запись', () => {
-  expect(ok(`tree({ text: "Аня" })`).params.text).toBe('Аня');
-  expect(ok(`tree({text:'Аня',});`).params.text).toBe('Аня');
+  expect(ok(`tree({ text: "Катя" })`).params.text).toBe('Катя');
+  expect(ok(`tree({text:'Катя',});`).params.text).toBe('Катя');
   expect(ok('tree()').params).toEqual({});
   expect(ok('tree({ candles: 30, look: "dots" })').params).toEqual({ candles: 30, look: 'dots' });
 });
@@ -42,7 +42,7 @@ test('текст переживает печать, разбор и ссылку
 });
 
 test('хвост от мессенджера отбрасывается, обрезанная ссылка — ошибка', () => {
-  const h = encodeCard({ scene: 'tree', params: { text: 'Аня, с Новым годом!' } });
+  const h = encodeCard({ scene: 'tree', params: { text: 'Катя, с Новым годом!' } });
   for (const tail of ['.', ')', '%20', '&utm_source=x']) expect(decodeCard(h + tail, specs)?.ok).toBe(true);
   expect(decodeCard(h.slice(0, -8), specs)?.ok).toBe(false);
   expect(decodeCard('#c=9.abc', specs)?.ok).toBe(false);

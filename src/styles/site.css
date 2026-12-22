@@ -38,17 +38,20 @@ label, h2 { display: block; font-size: 13px; font-weight: 400; color: var(--dim)
 textarea, #link { display: block; width: 100%; padding: 9px 11px; resize: none; font: 16px/1.45 var(--mono); color: var(--ink); background: #0a0e18; border: 1px solid var(--line); border-radius: 0; }
 textarea::placeholder { color: var(--dim); opacity: 1; }
 .under { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--dim); }
+#count { flex: none; }
 #hint { visibility: hidden; color: var(--gold); }
 #hint.on { visibility: visible; }
 #hint:not(.on) { height: 1.5em; overflow: hidden; }
 button, a.main { font: 14px/1.2 var(--mono); min-height: 44px; padding: 0 13px; color: var(--ink); background: #0a0e18; border: 1px solid var(--line); border-radius: 0; cursor: pointer; }
 button:hover { border-color: var(--green); }
 button[aria-pressed="true"] { color: #04060b; background: var(--green); border-color: var(--green); }
-.main { font-weight: 700; color: #1a1203; background: var(--gold); border-color: var(--gold); }
+.main { font-weight: 700; }
+button.main, a.main { color: #1a1203; background: var(--gold); border-color: var(--gold); }
 a.main { display: inline-flex; align-items: center; text-decoration: none; }
 .looks { display: flex; gap: 6px; overflow-x: auto; margin: 4px 0 8px; padding: 2px; scrollbar-width: none; }
 .looks button { flex: none; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 480px) { .actions button { padding: 0 9px; font-size: 13px; } }
 #status { color: var(--gold); font-size: 13px; }
 #link { margin-bottom: 8px; }
 #code { margin-top: 12px; }

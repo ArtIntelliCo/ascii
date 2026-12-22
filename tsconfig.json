@@ -2,5 +2,5 @@
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "src", "tests", "e2e", "*.ts", "*.mjs"],
   "exclude": ["dist", "spike"],
-  "compilerOptions": { "resolveJsonModule": true, "allowJs": true, "checkJs": true, "types": ["vitest/globals"] }
+  "compilerOptions": { "resolveJsonModule": true, "allowJs": true, "checkJs": true, "types": ["vitest/globals", "node"] }
 }

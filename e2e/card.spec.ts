@@ -7,9 +7,9 @@ const painted = async (page: Page) => (await page.locator('#scene').screenshot()
 
 test('поле и код — две формы одной открытки', async ({ page }) => {
   await page.goto('/s/tree/');
-  await page.fill('#text', 'Аня, ура!');
+  await page.fill('#text', 'Катя, ура!');
   await page.click('#codeBtn');
-  await expect(page.locator('#call')).toHaveValue('tree({ text: "Аня, ура!" })');
+  await expect(page.locator('#call')).toHaveValue('tree({ text: "Катя, ура!" })');
   await page.fill('#call', 'tree({ text: "Олег" })');
   await expect(page.locator('#text')).toHaveValue('Олег');
   await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Олег/);
@@ -34,7 +34,7 @@ test('поделиться: ссылка без языка, открываетс
     (window as any).copied = '';
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s: string) => { (window as any).copied = s; } } });
   });
-  await page.fill('#text', 'С Новым годом, Аня!');
+  await page.fill('#text', 'С Новым годом, Катя!');
   await page.click('[data-look=blocks]');
   await page.click('#share');
   await expect(page.locator('#status')).not.toBeEmpty();
@@ -42,7 +42,7 @@ test('поделиться: ссылка без языка, открываетс
   expect(new URL(url).pathname).toBe('/s/tree/');
   const other = await context.newPage();
   await other.goto(url);
-  await expect(other.locator('#scene')).toHaveAttribute('aria-label', /С Новым годом, Аня!/);
+  await expect(other.locator('#scene')).toHaveAttribute('aria-label', /С Новым годом, Катя!/);
 });
 
 test('поделиться без доступа к буферу показывает ссылку', async ({ page }) => {
@@ -54,11 +54,12 @@ test('поделиться без доступа к буферу показыв�
 });
 
 test('открытка: сначала только сцена, кнопки по касанию', async ({ page }) => {
-  await page.goto(card('Аня'));
-  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Аня/);
+  await page.goto(card('Катя'));
+  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
   await expect(page.locator('#makeYours')).toBeHidden();
   await page.locator('#stage').click();
   await expect(page.locator('#makeYours')).toBeVisible();
+  await expect(page.locator('#makeYours')).toHaveCSS('background-color', 'rgb(242, 201, 76)');
   await expect(page.locator('#codeBtn')).toBeVisible();
   await expect(page.locator('#text')).toBeHidden();
   await page.click('#makeYours');
@@ -67,47 +68,47 @@ test('открытка: сначала только сцена, кнопки п�
 });
 
 test('в открытке видно и можно менять её код', async ({ page }) => {
-  await page.goto(card('Аня'));
+  await page.goto(card('Катя'));
   await page.locator('#stage').click();
   await page.click('#codeBtn');
-  await expect(page.locator('#call')).toHaveValue('tree({ text: "Аня" })');
+  await expect(page.locator('#call')).toHaveValue('tree({ text: "Катя" })');
   await page.fill('#call', 'tree({ text: "Олег" })');
   await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Олег/);
 });
 
 test('новая открытка в той же вкладке открывается', async ({ page }) => {
-  await page.goto(card('Аня'));
-  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Аня/);
+  await page.goto(card('Катя'));
+  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
   await page.goto(card('Олег'));
   await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Олег/);
 });
 
 test('смена языка сохраняет открытку и выбор', async ({ page }) => {
-  await page.goto(card('Аня'));
+  await page.goto(card('Катя'));
   await page.locator('#stage').click();
   await page.click('#lang summary');
   await page.click('#lang a[hreflang=fr]');
   await expect(page).toHaveURL(/\/fr\/s\/tree\/#c=1\./);
-  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Аня/);
+  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
   expect(await page.evaluate(() => localStorage.getItem('aic-lang'))).toBe('fr');
 });
 
 test('смена языка не теряет набранный текст', async ({ page }) => {
   await page.goto('/s/tree/');
-  await page.fill('#text', 'Аня');
+  await page.fill('#text', 'Катя');
   await page.click('#lang summary');
   await page.click('#lang a[hreflang=en]');
   await expect(page).toHaveURL(/\/en\/s\/tree\/$/);
-  await expect(page.locator('#text')).toHaveValue('Аня');
+  await expect(page.locator('#text')).toHaveValue('Катя');
 });
 
 test.describe('получатель из Германии', () => {
   test.use({ locale: 'de-DE', timezoneId: 'Europe/Berlin' });
   test('видит немецкий интерфейс и тот же текст', async ({ page }) => {
-    await page.goto(card('Аня'));
+    await page.goto(card('Катя'));
     await expect(page).toHaveURL(/\/de\/s\/tree\/#c=1\./);
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Аня/);
+    await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
   });
 });
 
@@ -153,15 +154,15 @@ test('без WebGL2 — картинка и текст', async ({ page }) => {
       return id === 'webgl2' ? null : (real as any).call(this, id, ...a);
     } as any;
   });
-  await page.goto(card('Аня, привет'));
+  await page.goto(card('Катя, привет'));
   await expect(page.locator('#poster')).toBeVisible();
-  await expect(page.locator('#plain')).toHaveText('Аня, привет');
+  await expect(page.locator('#plain')).toHaveText('Катя, привет');
 });
 
 test.describe('меньше движения', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
   test('готовый кадр и кнопка запуска', async ({ page }) => {
-    await page.goto(card('Аня'));
+    await page.goto(card('Катя'));
     await expect(page.locator('#play')).toBeVisible();
     await expect.poll(() => painted(page)).toBe(true);
     await page.click('#play');
@@ -177,5 +178,11 @@ test('ничего не вылезает за экран', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expect((await page.locator('#scene').boundingBox())!.height).toBeGreaterThan(110);
     await expect(page.locator('#share')).toBeInViewport();
+    const count = (await page.locator('#count').boundingBox())!;
+    expect(count.x + count.width).toBeLessThanOrEqual(width - 8);
+    if (width === 390) {
+      const y = async (id: string) => (await page.locator(id).boundingBox())!.y;
+      expect(await y('#again')).toBe(await y('#share'));
+    }
   }
 });

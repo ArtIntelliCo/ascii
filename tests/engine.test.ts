@@ -6,8 +6,8 @@ import type { Look } from '../src/engine/types';
 import { charsOf } from './helpers';
 
 test('перенос по словам, выбор кегля', () => {
-  const b = layoutText('С Новым годом, Аня!', 320, 160, { min: 14, max: 40 });
-  expect(b.lines.join(' ')).toBe('С Новым годом, Аня!');
+  const b = layoutText('С Новым годом, Катя!', 320, 160, { min: 14, max: 40 });
+  expect(b.lines.join(' ')).toBe('С Новым годом, Катя!');
   expect(b.width).toBeLessThanOrEqual(320);
   expect(b.height).toBeLessThanOrEqual(160);
   expect(b.size).toBeGreaterThan(24);
@@ -32,7 +32,7 @@ test('обычные слова не рвутся, если есть кегль 
 });
 
 test('перевод строки сохраняется', () =>
-  expect(layoutText('Аня!\nУра!', 320, 200, { min: 14, max: 40 }).lines).toEqual(['Аня!', 'Ура!']));
+  expect(layoutText('Катя!\nУра!', 320, 200, { min: 14, max: 40 }).lines).toEqual(['Катя!', 'Ура!']));
 
 test('глубина и границы сетки', () => {
   const g = new Grid({ width: 100, height: 100, cell: 10 });

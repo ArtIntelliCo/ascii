@@ -32,7 +32,7 @@ function check(spec: ParamSpec, value: Value, pos: number): Value {
 }
 
 /**
- * Разбирает запись вида `tree({ text: "Аня" })`. Она похожа на JavaScript, но никогда не выполняется:
+ * Разбирает запись вида `tree({ text: "Катя" })`. Она похожа на JavaScript, но никогда не выполняется:
  * допустимы только известные сцены и строки, числа, true/false. Поэтому чужая ссылка безопасна.
  */
 export function parseCall(src: string, specs: Specs): CallResult {

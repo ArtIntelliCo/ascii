@@ -11,14 +11,14 @@ const shot = (text: string, t: number, view = v, look = 'original') => {
   return b;
 };
 
-test('одинаковая открытка — одинаковый кадр', () => expect(shot('Аня', 9)).toEqual(shot('Аня', 9)));
+test('одинаковая открытка — одинаковый кадр', () => expect(shot('Катя', 9)).toEqual(shot('Катя', 9)));
 
 test('кадр зависит только от t, а не от прошлых кадров', () => {
-  const s = tree.create({ text: 'Аня', look: 'original' }, v);
+  const s = tree.create({ text: 'Катя', look: 'original' }, v);
   const b = new Batch();
   s.draw(3, new Batch());
   s.draw(9, b);
-  expect(charsOf(b)).toEqual(charsOf(shot('Аня', 9)));
+  expect(charsOf(b)).toEqual(charsOf(shot('Катя', 9)));
 });
 
 test('ёлка растёт', () => expect(shot('', 4).count).toBeGreaterThan(shot('', 0.3).count + 500));
@@ -47,5 +47,11 @@ test('вид меняет ёлку, но не текст', () => {
 
 test('исходник сцены доступен, параметры разбираются', () => {
   expect(sceneSource.tree).toContain('export');
-  expect(parseCall('tree({ text: "Аня", look: "dots" })', specs).ok).toBe(true);
+  expect(parseCall('tree({ text: "Катя", look: "dots" })', specs).ok).toBe(true);
+});
+
+test('земля не заходит на полосу с текстом', () => {
+  const b = shot('Катя', tree.intro);
+  const top = Math.min(...['К', 'а', 'т', 'я'].flatMap((c) => glyphsOf(b, c).map((g) => g.y - g.size)));
+  expect(glyphsOf(b, '-').filter((g) => g.y > top + 8)).toEqual([]);
 });

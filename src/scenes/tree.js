@@ -237,7 +237,7 @@ export default {
     /** @type {Grid} */ let grid;
     /** @type {{ ch: string, x: number, y: number }[]} */ let letters = [];
     let view = viewport, size = 0, scale = 1, centre = 0, floor = 0;
-    let box = { left: 0, top: 0, right: 0, bottom: 0 };
+    let box = { left: 0, top: 0, right: 0, bottom: 0 }, groundEnd = 0;
 
     /** Give the greeting its place first, then fit the tree into what is left. */
     const resize = (/** @type {Viewport} */ v) => {
@@ -258,6 +258,7 @@ export default {
         return chars.map((ch, i) => ({ ch, x: cx + (i - (chars.length - 1) / 2) * size * ADVANCE, y: cy + (row - (t.lines.length - 1) / 2) * t.lineHeight }));
       }).filter((l) => l.ch !== ' ');
       box = { left: cx - t.width / 2 - size, right: cx + t.width / 2 + size, top: cy - t.height / 2 - size / 2, bottom: v.height };
+      groundEnd = letters.length && !wide ? box.top : v.height;
     };
     const behindText = (/** @type {number} */ x, /** @type {number} */ y) =>
       letters.length > 0 && x > box.left && x < box.right && y > box.top && y < box.bottom;
@@ -266,7 +267,8 @@ export default {
 
     const drawGround = () => {
       const horizon = Math.max(0, Math.floor((floor - 0.13 * scale) / grid.cellH));
-      for (let row = horizon; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
+      const rows = Math.min(grid.rows, Math.floor(groundEnd / grid.cellH));
+      for (let row = horizon; row < rows; row++) for (let col = 0; col < grid.cols; col++) {
         const near = (row - horizon) / Math.max(1, grid.rows - horizon), v = hash2(col, row);
         if (v > 0.27 + 0.08 * near || behindText((col + 0.5) * grid.cellW, (row + 0.5) * grid.cellH)) continue;
         grid.put(col, row, -1e8, v < 0.2 + 0.08 * near ? '-' : '.', GROUND[Math.min(7, 2 + Math.round(near * 3))], 0);
