@@ -47,7 +47,9 @@ export function drawGreeting(out, greeting, t, { start, span = 1.6, fly = 0.7, c
   const { letters, size, cx, cy, width, height } = greeting, dark = letters.length ? smooth(start, start + span * 0.6 + 0.3, t) : 0;
   // The picture goes dim behind the words, softly towards the edges, so that they are easy to read.
   const dim = (x, y) => {
-    const away = Math.hypot(Math.max(0, Math.abs(x - cx) - width / 2 - size * 0.2), Math.max(0, Math.abs(y - cy) - height / 2)) / size;
+    const ax = Math.max(0, Math.abs(x - cx) - width / 2 - size * 0.2), ay = Math.max(0, Math.abs(y - cy) - height / 2);
+    if (ax > size * 1.6 || ay > size * 1.6) return 1;
+    const away = Math.sqrt(ax * ax + ay * ay) / size;
     return away > 1.6 ? 1 : 1 - 0.76 * dark * (1 - smooth(0.1, 1.6, away));
   };
   const under = out.backdrop;
@@ -80,7 +82,7 @@ export function orbit({ angle, tilt, distance = 3.4, scale, x: cx, y: cy }) {
 }
 
 /** A grid finer than the usual one: k is the size of its characters. */
-export const fine = (v, k) => ({ ...v, cell: Math.max(4.2, v.cell * k) });
+export const fine = (v, k, least = 4.2) => ({ ...v, cell: Math.max(least, v.cell * k) });
 
 /** Puts a character into the grid cell under a screen point. */
 export const plot = (grid, x, y, z, ch, c, glow = 0) => grid.put(Math.floor(x / grid.cellW), Math.floor(y / grid.cellH), z, ch, c, glow);

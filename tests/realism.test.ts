@@ -54,7 +54,7 @@ const cover = (b: Batch) => {
   return { full: full / n, light: light / n };
 };
 
-test.each([['sakura', 6], ['seasons', 8]])('дневная сцена %s залита цветом до краёв и светлая', (name, t) => {
+test.each([['sakura', 6], ['seasons', 8], ['santa', 7]])('дневная сцена %s залита цветом до краёв и светлая', (name, t) => {
   const { full, light } = cover(frame(name as string, t as number));
   expect(full).toBeGreaterThan(0.97);
   expect(light).toBeGreaterThan(55);
