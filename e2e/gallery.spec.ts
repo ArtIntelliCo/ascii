@@ -140,13 +140,13 @@ for (const [width, height] of [[390, 844], [1440, 900]] as const)
   test(`в редакторе есть все открытки, текст переходит с ними: ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/ru/s/heart/');
-    await expect(page.locator('#cards a')).toHaveCount(names.length);
+    await expect(page.locator('#cards a:not(.more):visible')).toHaveCount(width > 900 ? 8 : names.length);
     await expect(page.locator('#cards a[aria-current]')).toHaveAttribute('href', '/ru/s/heart/');
     await expect(page.locator('#cards a[aria-current]')).toBeInViewport({ ratio: 0.9 });
     await page.fill('#text', 'Катя');
     await page.click('[data-color=gold]');
-    await page.click('#cards a[href="/ru/s/rain/"]');
-    await expect(page).toHaveURL(/\/ru\/s\/rain\/$/);
+    await page.click('#cards a[href="/ru/s/globe/"]');
+    await expect(page).toHaveURL(/\/ru\/s\/globe\/$/);
     await expect(page.locator('#text')).toHaveValue('Катя');
     await expect(page.locator('#cards a[aria-current]')).toBeInViewport({ ratio: 0.9 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -158,4 +158,20 @@ test('получателю открытки список не показывае
   await page.locator('#stage').click();
   await expect(page.locator('#makeYours')).toBeVisible();
   await expect(page.locator('#cards')).toBeHidden();
+});
+
+test('на компьютере два ряда открыток и кнопка ко всему списку', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const n of ['tree', 'space', 'rain']) {
+    await page.goto(`/ru/s/${n}/`);
+    const tops = await page.locator('#cards a:not(.more):visible').evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().top)));
+    expect(tops).toHaveLength(8);
+    expect(new Set(tops).size).toBe(2);
+    await expect(page.locator('#cards a[aria-current]')).toBeVisible();
+  }
+  await page.fill('#text', 'Катя');
+  await expect(page.locator('#cards .more')).toBeInViewport({ ratio: 1 });
+  await page.click('#cards .more');
+  await expect(page).toHaveURL(/\/ru\/$/);
+  await expect(page.locator('.tile')).toHaveCount(names.length);
 });
