@@ -5,10 +5,10 @@ import type { Scene, SceneDef, Viewport } from './types';
 
 export interface PlayerOptions { reducedMotion: boolean; onIntroEnd?(): void }
 
-/** Кадр не чаще чем раз в FRAME мс (30 к/с с запасом на неровный шаг экрана). */
-const FRAME = 31;
+/** 30 кадров в секунду в среднем на экране любой частоты. */
+const FRAME = 1000 / 30;
 /** Кадры дольше SLOW мс подряд означают, что устройство не справляется. */
-const SLOW = 40;
+const SLOW = 45;
 const MAX_CELL = 14;
 
 export class Player {
@@ -19,6 +19,7 @@ export class Player {
   private batch = new Batch();
   private view = { width: 0, height: 0 };
   private last = -1;
+  private due = 0;
   private slow = 0;
   private playing = false;
   private visible = true;
@@ -72,9 +73,10 @@ export class Player {
 
   tick(ms: number): void {
     if (!this.def || !this.playing || !this.visible) return;
-    if (this.last < 0) { this.last = ms; return; }
+    if (this.last < 0) { this.last = ms; this.due = ms + FRAME; return; }
+    if (ms < this.due - 2) return; // 2 мс — неровный шаг экрана
+    this.due = Math.max(this.due + FRAME, ms);
     const gap = ms - this.last;
-    if (gap < FRAME) return;
     this.last = ms;
     this.time += Math.min(0.1, gap / 1000);
     this.watchSpeed(gap);

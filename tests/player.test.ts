@@ -86,3 +86,12 @@ test('skipIntro переносит к готовому тексту, но не �
   expect(s.p.time).toBe(2); expect(s.ended()).toBe(1);
   s.run(0, 1000, 20); const t = s.p.time; s.p.skipIntro(); expect(s.p.time).toBe(t);
 });
+
+test.each([75, 99.98, 144])('экран %s Гц: около 30 кадров, плотность не падает', (hz) => {
+  const s = setup(); s.p.load(s.def, {}); s.p.play();
+  const start = s.p.cell, before = s.frames();
+  s.run(0, 10_000, 1000 / hz);
+  expect((s.frames() - before) / 10).toBeGreaterThan(28.5);
+  expect((s.frames() - before) / 10).toBeLessThan(31.5);
+  expect(s.p.cell).toBe(start);
+});

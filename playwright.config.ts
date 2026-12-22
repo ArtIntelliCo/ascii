@@ -12,5 +12,5 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'], ...phone } },
     { name: 'webkit', use: { ...devices['Desktop Safari'], ...phone } },
   ],
-  webServer: { command: 'npx vite preview --outDir dist --port 4399 --strictPort', url: 'http://localhost:4399/s/tree/', reuseExistingServer: false },
+  webServer: { command: 'npx vite preview --outDir dist --port 4399 --strictPort --bypass-lock', url: 'http://localhost:4399/s/tree/', reuseExistingServer: false },
 });

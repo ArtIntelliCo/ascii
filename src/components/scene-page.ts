@@ -43,8 +43,8 @@ function start(): void {
   const isCard = opened?.ok === true && opened.call.scene === page.scene;
   const draft = opened ? null : parseCall(session.get(DRAFT) ?? '', specs);
   let call: Call = isCard ? opened.call : draft?.ok && draft.call.scene === page.scene ? draft.call : { scene: page.scene, params: { text: '' } };
-  session.remove(DRAFT);
 
+  document.documentElement.classList.remove('booting');
   document.body.classList.add(isCard ? 'card' : 'editor');
   const reveal = () => document.body.classList.add('revealed');
   if (!isCard) reveal();
@@ -104,6 +104,7 @@ function start(): void {
   let wait: ReturnType<typeof setTimeout>;
   const change = (next: Call, from?: HTMLElement) => {
     call = next;
+    if (!isCard) session.set(DRAFT, formatCall(call)); // переживёт перезагрузку, «Назад» и смену языка
     $('status').textContent = '';
     syncFields(from);
     clearTimeout(wait);
@@ -112,10 +113,10 @@ function start(): void {
   };
   let composing = false;
   const onText = () => {
-    if (composing) return;
     const clean = cleanText(text.value);
-    if (clean.text !== text.value) {
-      const at = text.selectionStart - (text.value.length - clean.text.length);
+    // Пока клавиатура составляет слово, поле не трогаем, но картинку уже меняем.
+    if (!composing && clean.text !== text.value) {
+      const at = Math.min(clean.text.length, cleanText(text.value.slice(0, text.selectionStart)).text.length);
       text.value = clean.text;
       text.setSelectionRange(at, at);
     }
@@ -166,8 +167,10 @@ function start(): void {
     a.addEventListener('click', () => {
       local.set(STORAGE_KEY, a.hreflang);
       if (isCard) a.hash = encodeCard(call);
-      else session.set(DRAFT, formatCall(call));
     });
+  $('makeYours').addEventListener('click', () => session.remove(DRAFT));
+  // Браузер сам восстанавливает поля после «Назад»: возвращаем им настоящее содержимое открытки.
+  addEventListener('pageshow', () => syncFields());
   addEventListener('hashchange', () => location.reload());
 
   syncFields();

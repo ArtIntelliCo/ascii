@@ -31,7 +31,7 @@ const page = { scene, greeting: d.greeting[key], alt: d.sceneAlt[key], errors: d
       <input id="link" readonly hidden aria-label={d.linkLabel} />
       <div class="edit">
         <label for="text">{d.textLabel}</label>
-        <textarea id="text" rows="2" placeholder={d.greeting[key]} aria-describedby="hint"></textarea>
+        <textarea id="text" rows="2" autocomplete="off" placeholder={d.greeting[key]} aria-describedby="hint"></textarea>
         <p class="under"><span id="hint">{d.emojiRemoved}</span><span id="count">0/{MAX_TEXT}</span></p>
         <div class="looks" role="group" aria-label={d.lookLabel}>
           {LOOKS.map((l) => <button data-look={l} aria-pressed={l === 'original' ? 'true' : 'false'}>{d.looks[l]}</button>)}

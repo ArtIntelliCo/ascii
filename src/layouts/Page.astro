@@ -16,6 +16,15 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#04060b" />
+    <script is:inline>
+      // Открытку и страницу, которая может сменить язык, не показываем, пока не готов основной скрипт:
+      // иначе получатель увидел бы кнопки редактора. Если скрипт не загрузился, через 5 секунд показываем всё.
+      (function (html) {
+        if (location.hash.indexOf('#c=') && html.lang !== 'uk') return;
+        html.classList.add('booting');
+        setTimeout(function () { html.classList.remove('booting'); }, 5000);
+      })(document.documentElement);
+    </script>
     <title>{d.title} — ArtIntelliCo</title>
     <meta name="description" content={d.description} />
     <link rel="canonical" href={abs(localePath(locale, path))} />
