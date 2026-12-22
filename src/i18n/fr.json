@@ -1,7 +1,8 @@
 {
   "title": "Cartes ASCII",
   "description": "Des images animées faites de lettres et de signes : choisissez, ajoutez votre message et envoyez le lien. L’image est du code dessiné par le navigateur.",
-  "textLabel": "Votre message (facultatif)",
+  "textLabel": "Votre message",
+  "showText": "Afficher le texte",
   "emojiRemoved": "Émojis retirés : l'image n'est faite que de lettres et de signes.",
   "badLink": "Le lien est endommagé, voici donc la carte sans son texte.",
   "settings": "Modifier",

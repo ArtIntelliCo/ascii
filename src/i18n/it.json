@@ -1,7 +1,8 @@
 {
   "title": "Cartoline ASCII",
   "description": "Immagini animate fatte di lettere e segni: ne scelga una, scriva un augurio e invii il link. L’immagine è codice disegnato dal browser.",
-  "textLabel": "Il suo augurio (facoltativo)",
+  "textLabel": "Il suo augurio",
+  "showText": "Mostra il testo",
   "emojiRemoved": "Emoji rimosse: l'immagine è fatta solo di lettere e segni.",
   "badLink": "Il link è danneggiato, quindi ecco la cartolina senza il testo.",
   "settings": "Modifica",

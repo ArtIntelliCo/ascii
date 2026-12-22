@@ -1,7 +1,8 @@
 {
   "title": "Tarjetas ASCII",
   "description": "Imágenes animadas hechas de letras y signos: elija una, escriba su felicitación y envíe el enlace. La imagen es código que dibuja el navegador.",
-  "textLabel": "Su felicitación (opcional)",
+  "textLabel": "Su felicitación",
+  "showText": "Mostrar texto",
   "emojiRemoved": "Emojis eliminados: la imagen se compone solo de letras y signos.",
   "badLink": "El enlace está dañado, así que aquí tiene la tarjeta sin su texto.",
   "settings": "Ajustar",

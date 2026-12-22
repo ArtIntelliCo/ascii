@@ -1,7 +1,8 @@
 {
   "title": "ASCII-Karten",
   "description": "Animierte Bilder aus Buchstaben und Zeichen: Motiv wählen, Gruß eintragen, Link verschicken. Das Bild ist Code, den der Browser zeichnet.",
-  "textLabel": "Ihr Gruß (optional)",
+  "textLabel": "Ihr Gruß",
+  "showText": "Text zeigen",
   "emojiRemoved": "Emojis entfernt: Das Bild besteht nur aus Buchstaben und Zeichen.",
   "badLink": "Der Link ist beschädigt, deshalb sehen Sie die Karte ohne Text.",
   "settings": "Anpassen",

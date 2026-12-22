@@ -8,10 +8,10 @@ import { scenes, specs } from '../scenes';
 import { fontReady, local, session, switchLocale } from './browser';
 
 interface PageData {
-  scene: string; alt: string; errors: Record<CallErrorCode, string>;
+  scene: string; greeting: string; alt: string; errors: Record<CallErrorCode, string>;
   badLink: string; copied: string; copyLink: string; pause: string; play: string;
 }
-const DRAFT = 'aic-draft', CODE_OPEN = 'aic-code';
+const DRAFT = 'aic-draft', CODE_OPEN = 'aic-code', WORDS = 'aic-words', BY_DEFAULT = 'aic-default';
 /** Допустимое значение параметра — так, как его пишут в коде. */
 const allowed = (p: ParamSpec) => (p.type === 'text' ? '"…"' : p.type === 'int' ? `${p.min}–${p.max}` : p.options.map((o) => `"${o}"`).join(' | '));
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -19,7 +19,7 @@ function start(): void {
   const page = JSON.parse($('page').textContent!) as PageData;
   const def = scenes[page.scene]!;
   const canvas = $<HTMLCanvasElement>('scene'), stage = $('stage');
-  const text = $<HTMLTextAreaElement>('text'), callBox = $<HTMLTextAreaElement>('call'), link = $<HTMLInputElement>('link');
+  const text = $<HTMLTextAreaElement>('text'), callBox = $<HTMLTextAreaElement>('call'), link = $<HTMLInputElement>('link'), showText = $<HTMLInputElement>('showText');
 
   const opened = decodeCard(location.hash, specs);
   const isCard = opened?.ok === true && opened.call.scene === page.scene;
@@ -28,6 +28,11 @@ function start(): void {
   const inScene = (from: Call, scene: string): Call =>
     ({ scene, params: Object.fromEntries(Object.entries(from.params).filter(([k]) => k in specs[scene]!)) });
   let call: Call = isCard ? opened.call : draft?.ok ? inScene(draft.call, page.scene) : { scene: page.scene, params: { text: '' } };
+
+  // Текст по умолчанию у каждой открытки и языка свой.
+  if (!isCard && draft?.ok && session.get(BY_DEFAULT)) call = { ...call, params: { ...call.params, text: page.greeting } };
+  /** Что написано в поле. Галочка снята — на картинке текста нет, а здесь он ждёт. */
+  let written = String(call.params.text ?? '') || (isCard ? '' : session.get(WORDS) ?? '');
 
   document.documentElement.classList.remove('booting');
   document.body.classList.add(isCard ? 'card' : 'editor');
@@ -88,9 +93,12 @@ function start(): void {
   const defaultOf = (name: string) => { const p = specs[page.scene]![name]; return p && 'default' in p ? p.default : ''; };
   const syncFields = (from?: HTMLElement) => {
     const words = String(call.params.text ?? '');
-    if (from !== text) text.value = words;
+    if (words) written = words;
+    if (from !== text) text.value = written;
+    showText.checked = greeting() !== '';
+    text.classList.toggle('off', !showText.checked);
     if (from !== callBox) { callBox.value = formatCall(call); $('callError').textContent = ''; }
-    $('count').textContent = `${graphemes(words).length}/${MAX_TEXT}`;
+    $('count').textContent = `${graphemes(written).length}/${MAX_TEXT}`;
     link.hidden = true;
     for (const b of document.querySelectorAll<HTMLElement>('[data-look]'))
       b.setAttribute('aria-pressed', String(b.dataset.look === (call.params.look ?? 'original')));
@@ -103,9 +111,13 @@ function start(): void {
   let wait: ReturnType<typeof setTimeout>;
   const change = (next: Call, from?: HTMLElement) => {
     call = next;
-    if (!isCard) session.set(DRAFT, formatCall(call)); // переживёт перезагрузку, «Назад» и смену языка
     $('status').textContent = '';
     syncFields(from);
+    if (!isCard) { // переживёт перезагрузку, «Назад» и смену языка
+      session.set(DRAFT, formatCall(call));
+      session.set(WORDS, written);
+      if (greeting() === page.greeting) session.set(BY_DEFAULT, '1'); else session.remove(BY_DEFAULT);
+    }
     clearTimeout(wait);
     describe();
     wait = setTimeout(() => void show(false), 150);
@@ -120,8 +132,10 @@ function start(): void {
       text.setSelectionRange(at, at);
     }
     $('hint').classList.toggle('on', clean.removedEmoji);
+    written = clean.text;
     change({ ...call, params: { ...call.params, text: clean.text } }, text);
   };
+  showText.addEventListener('change', () => setParam('text', showText.checked ? written.trim() || page.greeting : ''));
   text.addEventListener('compositionstart', () => { composing = true; });
   text.addEventListener('compositionend', () => { composing = false; onText(); });
   text.addEventListener('input', onText);
@@ -148,7 +162,10 @@ function start(): void {
     if (r.call.scene === page.scene) return change(r.call, callBox);
     // Написали другую сцену: открываем её страницу, код остаётся открытым.
     session.set(CODE_OPEN, '1');
-    if (!isCard) session.set(DRAFT, formatCall(r.call));
+    if (!isCard) {
+      session.set(DRAFT, formatCall(r.call));
+      if (r.call.params.text !== page.greeting) session.remove(BY_DEFAULT);
+    }
     location.assign(pageOf(r.call.scene) + (isCard ? encodeCard(r.call) : ''));
   });
 
@@ -202,7 +219,7 @@ function start(): void {
       local.set(STORAGE_KEY, a.hreflang);
       if (isCard) a.hash = encodeCard(call);
     });
-  $('makeYours').addEventListener('click', () => session.remove(DRAFT));
+  $('makeYours').addEventListener('click', () => [DRAFT, WORDS, BY_DEFAULT].forEach((k) => session.remove(k)));
   // Браузер сам восстанавливает поля после «Назад»: возвращаем им настоящее содержимое открытки.
   addEventListener('pageshow', () => syncFields());
   addEventListener('hashchange', () => location.reload());

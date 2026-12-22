@@ -18,7 +18,7 @@ const next = all[(all.indexOf(scene) + 1) % all.length]!;
 const shown = all.indexOf(scene) < 8 ? all.slice(0, 8) : [...all.slice(0, 7), scene];
 const { color, candles } = specs[scene]!;
 const css = (c: readonly number[]) => `rgb(${c.map((x) => Math.round(x * 255)).join(' ')})`;
-const page = { scene, alt: d.sceneAlt[key], errors: d.errors, badLink: d.badLink, copied: d.copied, copyLink: d.copyLink, pause: d.pause, play: d.play };
+const page = { scene, greeting: d.greeting[key], alt: d.sceneAlt[key], errors: d.errors, badLink: d.badLink, copied: d.copied, copyLink: d.copyLink, pause: d.pause, play: d.play };
 ---
 
 <Page locale={locale} path={path} ogImage={`/og/${scene}.jpg`} title={`${d.names[key]}: ${d.title}`} description={d.description}>
@@ -38,7 +38,10 @@ const page = { scene, alt: d.sceneAlt[key], errors: d.errors, badLink: d.badLink
       <p id="status" role="status"></p>
       <input id="link" readonly hidden aria-label={d.linkLabel} />
       <div class="edit">
-        <label for="text">{d.textLabel}</label>
+        <div class="over">
+          <label for="text">{d.textLabel}</label>
+          <label class="check"><input id="showText" type="checkbox" autocomplete="off" />{d.showText}</label>
+        </div>
         <textarea id="text" rows="2" autocomplete="off" placeholder={d.greeting[key]} aria-describedby="hint"></textarea>
         <p class="under"><span id="hint">{d.emojiRemoved}</span><span id="count">0/{MAX_TEXT}</span></p>
         <div class="looks" role="group" aria-label={d.lookLabel}>

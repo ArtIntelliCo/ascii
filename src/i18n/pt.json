@@ -1,7 +1,8 @@
 {
   "title": "Postais ASCII",
   "description": "Imagens animadas feitas de letras e sinais: escolha uma, escreva a sua mensagem e envie a ligação. A imagem é código que o navegador desenha.",
-  "textLabel": "A sua mensagem (opcional)",
+  "textLabel": "A sua mensagem",
+  "showText": "Mostrar texto",
   "emojiRemoved": "Emojis removidos: a imagem é feita só de letras e sinais.",
   "badLink": "A ligação está danificada, por isso aqui está o postal sem o texto.",
   "settings": "Ajustar",
