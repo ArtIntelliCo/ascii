@@ -1,9 +1,9 @@
 {
   "title": "Postais ASCII",
-  "description": "Uma árvore de Natal feita de caracteres. Escreva a sua mensagem e envie a ligação: a imagem é código que o navegador desenha.",
+  "description": "Imagens animadas feitas de letras e sinais: escolha uma, escreva a sua mensagem e envie a ligação. A imagem é código que o navegador desenha.",
   "textLabel": "A sua mensagem",
   "emojiRemoved": "Emojis removidos: a imagem é feita só de letras e sinais.",
-  "badLink": "A ligação está danificada, por isso aqui está uma árvore simples.",
+  "badLink": "A ligação está danificada, por isso aqui está o postal sem o texto.",
   "share": "Partilhar",
   "copied": "Ligação copiada",
   "copyLink": "Copie a ligação:",
@@ -26,14 +26,58 @@
   },
   "errors": {
     "syntax": "O código está incompleto ou tem algo a mais.",
-    "unknown-scene": "Essa cena não existe. Disponível: tree.",
-    "unknown-param": "Esse parâmetro não existe. Disponíveis: text, look.",
-    "bad-value": "O valor não serve: text fica entre aspas, look é original, dots, blocks, binary ou letters."
+    "unknown-scene": "Essa cena não existe. Disponíveis: {list}.",
+    "unknown-param": "Esse parâmetro não existe. Disponíveis: {list}.",
+    "bad-value": "Esse valor não serve. Pode ser: {list}."
   },
   "greeting": {
-    "tree": "Feliz Natal e Feliz Ano Novo!"
+    "tree": "Feliz Natal e Feliz Ano Novo!",
+    "flower": "É para ti!",
+    "aurora": "Pede um desejo",
+    "fireworks": "Viva! Vamos festejar!",
+    "heart": "Amo-te",
+    "cake": "Feliz aniversário!",
+    "globe": "Calor e aconchego!",
+    "balloons": "Parabéns!",
+    "space": "És o meu universo",
+    "rain": "Penso em ti"
   },
   "sceneAlt": {
-    "tree": "Uma árvore de Natal em ASCII a rodar, com fitas douradas, bolas, luzes a piscar, uma estrela no topo e presentes por baixo"
+    "tree": "Uma árvore de Natal em ASCII a rodar, com fitas douradas, bolas, luzes a piscar, uma estrela no topo e presentes por baixo",
+    "flower": "Uma flor com pétalas escritas com palavras: abre-se, a câmara entra a voar e volta a sair",
+    "aurora": "Aurora boreal sobre montanhas e um lago, com estrelas e o reflexo na água",
+    "fireworks": "Fogo de artifício sobre uma cidade à noite junto a um rio",
+    "heart": "Um coração a bater, cheio de palavras",
+    "cake": "Um bolo de três andares com velas acesas e confetes",
+    "globe": "Um globo de neve: lá dentro, um casal dança sob um candeeiro enquanto neva",
+    "balloons": "Balões coloridos a subir no céu do amanhecer",
+    "space": "Um voo entre as estrelas até um planeta com um anel de palavras",
+    "rain": "Gotas numa janela à noite, com as luzes desfocadas da cidade atrás"
+  },
+  "intro": "Imagens vivas feitas de letras e sinais. Veja-as apenas ou escreva uma mensagem e envie a ligação.",
+  "all": "Todos os postais",
+  "next": "Mais um",
+  "colorLabel": "Cor",
+  "candlesLabel": "Velas",
+  "tapHint": "Toque no bolo para apagar as velas.",
+  "colors": {
+    "pink": "Rosa",
+    "red": "Vermelho",
+    "gold": "Dourado",
+    "green": "Verde",
+    "blue": "Azul",
+    "violet": "Violeta"
+  },
+  "names": {
+    "tree": "Árvore de Natal",
+    "flower": "Flor de palavras",
+    "aurora": "Aurora boreal",
+    "fireworks": "Fogo de artifício",
+    "heart": "Coração",
+    "cake": "Bolo com velas",
+    "globe": "Globo de neve",
+    "balloons": "Balões",
+    "space": "Planeta",
+    "rain": "Chuva na janela"
   }
 }

@@ -1,9 +1,9 @@
 {
   "title": "ASCII cards",
-  "description": "A Christmas tree made of characters. Add your greeting and send the link: the picture is code that the browser draws.",
+  "description": "Animated pictures made of letters and symbols: pick one, add your greeting and send the link. The picture is code that the browser draws.",
   "textLabel": "Your greeting",
   "emojiRemoved": "Emoji removed: the picture is made of letters and signs only.",
-  "badLink": "This link is damaged, so here is a plain tree.",
+  "badLink": "The link is damaged, so here is the card without its text.",
   "share": "Share",
   "copied": "Link copied",
   "copyLink": "Copy the link:",
@@ -26,14 +26,58 @@
   },
   "errors": {
     "syntax": "The code is unfinished or has something extra in it.",
-    "unknown-scene": "There is no such scene. Available: tree.",
-    "unknown-param": "There is no such parameter. Available: text, look.",
-    "bad-value": "That value doesn't fit: text goes in quotes, look is original, dots, blocks, binary or letters."
+    "unknown-scene": "There is no such scene. Available: {list}.",
+    "unknown-param": "There is no such parameter. Available: {list}.",
+    "bad-value": "This value does not fit. Allowed: {list}."
   },
   "greeting": {
-    "tree": "Merry Christmas and Happy New Year!"
+    "tree": "Merry Christmas and Happy New Year!",
+    "flower": "This is for you!",
+    "aurora": "Make a wish",
+    "fireworks": "Hooray! Let’s celebrate!",
+    "heart": "I love you",
+    "cake": "Happy birthday!",
+    "globe": "Stay warm and cosy!",
+    "balloons": "Congratulations!",
+    "space": "You are my universe",
+    "rain": "Thinking of you"
   },
   "sceneAlt": {
-    "tree": "A rotating ASCII Christmas tree with tinsel, baubles, twinkling lights, a star on top and presents underneath"
+    "tree": "A rotating ASCII Christmas tree with tinsel, baubles, twinkling lights, a star on top and presents underneath",
+    "flower": "A flower with petals written in words: it opens, the camera flies inside and comes back",
+    "aurora": "Northern lights over mountains and a lake, with stars and a reflection in the water",
+    "fireworks": "Fireworks over a night city by a river",
+    "heart": "A beating heart filled with words",
+    "cake": "A three-tier cake with burning candles and confetti",
+    "globe": "A snow globe: inside, a couple dances under a street lamp in the snow",
+    "balloons": "Colourful balloons rising into a sunrise sky",
+    "space": "A flight through the stars to a planet with a ring of words",
+    "rain": "Raindrops on a night window with blurred city lights behind it"
+  },
+  "intro": "Living pictures made of letters and symbols. Just watch them, or add a greeting and send the link.",
+  "all": "All cards",
+  "next": "Another one",
+  "colorLabel": "Colour",
+  "candlesLabel": "Candles",
+  "tapHint": "Tap the cake to blow out the candles.",
+  "colors": {
+    "pink": "Pink",
+    "red": "Red",
+    "gold": "Gold",
+    "green": "Green",
+    "blue": "Blue",
+    "violet": "Violet"
+  },
+  "names": {
+    "tree": "Christmas tree",
+    "flower": "Flower of words",
+    "aurora": "Northern lights",
+    "fireworks": "Fireworks",
+    "heart": "Heart",
+    "cake": "Birthday cake",
+    "globe": "Snow globe",
+    "balloons": "Balloons",
+    "space": "Planet",
+    "rain": "Rain on the window"
   }
 }

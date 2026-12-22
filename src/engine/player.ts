@@ -57,6 +57,11 @@ export class Player {
     this.redraw();
   }
 
+  tap(x: number, y: number): void {
+    this.scene?.tap?.(x, y, this.time);
+    if (this.paused) this.redraw();
+  }
+
   /** Вкладка скрыта или сцена ушла с экрана: не рисуем, но и паузу человека не трогаем. */
   setVisible(v: boolean): void {
     this.visible = v;

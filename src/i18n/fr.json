@@ -1,9 +1,9 @@
 {
   "title": "Cartes ASCII",
-  "description": "Un sapin de Noël fait de caractères. Écrivez votre message et envoyez le lien : l'image est du code que le navigateur dessine.",
+  "description": "Des images animées faites de lettres et de signes : choisissez, ajoutez votre message et envoyez le lien. L’image est du code dessiné par le navigateur.",
   "textLabel": "Votre message",
   "emojiRemoved": "Émojis retirés : l'image n'est faite que de lettres et de signes.",
-  "badLink": "Ce lien est abîmé, voici donc un sapin tout simple.",
+  "badLink": "Le lien est endommagé, voici donc la carte sans son texte.",
   "share": "Partager",
   "copied": "Lien copié",
   "copyLink": "Copiez le lien :",
@@ -26,14 +26,58 @@
   },
   "errors": {
     "syntax": "Le code est incomplet ou contient quelque chose en trop.",
-    "unknown-scene": "Cette scène n'existe pas. Disponible : tree.",
-    "unknown-param": "Ce paramètre n'existe pas. Disponibles : text, look.",
-    "bad-value": "Valeur incorrecte : text entre guillemets, look vaut original, dots, blocks, binary ou letters."
+    "unknown-scene": "Cette scène n’existe pas. Disponibles : {list}.",
+    "unknown-param": "Ce paramètre n’existe pas. Disponibles : {list}.",
+    "bad-value": "Cette valeur ne convient pas. Possible : {list}."
   },
   "greeting": {
-    "tree": "Joyeux Noël et bonne année !"
+    "tree": "Joyeux Noël et bonne année !",
+    "flower": "C’est pour toi !",
+    "aurora": "Fais un vœu",
+    "fireworks": "Hourra ! C’est la fête !",
+    "heart": "Je t’aime",
+    "cake": "Joyeux anniversaire !",
+    "globe": "Chaleur et douceur !",
+    "balloons": "Félicitations !",
+    "space": "Tu es mon univers",
+    "rain": "Je pense à toi"
   },
   "sceneAlt": {
-    "tree": "Un sapin de Noël en ASCII qui tourne, avec guirlande, boules, lumières scintillantes, une étoile au sommet et des cadeaux au pied"
+    "tree": "Un sapin de Noël en ASCII qui tourne, avec guirlande, boules, lumières scintillantes, une étoile au sommet et des cadeaux au pied",
+    "flower": "Une fleur aux pétales écrits avec des mots : elle s’ouvre, la caméra y entre puis en ressort",
+    "aurora": "Une aurore boréale au-dessus des montagnes et d’un lac, avec des étoiles et leur reflet dans l’eau",
+    "fireworks": "Un feu d’artifice au-dessus d’une ville la nuit, au bord d’un fleuve",
+    "heart": "Un cœur qui bat, rempli de mots",
+    "cake": "Un gâteau à trois étages avec des bougies allumées et des confettis",
+    "globe": "Une boule à neige : un couple y danse sous un réverbère, il neige",
+    "balloons": "Des ballons colorés s’élèvent dans le ciel de l’aube",
+    "space": "Un vol parmi les étoiles vers une planète à l’anneau de mots",
+    "rain": "Des gouttes sur une fenêtre la nuit, les lumières floues de la ville derrière"
+  },
+  "intro": "Des images vivantes faites de lettres et de signes. Regardez-les, ou ajoutez un message et envoyez le lien.",
+  "all": "Toutes les cartes",
+  "next": "Une autre",
+  "colorLabel": "Couleur",
+  "candlesLabel": "Bougies",
+  "tapHint": "Touchez le gâteau pour souffler les bougies.",
+  "colors": {
+    "pink": "Rose",
+    "red": "Rouge",
+    "gold": "Or",
+    "green": "Vert",
+    "blue": "Bleu",
+    "violet": "Violet"
+  },
+  "names": {
+    "tree": "Sapin de Noël",
+    "flower": "Fleur de mots",
+    "aurora": "Aurore boréale",
+    "fireworks": "Feu d’artifice",
+    "heart": "Cœur",
+    "cake": "Gâteau d’anniversaire",
+    "globe": "Boule à neige",
+    "balloons": "Ballons",
+    "space": "Planète",
+    "rain": "Pluie à la fenêtre"
   }
 }

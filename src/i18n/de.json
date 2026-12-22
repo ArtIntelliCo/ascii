@@ -1,9 +1,9 @@
 {
   "title": "ASCII-Karten",
-  "description": "Ein Weihnachtsbaum aus Zeichen. Schreiben Sie Ihren Gruß und verschicken Sie den Link: Das Bild ist Code, den der Browser zeichnet.",
+  "description": "Animierte Bilder aus Buchstaben und Zeichen: Motiv wählen, Gruß eintragen, Link verschicken. Das Bild ist Code, den der Browser zeichnet.",
   "textLabel": "Ihr Gruß",
   "emojiRemoved": "Emojis entfernt: Das Bild besteht nur aus Buchstaben und Zeichen.",
-  "badLink": "Der Link ist beschädigt, deshalb sehen Sie hier einen einfachen Baum.",
+  "badLink": "Der Link ist beschädigt, deshalb sehen Sie die Karte ohne Text.",
   "share": "Teilen",
   "copied": "Link kopiert",
   "copyLink": "Link kopieren:",
@@ -26,14 +26,58 @@
   },
   "errors": {
     "syntax": "Der Code ist unvollständig oder enthält etwas zu viel.",
-    "unknown-scene": "Diese Szene gibt es nicht. Verfügbar: tree.",
-    "unknown-param": "Diesen Parameter gibt es nicht. Verfügbar: text, look.",
-    "bad-value": "Der Wert passt nicht: text in Anführungszeichen, look ist original, dots, blocks, binary oder letters."
+    "unknown-scene": "Diese Szene gibt es nicht. Verfügbar: {list}.",
+    "unknown-param": "Diesen Parameter gibt es nicht. Verfügbar: {list}.",
+    "bad-value": "Dieser Wert passt nicht. Erlaubt: {list}."
   },
   "greeting": {
-    "tree": "Frohe Weihnachten und ein gutes neues Jahr!"
+    "tree": "Frohe Weihnachten und ein gutes neues Jahr!",
+    "flower": "Für dich!",
+    "aurora": "Wünsch dir was",
+    "fireworks": "Hurra! Lass uns feiern!",
+    "heart": "Ich liebe dich",
+    "cake": "Alles Gute zum Geburtstag!",
+    "globe": "Hab es warm und gemütlich!",
+    "balloons": "Herzlichen Glückwunsch!",
+    "space": "Du bist mein Universum",
+    "rain": "Ich denke an dich"
   },
   "sceneAlt": {
-    "tree": "Ein sich drehender ASCII-Weihnachtsbaum mit Lametta, Kugeln, funkelnden Lichtern, einem Stern an der Spitze und Geschenken darunter"
+    "tree": "Ein sich drehender ASCII-Weihnachtsbaum mit Lametta, Kugeln, funkelnden Lichtern, einem Stern an der Spitze und Geschenken darunter",
+    "flower": "Eine Blume mit Blütenblättern aus Worten: Sie öffnet sich, die Kamera fliegt hinein und wieder heraus",
+    "aurora": "Polarlicht über Bergen und einem See, mit Sternen und Spiegelung im Wasser",
+    "fireworks": "Feuerwerk über einer nächtlichen Stadt am Fluss",
+    "heart": "Ein schlagendes Herz voller Worte",
+    "cake": "Eine dreistöckige Torte mit brennenden Kerzen und Konfetti",
+    "globe": "Eine Schneekugel: Darin tanzt ein Paar im Schnee unter einer Laterne",
+    "balloons": "Bunte Luftballons steigen in den Morgenhimmel",
+    "space": "Ein Flug durch die Sterne zu einem Planeten mit einem Ring aus Worten",
+    "rain": "Regentropfen an einem nächtlichen Fenster, dahinter verschwommene Lichter der Stadt"
+  },
+  "intro": "Lebendige Bilder aus Buchstaben und Zeichen. Einfach ansehen oder einen Gruß eintragen und den Link verschicken.",
+  "all": "Alle Karten",
+  "next": "Noch eine",
+  "colorLabel": "Farbe",
+  "candlesLabel": "Kerzen",
+  "tapHint": "Tippen Sie auf die Torte, um die Kerzen auszupusten.",
+  "colors": {
+    "pink": "Rosa",
+    "red": "Rot",
+    "gold": "Gold",
+    "green": "Grün",
+    "blue": "Blau",
+    "violet": "Violett"
+  },
+  "names": {
+    "tree": "Weihnachtsbaum",
+    "flower": "Blume aus Worten",
+    "aurora": "Polarlicht",
+    "fireworks": "Feuerwerk",
+    "heart": "Herz",
+    "cake": "Geburtstagstorte",
+    "globe": "Schneekugel",
+    "balloons": "Luftballons",
+    "space": "Planet",
+    "rain": "Regen am Fenster"
   }
 }

@@ -10,12 +10,13 @@ layout(location=0) in vec2 corner;
 layout(location=1) in vec4 place;  // x, y, кегль, ячейка атласа
 layout(location=2) in vec4 color;
 layout(location=3) in float glow;
+layout(location=4) in vec4 axes;
 uniform vec2 view;
 uniform float glowPass;
 out vec2 uv;
 out vec4 tint;
 void main() {
-  vec2 p = place.xy + corner * place.z * .5 * vec2(1.25);
+  vec2 p = place.xy + place.z * .625 * (corner.x * axes.xy + corner.y * axes.zw);
   gl_Position = vec4(p.x / view.x * 2. - 1., 1. - p.y / view.y * 2., 0., 1.);
   uv = (vec2(mod(place.w, 16.), floor(place.w / 16.)) + corner * .5 + .5) / 16.;
   tint = glowPass > 0. ? vec4(color.rgb, color.a * glow) : color;
@@ -52,7 +53,7 @@ out vec4 o;
 void main() { o = vec4(texture(image, uv).rgb * 1.3, 0.); }`;
 
 const CELL = 64; // ячейка атласа, пиксели
-const FLOATS = 9;
+const FLOATS = 13;
 interface Target { texture: WebGLTexture; frame: WebGLFramebuffer; w: number; h: number }
 
 /** Рисует Batch через WebGL2: все знаки одним вызовом, затем свечение поверх. */
@@ -190,6 +191,7 @@ export class Renderer {
       data[o] = batch.x[i]!; data[o + 1] = batch.y[i]!; data[o + 2] = batch.size[i]!; data[o + 3] = slot;
       data[o + 4] = batch.r[i]!; data[o + 5] = batch.g[i]!; data[o + 6] = batch.b[i]!; data[o + 7] = batch.alpha[i]!;
       data[o + 8] = batch.glow[i]!;
+      data[o + 9] = batch.ax[i]!; data[o + 10] = batch.ay[i]!; data[o + 11] = batch.bx[i]!; data[o + 12] = batch.by[i]!;
     }
   }
 
@@ -236,7 +238,7 @@ export class Renderer {
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     this.instances = gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER, this.instances);
-    [[1, 4, 0], [2, 4, 16], [3, 1, 32]].forEach(([index, size, offset]) => {
+    [[1, 4, 0], [2, 4, 16], [3, 1, 32], [4, 4, 36]].forEach(([index, size, offset]) => {
       gl.enableVertexAttribArray(index!);
       gl.vertexAttribPointer(index!, size!, gl.FLOAT, false, FLOATS * 4, offset!);
       gl.vertexAttribDivisor(index!, 1);

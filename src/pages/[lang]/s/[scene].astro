@@ -7,4 +7,4 @@ export const getStaticPaths = () =>
 const { lang, scene } = Astro.params;
 ---
 
-<ScenePage locale={lang as Locale} scene={scene!} path={`/s/${scene}/`} />
+<ScenePage locale={lang as Locale} scene={scene!} />

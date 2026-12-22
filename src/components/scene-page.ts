@@ -1,38 +1,20 @@
-import { formatCall, parseCall, type Call, type CallErrorCode } from '../card/call';
+import { formatCall, parseCall, type Call, type CallErrorCode, type ParamSpec, type Value } from '../card/call';
 import { decodeCard, encodeCard } from '../card/link';
 import { cleanText, graphemes, MAX_TEXT } from '../card/text';
 import { Player } from '../engine/player';
-import { FONT, Renderer } from '../engine/renderer';
-import { isLocale, localePath, pickLocale, STORAGE_KEY } from '../i18n/locales';
+import { Renderer } from '../engine/renderer';
+import { localePath, STORAGE_KEY, type Locale } from '../i18n/locales';
 import { scenes, specs } from '../scenes';
+import { fontReady, local, session, switchLocale } from './browser';
 
 interface PageData {
   scene: string; greeting: string; alt: string; errors: Record<CallErrorCode, string>;
   badLink: string; copied: string; copyLink: string; pause: string; play: string;
 }
-const DRAFT = 'aic-draft';
+const DRAFT = 'aic-draft', CODE_OPEN = 'aic-code';
+/** Допустимое значение параметра — так, как его пишут в коде. */
+const allowed = (p: ParamSpec) => (p.type === 'text' ? '"…"' : p.type === 'int' ? `${p.min}–${p.max}` : p.options.map((o) => `"${o}"`).join(' | '));
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-/** Хранилище может быть запрещено настройками браузера. */
-const store = (kind: 'localStorage' | 'sessionStorage') => ({
-  get(k: string) { try { return window[kind].getItem(k); } catch { return null; } },
-  set(k: string, v: string) { try { window[kind].setItem(k, v); } catch { /* запрещено */ } },
-  remove(k: string) { try { window[kind].removeItem(k); } catch { /* запрещено */ } },
-});
-const local = store('localStorage'), session = store('sessionStorage');
-
-/** Адрес без префикса открываем на языке зрителя. true — уходим на другую страницу. */
-function switchLocale(): boolean {
-  const { pathname, search, hash } = location;
-  const want = pickLocale({
-    path: pathname, stored: local.get(STORAGE_KEY), languages: navigator.languages ?? [navigator.language],
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone ?? '', bot: /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent),
-  });
-  if (isLocale(pathname.split('/')[1])) local.set(STORAGE_KEY, want);
-  if (want === document.documentElement.lang) return false;
-  location.replace(localePath(want, pathname) + search + hash);
-  return true;
-}
-
 function start(): void {
   const page = JSON.parse($('page').textContent!) as PageData;
   const def = scenes[page.scene]!;
@@ -42,7 +24,10 @@ function start(): void {
   const opened = decodeCard(location.hash, specs);
   const isCard = opened?.ok === true && opened.call.scene === page.scene;
   const draft = opened ? null : parseCall(session.get(DRAFT) ?? '', specs);
-  let call: Call = isCard ? opened.call : draft?.ok && draft.call.scene === page.scene ? draft.call : { scene: page.scene, params: { text: '' } };
+  /** Та же открытка с другой сценой: переносим всё, что новая сцена умеет. */
+  const inScene = (from: Call, scene: string): Call =>
+    ({ scene, params: Object.fromEntries(Object.entries(from.params).filter(([k]) => k in specs[scene]!)) });
+  let call: Call = isCard ? opened.call : draft?.ok ? inScene(draft.call, page.scene) : { scene: page.scene, params: { text: '' } };
 
   document.documentElement.classList.remove('booting');
   document.body.classList.add(isCard ? 'card' : 'editor');
@@ -60,12 +45,11 @@ function start(): void {
   const syncPlayButtons = () => {
     if (!player) return;
     $('play').hidden = !player.paused;
-    $('pause').textContent = player.paused ? page.play : page.pause;
+    const label = player.paused ? page.play : page.pause;
+    $('pause').textContent = player.paused ? '▶\uFE0E' : '❚❚';
+    $('pause').title = label;
+    $('pause').setAttribute('aria-label', label);
   };
-  /** Шрифт разбит на части по алфавитам: ждём те, что нужны этому тексту, но не дольше двух секунд. */
-  const fontReady = (sample: string) =>
-    Promise.race([document.fonts.load(`700 40px ${FONT}`, sample).catch(() => []), new Promise((r) => setTimeout(r, 2000))]);
-
   let shows = 0;
   const show = async (first: boolean) => {
     const words = greeting();
@@ -92,6 +76,8 @@ function start(): void {
   }
 
   // ---------- поле, вид и код — разные формы одной открытки
+  const candles = document.getElementById('candles') as HTMLInputElement | null;
+  const defaultOf = (name: string) => { const p = specs[page.scene]![name]; return p && 'default' in p ? p.default : ''; };
   const syncFields = (from?: HTMLElement) => {
     const words = String(call.params.text ?? '');
     if (from !== text) text.value = words;
@@ -100,7 +86,12 @@ function start(): void {
     link.hidden = true;
     for (const b of document.querySelectorAll<HTMLElement>('[data-look]'))
       b.setAttribute('aria-pressed', String(b.dataset.look === (call.params.look ?? 'original')));
+    for (const b of document.querySelectorAll<HTMLElement>('[data-color]'))
+      b.setAttribute('aria-pressed', String(b.dataset.color === (call.params.color ?? defaultOf('color'))));
+    if (candles && from !== candles) candles.value = String(call.params.candles ?? defaultOf('candles'));
   };
+  const pageOf = (scene: string) => localePath(document.documentElement.lang as Locale, `/s/${scene}/`);
+  const setParam = (name: string, value: Value) => change({ ...call, params: { ...call.params, [name]: value } });
   let wait: ReturnType<typeof setTimeout>;
   const change = (next: Call, from?: HTMLElement) => {
     call = next;
@@ -127,20 +118,45 @@ function start(): void {
   text.addEventListener('compositionend', () => { composing = false; onText(); });
   text.addEventListener('input', onText);
   for (const b of document.querySelectorAll<HTMLElement>('[data-look]'))
-    b.addEventListener('click', () => change({ ...call, params: { ...call.params, look: b.dataset.look! } }));
+    b.addEventListener('click', () => setParam('look', b.dataset.look!));
+  for (const b of document.querySelectorAll<HTMLElement>('[data-color]'))
+    b.addEventListener('click', () => setParam('color', b.dataset.color!));
+  candles?.addEventListener('input', () => {
+    const n = Math.round(Number(candles.value));
+    if (candles.value && n >= 1) change({ ...call, params: { ...call.params, candles: Math.min(100, n) } }, candles);
+  });
+  candles?.addEventListener('blur', () => syncFields());
   callBox.addEventListener('input', () => {
     const r = parseCall(callBox.value, specs);
-    $('callError').textContent = r.ok ? '' : page.errors[r.code];
-    if (r.ok) change(r.call, callBox);
+    if (!r.ok) {
+      const params = specs[/^\s*(\w+)/.exec(callBox.value)?.[1] ?? ''] ?? specs[page.scene]!;
+      const list = r.code === 'unknown-scene' ? Object.keys(specs).join(', ')
+        : r.code === 'unknown-param' ? Object.keys(params).join(', ')
+        : Object.entries(params).map(([k, p]) => `${k}: ${allowed(p)}`).join(', ');
+      $('callError').textContent = page.errors[r.code].replace('{list}', list);
+      return;
+    }
+    $('callError').textContent = '';
+    if (r.call.scene === page.scene) return change(r.call, callBox);
+    // Написали другую сцену: открываем её страницу, код остаётся открытым.
+    session.set(CODE_OPEN, '1');
+    if (!isCard) session.set(DRAFT, formatCall(r.call));
+    location.assign(pageOf(r.call.scene) + (isCard ? encodeCard(r.call) : ''));
   });
 
   // ---------- кнопки
-  stage.addEventListener('click', reveal);
-  $('codeBtn').addEventListener('click', () => {
-    const open = ($('code').hidden = !$('code').hidden);
-    document.body.classList.toggle('with-code', !open);
-    $('codeBtn').setAttribute('aria-expanded', String(!open));
+  stage.addEventListener('click', (e) => {
+    const box = stage.getBoundingClientRect();
+    player?.tap(e.clientX - box.left, e.clientY - box.top);
+    reveal();
   });
+  const showCode = (open: boolean) => {
+    $('code').hidden = !open;
+    document.body.classList.toggle('with-code', open);
+    $('codeBtn').setAttribute('aria-expanded', String(open));
+  };
+  $('codeBtn').addEventListener('click', () => showCode($('code').hidden === true));
+  if (session.get(CODE_OPEN)) { session.remove(CODE_OPEN); showCode(true); reveal(); }
   $('play').addEventListener('click', (e) => { e.stopPropagation(); player?.play(); syncPlayButtons(); });
   $('pause').addEventListener('click', () => { if (player?.paused) player.play(); else player?.pause(); syncPlayButtons(); });
   $('again').addEventListener('click', () => { player?.restart(); syncPlayButtons(); });

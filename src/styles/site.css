@@ -45,18 +45,29 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 #hint { visibility: hidden; color: var(--gold); }
 #hint.on { visibility: visible; }
 #hint:not(.on) { height: 1.5em; overflow: hidden; }
-button, a.main { font: 14px/1.2 var(--mono); min-height: 44px; padding: 0 13px; color: var(--ink); background: #0a0e18; border: 1px solid var(--line); border-radius: 0; cursor: pointer; }
-button:hover { border-color: var(--green); }
+button, a.main, .actions a { font: 14px/1.2 var(--mono); min-height: 44px; padding: 0 13px; color: var(--ink); background: #0a0e18; border: 1px solid var(--line); border-radius: 0; cursor: pointer; }
+button:hover, .actions a:hover { border-color: var(--green); }
 button[aria-pressed="true"] { color: #04060b; background: var(--green); border-color: var(--green); }
 .main { font-weight: 700; }
 button.main, a.main { color: #1a1203; background: var(--gold); border-color: var(--gold); }
-a.main { display: inline-flex; align-items: center; text-decoration: none; }
+.actions a { display: inline-flex; align-items: center; text-decoration: none; }
 .looks { display: flex; gap: 6px; overflow-x: auto; margin: 4px 0 8px; padding: 2px; scrollbar-width: none; }
 .looks button { flex: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
-@media (max-width: 480px) { .actions button { padding: 0 9px; font-size: 13px; } }
+.actions button, .actions a { padding: 0 11px; }
+@media (max-width: 480px) { .actions button, .actions a { padding: 0 9px; font-size: 13px; } }
+.actions .icon { width: 44px; padding: 0; }
+@media (max-width: 480px) { .actions { gap: 5px; } .actions .icon { width: 40px; } }
 #status { color: var(--gold); font-size: 13px; }
 #link { margin-bottom: 8px; }
+.colors { display: flex; gap: 6px; margin: 0 0 8px; padding: 2px; }
+.colors button { flex: none; width: 44px; padding: 0; background: radial-gradient(circle, var(--swatch) 0 10px, transparent 11px) #0a0e18; }
+.colors button[aria-pressed="true"] { background: radial-gradient(circle, var(--swatch) 0 14px, transparent 15px) #0a0e18; border-color: var(--ink); }
+.number { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.number label { margin: 0; }
+.number input { width: 5.5em; min-height: 44px; padding: 0 11px; font: 16px/1 var(--mono); color: var(--ink); background: #0a0e18; border: 1px solid var(--line); border-radius: 0; }
+.tip { font-size: 13px; color: var(--dim); margin-bottom: 6px; }
+.card .tip { text-align: center; }
 #code { margin-top: 12px; }
 #call { color: #ffd9a0; }
 #callError { min-height: 1.5em; font-size: 13px; color: var(--bad); }
@@ -65,7 +76,7 @@ h2 span { color: var(--ink); }
 pre { max-height: 60dvh; overflow: auto; padding: 12px; font: 13px/1.5 var(--mono); color: #aab2c3; background: #0a0e18; border: 1px solid var(--line); }
 
 /* Открытка: сначала только сцена. Место под кнопки занято сразу, чтобы картинка потом не прыгнула. */
-.editor #makeYours, .card .edit { display: none; }
+.editor #makeYours, .editor #all, .card .edit { display: none; }
 .card header, .card #controls { transition: opacity .5s; }
 .card:not(.revealed) header, .card:not(.revealed) #controls { visibility: hidden; opacity: 0; }
 .card .actions { justify-content: center; }
@@ -83,3 +94,18 @@ pre { max-height: 60dvh; overflow: auto; padding: 12px; font: 13px/1.5 var(--mon
   .editor .actions { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Галерея */
+body.gallery { display: block; height: auto; min-height: 100dvh; overflow: visible; }
+.gallery main { display: block; max-width: 1240px; margin: 0 auto; padding: 18px 14px 48px; }
+.gallery h1 { font-size: clamp(26px, 5vw, 42px); line-height: 1.15; }
+.intro { max-width: 62ch; margin: 10px 0 24px; color: var(--dim); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; padding: 0; list-style: none; }
+.tile { display: block; color: var(--ink); text-decoration: none; border: 1px solid var(--line); }
+.tile:hover, .tile:has(canvas.on) { border-color: var(--green); }
+.frame { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.frame img, .frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.frame canvas { opacity: 0; transition: opacity .3s; }
+.frame canvas.on { opacity: 1; }
+.name { display: block; padding: 10px 12px; border-top: 1px solid var(--line); }
+@media (max-width: 480px) { .tiles { grid-template-columns: 1fr; } }

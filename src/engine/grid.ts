@@ -11,6 +11,15 @@ const RAMPS: Record<Exclude<Look, 'original'>, string[]> = {
   letters: [...'iltfcvxzYUJCLQOZMW'],
 };
 
+/** Знак для точки: свой у вида original, иначе из набора вида по яркости c. */
+export function lookChar(look: Look, ch: string, c: RGB, a: number, b: number): string {
+  if (look === 'original') return ch;
+  const ramp = RAMPS[look];
+  if (look === 'binary') return ramp[hash2(a, b) < 0.5 ? 0 : 1]!;
+  const light = 0.3 * c[0] + 0.55 * c[1] + 0.15 * c[2];
+  return ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(light * ramp.length)))]!;
+}
+
 /** Сетка символов: в каждой ячейке остаётся ближайший к зрителю знак (больший z). */
 export class Grid {
   readonly cols: number;
@@ -50,15 +59,7 @@ export class Grid {
       if (this.z[i] === -Infinity) continue;
       const col = i % this.cols, row = (i / this.cols) | 0;
       const c = this.color[i]!;
-      out.push(this.pick(this.ch[i]!, c, col, row), (col + 0.5) * this.cellW, (row + 0.5) * this.cellH, this.size, c, 1, this.glow[i]!);
+      out.push(lookChar(this.look, this.ch[i]!, c, col, row), (col + 0.5) * this.cellW, (row + 0.5) * this.cellH, this.size, c, 1, this.glow[i]!);
     }
-  }
-
-  private pick(ch: string, c: RGB, col: number, row: number): string {
-    if (this.look === 'original') return ch;
-    const ramp = RAMPS[this.look];
-    if (this.look === 'binary') return ramp[hash2(col, row) < 0.5 ? 0 : 1]!;
-    const light = 0.3 * c[0] + 0.55 * c[1] + 0.15 * c[2];
-    return ramp[Math.min(ramp.length - 1, Math.floor(light * ramp.length))]!;
   }
 }

@@ -3,12 +3,12 @@ import { mkdirSync, readdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
 
-const names = readdirSync('src/scenes').filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3));
+const names = readdirSync('src/scenes').filter((f) => f.endsWith('.js') && f !== 'kit.js').map((f) => f.slice(0, -3));
 const server = await createServer({ configFile: false, logLevel: 'error', server: { port: 4398 } });
 await server.listen();
 const browser = await chromium.launch();
 try {
-  for (const [dir, viewport, deviceScaleFactor] of [['posters', { width: 390, height: 844 }, 2], ['og', { width: 1200, height: 630 }, 1]]) {
+  for (const [dir, viewport, deviceScaleFactor] of [['thumbs', { width: 320, height: 400 }, 1.5], ['posters', { width: 390, height: 844 }, 2], ['og', { width: 1200, height: 630 }, 1]]) {
     mkdirSync(`public/${dir}`, { recursive: true });
     for (const name of names) {
       const page = await browser.newPage({ viewport, deviceScaleFactor });

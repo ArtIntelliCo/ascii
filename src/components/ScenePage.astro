@@ -1,25 +1,31 @@
 ---
 import Page from '../layouts/Page.astro';
 import LangSwitch from './LangSwitch.astro';
-import { t, type Locale } from '../i18n';
+import { localePath, t, type Locale } from '../i18n';
 import { LOOKS } from '../engine/types';
 import { MAX_TEXT } from '../card/text';
-import { sceneSource } from '../scenes';
+import { scenes, sceneSource, specs } from '../scenes';
+import { COLORS } from '../scenes/kit.js';
 
-interface Props { locale: Locale; scene: string; path: string }
-const { locale, scene, path } = Astro.props;
+interface Props { locale: Locale; scene: string }
+const { locale, scene } = Astro.props;
+const path = `/s/${scene}/`;
 const d = t(locale);
 const key = scene as keyof typeof d.greeting;
+const all = Object.keys(scenes);
+const next = all[(all.indexOf(scene) + 1) % all.length]!;
+const { color, candles } = specs[scene]!;
+const css = (c: readonly number[]) => `rgb(${c.map((x) => Math.round(x * 255)).join(' ')})`;
 const page = { scene, greeting: d.greeting[key], alt: d.sceneAlt[key], errors: d.errors, badLink: d.badLink, copied: d.copied, copyLink: d.copyLink, pause: d.pause, play: d.play };
 ---
 
-<Page locale={locale} path={path} ogImage={`/og/${scene}.jpg`}>
+<Page locale={locale} path={path} ogImage={`/og/${scene}.jpg`} title={`${d.names[key]}: ${d.title}`} description={d.description}>
   <header>
-    <a class="brand" href="https://artintellico.com/"><img src="/logo.svg" alt="" width="20" height="24" />ArtIntelliCo</a>
+    <a class="brand" id="home" href={localePath(locale, '/')}><img src="/logo.svg" alt="" width="20" height="24" />← {d.all}</a>
     <LangSwitch locale={locale} path={path} />
   </header>
   <main>
-    <h1 class="sr">{d.title}</h1>
+    <h1 class="sr">{d.names[key]}</h1>
     <div id="stage">
       <img id="poster" src={`/posters/${scene}.jpg`} alt="" hidden />
       <canvas id="scene" role="img" aria-label={d.sceneAlt[key]}></canvas>
@@ -36,13 +42,26 @@ const page = { scene, greeting: d.greeting[key], alt: d.sceneAlt[key], errors: d
         <div class="looks" role="group" aria-label={d.lookLabel}>
           {LOOKS.map((l) => <button data-look={l} aria-pressed={l === 'original' ? 'true' : 'false'}>{d.looks[l]}</button>)}
         </div>
+        {color?.type === 'choice' && (
+          <div class="colors" role="group" aria-label={d.colorLabel}>
+            {color.options.map((c) => (
+              <button data-color={c} aria-pressed={c === color.default ? 'true' : 'false'} aria-label={d.colors[c as keyof typeof d.colors]} title={d.colors[c as keyof typeof d.colors]} style={`--swatch:${css(COLORS[c as keyof typeof COLORS])}`} />
+            ))}
+          </div>
+        )}
+        {candles?.type === 'int' && (
+          <p class="number"><label for="candles">{d.candlesLabel}</label><input id="candles" type="number" inputmode="numeric" min={candles.min} max={candles.max} value={candles.default} autocomplete="off" /></p>
+        )}
       </div>
+      {scene === 'cake' && <p class="tip">{d.tapHint}</p>}
       <div class="actions">
         <button id="share" class="main edit">{d.share}</button>
-        <a id="makeYours" class="main" href={path}>{d.makeYours}</a>
+        <a id="makeYours" class="main" href={localePath(locale, path)}>{d.makeYours}</a>
+        <a id="all" href={localePath(locale, '/')}>{d.all}</a>
         <button id="codeBtn" aria-expanded="false" aria-controls="code">{'{ }'} {d.code}</button>
-        <button id="pause" class="edit">{d.pause}</button>
-        <button id="again" class="edit">{d.again}</button>
+        <a id="next" class="edit" href={localePath(locale, `/s/${next}/`)}>{d.next}</a>
+        <button id="pause" class="edit icon" aria-label={d.pause} title={d.pause}>❚❚</button>
+        <button id="again" class="edit icon" aria-label={d.again} title={d.again}>↻</button>
       </div>
       <div id="code" hidden>
         <label for="call">{d.callLabel}</label>

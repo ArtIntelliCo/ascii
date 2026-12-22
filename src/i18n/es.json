@@ -1,9 +1,9 @@
 {
   "title": "Tarjetas ASCII",
-  "description": "Un árbol de Navidad hecho de caracteres. Escriba su felicitación y envíe el enlace: la imagen es código que dibuja el navegador.",
+  "description": "Imágenes animadas hechas de letras y signos: elija una, escriba su felicitación y envíe el enlace. La imagen es código que dibuja el navegador.",
   "textLabel": "Su felicitación",
   "emojiRemoved": "Emojis eliminados: la imagen se compone solo de letras y signos.",
-  "badLink": "El enlace está dañado, así que aquí tiene un árbol sencillo.",
+  "badLink": "El enlace está dañado, así que aquí tiene la tarjeta sin su texto.",
   "share": "Compartir",
   "copied": "Enlace copiado",
   "copyLink": "Copie el enlace:",
@@ -26,14 +26,58 @@
   },
   "errors": {
     "syntax": "El código está incompleto o le sobra algo.",
-    "unknown-scene": "Esa escena no existe. Disponible: tree.",
-    "unknown-param": "Ese parámetro no existe. Disponibles: text, look.",
-    "bad-value": "El valor no sirve: text va entre comillas, look es original, dots, blocks, binary o letters."
+    "unknown-scene": "Esa escena no existe. Disponibles: {list}.",
+    "unknown-param": "Ese parámetro no existe. Disponibles: {list}.",
+    "bad-value": "Ese valor no sirve. Se admite: {list}."
   },
   "greeting": {
-    "tree": "¡Feliz Navidad y próspero Año Nuevo!"
+    "tree": "¡Feliz Navidad y próspero Año Nuevo!",
+    "flower": "¡Es para ti!",
+    "aurora": "Pide un deseo",
+    "fireworks": "¡Hurra! ¡A celebrar!",
+    "heart": "Te quiero",
+    "cake": "¡Feliz cumpleaños!",
+    "globe": "¡Calor de hogar para ti!",
+    "balloons": "¡Enhorabuena!",
+    "space": "Eres mi universo",
+    "rain": "Pienso en ti"
   },
   "sceneAlt": {
-    "tree": "Un árbol de Navidad en ASCII que gira, con espumillón, bolas, luces parpadeantes, una estrella en la punta y regalos debajo"
+    "tree": "Un árbol de Navidad en ASCII que gira, con espumillón, bolas, luces parpadeantes, una estrella en la punta y regalos debajo",
+    "flower": "Una flor con pétalos escritos con palabras: se abre, la cámara entra volando y vuelve a salir",
+    "aurora": "Aurora boreal sobre montañas y un lago, con estrellas y su reflejo en el agua",
+    "fireworks": "Fuegos artificiales sobre una ciudad de noche junto a un río",
+    "heart": "Un corazón que late, lleno de palabras",
+    "cake": "Una tarta de tres pisos con velas encendidas y confeti",
+    "globe": "Una bola de nieve: dentro, una pareja baila bajo una farola mientras nieva",
+    "balloons": "Globos de colores que suben hacia el cielo del amanecer",
+    "space": "Un vuelo entre las estrellas hasta un planeta con un anillo de palabras",
+    "rain": "Gotas en una ventana de noche, con las luces borrosas de la ciudad detrás"
+  },
+  "intro": "Imágenes vivas hechas de letras y signos. Mírelas sin más o escriba una felicitación y envíe el enlace.",
+  "all": "Todas las tarjetas",
+  "next": "Otra más",
+  "colorLabel": "Color",
+  "candlesLabel": "Velas",
+  "tapHint": "Toque la tarta para apagar las velas.",
+  "colors": {
+    "pink": "Rosa",
+    "red": "Rojo",
+    "gold": "Dorado",
+    "green": "Verde",
+    "blue": "Azul",
+    "violet": "Violeta"
+  },
+  "names": {
+    "tree": "Árbol de Navidad",
+    "flower": "Flor de palabras",
+    "aurora": "Aurora boreal",
+    "fireworks": "Fuegos artificiales",
+    "heart": "Corazón",
+    "cake": "Tarta con velas",
+    "globe": "Bola de nieve",
+    "balloons": "Globos",
+    "space": "Planeta",
+    "rain": "Lluvia en la ventana"
   }
 }

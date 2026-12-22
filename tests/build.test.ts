@@ -1,8 +1,10 @@
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { localePath, locales } from '../src/i18n';
+import { scenes } from '../src/scenes';
 
-const paths = ['/', '/s/tree/'];
+const names = Object.keys(scenes);
+const paths = ['/', ...names.map((n) => `/s/${n}/`)];
 const pages = locales.flatMap((l) => paths.map((p) => [l, p] as const));
 const html = (l: (typeof locales)[number], p: string) => readFileSync(`dist${localePath(l, p)}index.html`, 'utf8');
 
@@ -22,6 +24,9 @@ test.each(pages)('%s %s: язык, адреса и превью', (l, p) => {
 
 test('домен и запасной кадр на месте', () => {
   expect(readFileSync('dist/CNAME', 'utf8').trim()).toBe('ascii.artintellico.com');
-  expect(existsSync('dist/posters/tree.jpg')).toBe(true);
+  for (const n of names) {
+    expect(existsSync(`dist/posters/${n}.jpg`)).toBe(true);
+    expect(statSync(`dist/thumbs/${n}.jpg`).size).toBeLessThan(120_000);
+  }
   expect(readFileSync('dist/robots.txt', 'utf8')).toContain('Allow: /');
 });

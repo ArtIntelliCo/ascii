@@ -11,6 +11,8 @@ export interface Scene {
   resize(v: Viewport): void;
   /** Рисует момент t (секунды). Один и тот же t даёт один и тот же кадр. */
   draw(t: number, out: Batch): void;
+  /** Касание в точке сцены (CSS-пиксели) в момент t. */
+  tap?(x: number, y: number, t: number): void;
 }
 export interface SceneDef {
   name: string;

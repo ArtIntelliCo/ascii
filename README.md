@@ -23,8 +23,8 @@
 
 ## Новая сцена
 
-1. `src/scenes/<имя>.js` по образцу `tree.js`: кадр зависит только от времени `t`, случайность — из `mulberry` и `hash2`.
-2. Добавить её в `src/scenes/index.ts`, а в словари — `greeting.<имя>` и `sceneAlt.<имя>`.
+1. `src/scenes/<имя>.js` по образцу `heart.js`, общие приёмы — в `kit.js`: кадр зависит только от времени `t`, случайность — из `mulberry` и `hash2`.
+2. Добавить её в `src/scenes/index.ts`, а в словари — `names.<имя>`, `greeting.<имя>` и `sceneAlt.<имя>`.
 3. `npm run posters`.
 
 Устройство и планы — в `docs/superpowers/`.
