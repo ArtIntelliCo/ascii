@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#04060b;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+  import '@fontsource/jetbrains-mono/700.css';
+  import { Renderer, FONT } from '/src/engine/renderer.ts';
+  import { Player } from '/src/engine/player.ts';
+  import { scenes } from '/src/scenes/index.ts';
+  await document.fonts.load(`700 40px ${FONT}`);
+  const p = new Player(Renderer.create(document.getElementById('c')), { reducedMotion: true });
+  p.resize(innerWidth, innerHeight);
+  p.load(scenes[new URLSearchParams(location.search).get('scene')], { text: '' });
+  document.body.dataset.ready = '1';
+</script>

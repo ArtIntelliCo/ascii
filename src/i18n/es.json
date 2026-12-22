@@ -1,0 +1,39 @@
+{
+  "title": "Tarjetas ASCII",
+  "description": "Un árbol de Navidad hecho de caracteres. Escriba su felicitación y envíe el enlace: la imagen es código que dibuja el navegador.",
+  "textLabel": "Su felicitación",
+  "emojiRemoved": "Emojis eliminados: la imagen se compone solo de letras y signos.",
+  "badLink": "El enlace está dañado, así que aquí tiene un árbol sencillo.",
+  "share": "Compartir",
+  "copied": "Enlace copiado",
+  "copyLink": "Copie el enlace:",
+  "linkLabel": "Enlace de la tarjeta",
+  "code": "Código",
+  "callLabel": "La tarjeta: cambie el texto y cambiará la imagen",
+  "sourceLabel": "Cómo se dibuja la escena",
+  "makeYours": "Crear la suya",
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "again": "De nuevo",
+  "language": "Idioma",
+  "lookLabel": "Estilo",
+  "looks": {
+    "original": "Caracteres",
+    "dots": "Puntos",
+    "blocks": "Bloques",
+    "binary": "0 y 1",
+    "letters": "Letras"
+  },
+  "errors": {
+    "syntax": "El código está incompleto o le sobra algo.",
+    "unknown-scene": "Esa escena no existe. Disponible: tree.",
+    "unknown-param": "Ese parámetro no existe. Disponibles: text, look.",
+    "bad-value": "El valor no sirve: text va entre comillas, look es original, dots, blocks, binary o letters."
+  },
+  "greeting": {
+    "tree": "¡Feliz Navidad y próspero Año Nuevo!"
+  },
+  "sceneAlt": {
+    "tree": "Un árbol de Navidad en ASCII que gira, con espumillón, bolas, luces parpadeantes, una estrella en la punta y regalos debajo"
+  }
+}

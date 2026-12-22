@@ -1,0 +1,39 @@
+{
+  "title": "ASCII-Karten",
+  "description": "Ein Weihnachtsbaum aus Zeichen. Schreiben Sie Ihren Gruß und verschicken Sie den Link: Das Bild ist Code, den der Browser zeichnet.",
+  "textLabel": "Ihr Gruß",
+  "emojiRemoved": "Emojis entfernt: Das Bild besteht nur aus Buchstaben und Zeichen.",
+  "badLink": "Der Link ist beschädigt, deshalb sehen Sie hier einen einfachen Baum.",
+  "share": "Teilen",
+  "copied": "Link kopiert",
+  "copyLink": "Link kopieren:",
+  "linkLabel": "Link zur Karte",
+  "code": "Code",
+  "callLabel": "Die Karte: Ändern Sie den Text, und das Bild ändert sich",
+  "sourceLabel": "So ist die Szene gezeichnet",
+  "makeYours": "Eigene Karte machen",
+  "play": "Abspielen",
+  "pause": "Pause",
+  "again": "Neu",
+  "language": "Sprache",
+  "lookLabel": "Stil",
+  "looks": {
+    "original": "Zeichen",
+    "dots": "Punkte",
+    "blocks": "Blöcke",
+    "binary": "0 und 1",
+    "letters": "Buchstaben"
+  },
+  "errors": {
+    "syntax": "Der Code ist unvollständig oder enthält etwas zu viel.",
+    "unknown-scene": "Diese Szene gibt es nicht. Verfügbar: tree.",
+    "unknown-param": "Diesen Parameter gibt es nicht. Verfügbar: text, look.",
+    "bad-value": "Der Wert passt nicht: text in Anführungszeichen, look ist original, dots, blocks, binary oder letters."
+  },
+  "greeting": {
+    "tree": "Frohe Weihnachten und ein gutes neues Jahr!"
+  },
+  "sceneAlt": {
+    "tree": "Ein sich drehender ASCII-Weihnachtsbaum mit Lametta, Kugeln, funkelnden Lichtern, einem Stern an der Spitze und Geschenken darunter"
+  }
+}

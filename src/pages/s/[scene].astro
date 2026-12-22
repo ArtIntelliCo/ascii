@@ -1,0 +1,8 @@
+---
+import ScenePage from '../../components/ScenePage.astro';
+import { scenes } from '../../scenes';
+export const getStaticPaths = () => Object.keys(scenes).map((scene) => ({ params: { scene } }));
+const { scene } = Astro.params;
+---
+
+<ScenePage locale="uk" scene={scene} path={`/s/${scene}/`} />

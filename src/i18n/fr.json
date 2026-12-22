@@ -1,0 +1,39 @@
+{
+  "title": "Cartes ASCII",
+  "description": "Un sapin de Noël fait de caractères. Écrivez votre message et envoyez le lien : l'image est du code que le navigateur dessine.",
+  "textLabel": "Votre message",
+  "emojiRemoved": "Émojis retirés : l'image n'est faite que de lettres et de signes.",
+  "badLink": "Ce lien est abîmé, voici donc un sapin tout simple.",
+  "share": "Partager",
+  "copied": "Lien copié",
+  "copyLink": "Copiez le lien :",
+  "linkLabel": "Lien de la carte",
+  "code": "Code",
+  "callLabel": "La carte : changez le texte et l'image change",
+  "sourceLabel": "Comment la scène est dessinée",
+  "makeYours": "Créer la vôtre",
+  "play": "Lancer",
+  "pause": "Pause",
+  "again": "Recommencer",
+  "language": "Langue",
+  "lookLabel": "Style",
+  "looks": {
+    "original": "Caractères",
+    "dots": "Points",
+    "blocks": "Blocs",
+    "binary": "0 et 1",
+    "letters": "Lettres"
+  },
+  "errors": {
+    "syntax": "Le code est incomplet ou contient quelque chose en trop.",
+    "unknown-scene": "Cette scène n'existe pas. Disponible : tree.",
+    "unknown-param": "Ce paramètre n'existe pas. Disponibles : text, look.",
+    "bad-value": "Valeur incorrecte : text entre guillemets, look vaut original, dots, blocks, binary ou letters."
+  },
+  "greeting": {
+    "tree": "Joyeux Noël et bonne année !"
+  },
+  "sceneAlt": {
+    "tree": "Un sapin de Noël en ASCII qui tourne, avec guirlande, boules, lumières scintillantes, une étoile au sommet et des cadeaux au pied"
+  }
+}

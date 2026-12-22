@@ -1,0 +1,10 @@
+---
+import ScenePage from '../../../components/ScenePage.astro';
+import { DEFAULT_LOCALE, locales, type Locale } from '../../../i18n';
+import { scenes } from '../../../scenes';
+export const getStaticPaths = () =>
+  locales.filter((l) => l !== DEFAULT_LOCALE).flatMap((lang) => Object.keys(scenes).map((scene) => ({ params: { lang, scene } })));
+const { lang, scene } = Astro.params;
+---
+
+<ScenePage locale={lang as Locale} scene={scene!} path={`/s/${scene}/`} />

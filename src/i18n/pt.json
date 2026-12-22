@@ -1,0 +1,39 @@
+{
+  "title": "Postais ASCII",
+  "description": "Uma árvore de Natal feita de caracteres. Escreva a sua mensagem e envie a ligação: a imagem é código que o navegador desenha.",
+  "textLabel": "A sua mensagem",
+  "emojiRemoved": "Emojis removidos: a imagem é feita só de letras e sinais.",
+  "badLink": "A ligação está danificada, por isso aqui está uma árvore simples.",
+  "share": "Partilhar",
+  "copied": "Ligação copiada",
+  "copyLink": "Copie a ligação:",
+  "linkLabel": "Ligação do postal",
+  "code": "Código",
+  "callLabel": "O postal: mude o texto e a imagem muda",
+  "sourceLabel": "Como a cena é desenhada",
+  "makeYours": "Criar o seu",
+  "play": "Reproduzir",
+  "pause": "Pausa",
+  "again": "De novo",
+  "language": "Idioma",
+  "lookLabel": "Estilo",
+  "looks": {
+    "original": "Caracteres",
+    "dots": "Pontos",
+    "blocks": "Blocos",
+    "binary": "0 e 1",
+    "letters": "Letras"
+  },
+  "errors": {
+    "syntax": "O código está incompleto ou tem algo a mais.",
+    "unknown-scene": "Essa cena não existe. Disponível: tree.",
+    "unknown-param": "Esse parâmetro não existe. Disponíveis: text, look.",
+    "bad-value": "O valor não serve: text fica entre aspas, look é original, dots, blocks, binary ou letters."
+  },
+  "greeting": {
+    "tree": "Feliz Natal e Feliz Ano Novo!"
+  },
+  "sceneAlt": {
+    "tree": "Uma árvore de Natal em ASCII a rodar, com fitas douradas, bolas, luzes a piscar, uma estrela no topo e presentes por baixo"
+  }
+}

@@ -1,0 +1,61 @@
+---
+import Page from '../layouts/Page.astro';
+import LangSwitch from './LangSwitch.astro';
+import { t, type Locale } from '../i18n';
+import { LOOKS } from '../engine/types';
+import { MAX_TEXT } from '../card/text';
+import { sceneSource } from '../scenes';
+
+interface Props { locale: Locale; scene: string; path: string }
+const { locale, scene, path } = Astro.props;
+const d = t(locale);
+const key = scene as keyof typeof d.greeting;
+const page = { scene, greeting: d.greeting[key], alt: d.sceneAlt[key], errors: d.errors, badLink: d.badLink, copied: d.copied, copyLink: d.copyLink, pause: d.pause, play: d.play };
+---
+
+<Page locale={locale} path={path} ogImage={`/og/${scene}.jpg`}>
+  <header>
+    <a class="brand" href="https://artintellico.com/"><img src="/logo.svg" alt="" width="20" height="24" />ArtIntelliCo</a>
+    <LangSwitch locale={locale} path={path} />
+  </header>
+  <main>
+    <h1 class="sr">{d.title}</h1>
+    <div id="stage">
+      <img id="poster" src={`/posters/${scene}.jpg`} alt="" hidden />
+      <canvas id="scene" role="img" aria-label={d.sceneAlt[key]}></canvas>
+      <p id="plain" hidden></p>
+      <button id="play" class="main" hidden>▶ {d.play}</button>
+    </div>
+    <section id="controls">
+      <p id="status" role="status"></p>
+      <input id="link" readonly hidden aria-label={d.linkLabel} />
+      <div class="edit">
+        <label for="text">{d.textLabel}</label>
+        <textarea id="text" rows="2" placeholder={d.greeting[key]} aria-describedby="hint"></textarea>
+        <p class="under"><span id="hint">{d.emojiRemoved}</span><span id="count">0/{MAX_TEXT}</span></p>
+        <div class="looks" role="group" aria-label={d.lookLabel}>
+          {LOOKS.map((l) => <button data-look={l} aria-pressed={l === 'original' ? 'true' : 'false'}>{d.looks[l]}</button>)}
+        </div>
+      </div>
+      <div class="actions">
+        <button id="share" class="main edit">{d.share}</button>
+        <a id="makeYours" class="main" href={path}>{d.makeYours}</a>
+        <button id="codeBtn" aria-expanded="false" aria-controls="code">{'{ }'} {d.code}</button>
+        <button id="pause" class="edit">{d.pause}</button>
+        <button id="again" class="edit">{d.again}</button>
+      </div>
+      <div id="code" hidden>
+        <label for="call">{d.callLabel}</label>
+        <textarea id="call" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="callError"></textarea>
+        <p id="callError" role="alert"></p>
+        <h2>{d.sourceLabel} <span>{scene}.js</span></h2>
+        <pre id="source" tabindex="0" lang="en" translate="no">{sceneSource[scene]}</pre>
+      </div>
+    </section>
+  </main>
+  <noscript><style>#poster{'{display:block!important}'}</style></noscript>
+  <script type="application/json" id="page" set:html={JSON.stringify(page).replace(/</g, '\\u003c')} />
+  <script>
+    import './scene-page';
+  </script>
+</Page>

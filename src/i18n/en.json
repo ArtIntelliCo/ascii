@@ -1,0 +1,39 @@
+{
+  "title": "ASCII cards",
+  "description": "A Christmas tree made of characters. Add your greeting and send the link: the picture is code that the browser draws.",
+  "textLabel": "Your greeting",
+  "emojiRemoved": "Emoji removed: the picture is made of letters and signs only.",
+  "badLink": "This link is damaged, so here is a plain tree.",
+  "share": "Share",
+  "copied": "Link copied",
+  "copyLink": "Copy the link:",
+  "linkLabel": "Card link",
+  "code": "Code",
+  "callLabel": "The card: change the text and the picture changes",
+  "sourceLabel": "How the scene is drawn",
+  "makeYours": "Make your own",
+  "play": "Play",
+  "pause": "Pause",
+  "again": "Again",
+  "language": "Language",
+  "lookLabel": "Look",
+  "looks": {
+    "original": "Characters",
+    "dots": "Dots",
+    "blocks": "Blocks",
+    "binary": "0 and 1",
+    "letters": "Letters"
+  },
+  "errors": {
+    "syntax": "The code is unfinished or has something extra in it.",
+    "unknown-scene": "There is no such scene. Available: tree.",
+    "unknown-param": "There is no such parameter. Available: text, look.",
+    "bad-value": "That value doesn't fit: text goes in quotes, look is original, dots, blocks, binary or letters."
+  },
+  "greeting": {
+    "tree": "Merry Christmas and Happy New Year!"
+  },
+  "sceneAlt": {
+    "tree": "A rotating ASCII Christmas tree with tinsel, baubles, twinkling lights, a star on top and presents underneath"
+  }
+}

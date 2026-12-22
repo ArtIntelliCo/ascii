@@ -1,0 +1,14 @@
+---
+import { localeNative, localePath, locales, t, type Locale } from '../i18n';
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+---
+
+<details id="lang">
+  <summary aria-label={`${t(locale).language}: ${localeNative[locale]}`}>{locale.toUpperCase()}</summary>
+  <ul>
+    {locales.map((l) => (
+      <li><a href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}><b>{l.toUpperCase()}</b>{localeNative[l]}</a></li>
+    ))}
+  </ul>
+</details>

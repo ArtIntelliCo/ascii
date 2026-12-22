@@ -1,0 +1,39 @@
+{
+  "title": "Cartoline ASCII",
+  "description": "Un albero di Natale fatto di caratteri. Scriva il suo augurio e invii il link: l'immagine è codice disegnato dal browser.",
+  "textLabel": "Il suo augurio",
+  "emojiRemoved": "Emoji rimosse: l'immagine è fatta solo di lettere e segni.",
+  "badLink": "Il link è danneggiato, quindi ecco un albero semplice.",
+  "share": "Condividi",
+  "copied": "Link copiato",
+  "copyLink": "Copi il link:",
+  "linkLabel": "Link della cartolina",
+  "code": "Codice",
+  "callLabel": "La cartolina: cambi il testo e cambia l'immagine",
+  "sourceLabel": "Come è disegnata la scena",
+  "makeYours": "Crei la sua",
+  "play": "Avvia",
+  "pause": "Pausa",
+  "again": "Di nuovo",
+  "language": "Lingua",
+  "lookLabel": "Stile",
+  "looks": {
+    "original": "Caratteri",
+    "dots": "Punti",
+    "blocks": "Blocchi",
+    "binary": "0 e 1",
+    "letters": "Lettere"
+  },
+  "errors": {
+    "syntax": "Il codice è incompleto o contiene qualcosa di troppo.",
+    "unknown-scene": "Questa scena non esiste. Disponibile: tree.",
+    "unknown-param": "Questo parametro non esiste. Disponibili: text, look.",
+    "bad-value": "Il valore non va bene: text va tra virgolette, look è original, dots, blocks, binary o letters."
+  },
+  "greeting": {
+    "tree": "Buon Natale e felice anno nuovo!"
+  },
+  "sceneAlt": {
+    "tree": "Un albero di Natale in ASCII che ruota, con festoni, palline, luci scintillanti, una stella in cima e regali sotto"
+  }
+}
