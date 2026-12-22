@@ -63,6 +63,14 @@ const page = { scene, greeting: d.greeting[key], alt: d.sceneAlt[key], errors: d
         <button id="pause" class="edit icon" aria-label={d.pause} title={d.pause}>❚❚</button>
         <button id="again" class="edit icon" aria-label={d.again} title={d.again}>↻</button>
       </div>
+      <nav id="cards" class="edit" aria-label={d.all}>
+        {all.map((n) => (
+          <a href={localePath(locale, `/s/${n}/`)} aria-current={n === scene ? 'page' : undefined} title={d.names[n as typeof key]}>
+            <img src={`/thumbs/${n}.jpg`} alt="" width="480" height="600" />
+            <span>{d.names[n as typeof key]}</span>
+          </a>
+        ))}
+      </nav>
       <div id="code" hidden>
         <label for="call">{d.callLabel}</label>
         <textarea id="call" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="callError"></textarea>

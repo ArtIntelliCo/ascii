@@ -144,6 +144,10 @@ function start(): void {
     location.assign(pageOf(r.call.scene) + (isCard ? encodeCard(r.call) : ''));
   });
 
+  // Лента открыток на телефоне: текущая — посередине.
+  const cards = $('cards'), current = cards.querySelector<HTMLElement>('[aria-current]');
+  if (current) cards.scrollLeft = current.offsetLeft - (cards.clientWidth - current.offsetWidth) / 2;
+
   // ---------- кнопки
   stage.addEventListener('click', (e) => {
     const box = stage.getBoundingClientRect();

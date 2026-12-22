@@ -135,3 +135,27 @@ test('текст не теряется при выборе другой откр
   await expect(page).toHaveURL(/\/s\/flower\/$/);
   await expect(page.locator('#text')).toHaveValue('Катя');
 });
+
+for (const [width, height] of [[390, 844], [1440, 900]] as const)
+  test(`в редакторе есть все открытки, текст переходит с ними: ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/ru/s/heart/');
+    await expect(page.locator('#cards a')).toHaveCount(names.length);
+    await expect(page.locator('#cards a[aria-current]')).toHaveAttribute('href', '/ru/s/heart/');
+    await expect(page.locator('#cards a[aria-current]')).toBeInViewport({ ratio: 0.9 });
+    await page.fill('#text', 'Катя');
+    await page.click('[data-color=gold]');
+    await page.click('#cards a[href="/ru/s/rain/"]');
+    await expect(page).toHaveURL(/\/ru\/s\/rain\/$/);
+    await expect(page.locator('#text')).toHaveValue('Катя');
+    await expect(page.locator('#cards a[aria-current]')).toBeInViewport({ ratio: 0.9 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect((await page.locator('#scene').boundingBox())!.height).toBeGreaterThan(330);
+  });
+
+test('получателю открытки список не показываем', async ({ page }) => {
+  await page.goto('/s/heart/' + encodeCard({ scene: 'heart', params: { text: 'Катя' } }));
+  await page.locator('#stage').click();
+  await expect(page.locator('#makeYours')).toBeVisible();
+  await expect(page.locator('#cards')).toBeHidden();
+});
