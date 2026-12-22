@@ -18,7 +18,7 @@ export default {
     const resize = (next) => {
       v = next;
       grid = new Grid(v, params.look ?? 'original');
-      greeting = placeGreeting(String(params.text ?? ''), v, 'middle');
+      greeting = placeGreeting(String(params.text ?? ''), v);
       const size = Math.min(v.width, v.height);
       lamps = Array.from({ length: Math.round(16 + v.width / 50) }, (_, i) => ({
         x: hash2(i, 1) * v.width, y: v.height * (0.28 + 0.62 * hash2(i, 2)), r: size * (0.05 + 0.085 * hash2(i, 3)), color: LAMPS[i % LAMPS.length], phase: hash2(i, 4) * 6,
@@ -43,7 +43,7 @@ export default {
             wet[row * cols + col] = Math.max(wet[row * cols + col], 1 - k / (d.length * rows));
           }
           const row = Math.floor(head);
-          if (row >= 0 && row < rows && !greeting.hides((col + 0.5) * cellW, (row + 0.5) * cellH)) grid.put(col, row, 5, 'o', lit([0.8, 0.9, 1], fade), 0.4 * fade);
+          if (row >= 0 && row < rows) grid.put(col, row, 5, 'o', lit([0.8, 0.9, 1], fade), 0.4 * fade);
         }
 
         for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
@@ -56,7 +56,7 @@ export default {
             r += l.color[0] * light; g += l.color[1] * light; b += l.color[2] * light;
           }
           const mist = 0.55 + 0.35 * noise(hash2, x / 40, y / 40 + t * 0.03), trail = wet[row * cols + col], bead = hash2(col, row) > 0.965;
-          const light = fade * (mist + trail * 0.9 + (bead ? 0.5 : 0)) * (greeting.hides(x, y) ? 0.42 : 1), tone = [clamp(r * light), clamp(g * light), clamp(b * light)];
+          const light = fade * (mist + trail * 0.9 + (bead ? 0.5 : 0)), tone = [clamp(r * light), clamp(g * light), clamp(b * light)];
           const bright = Math.max(...tone);
           if (bright < 0.035) continue;
           grid.put(col, row, trail > 0.05 ? 2 : 1, bead ? "'" : trail > 0.05 ? (trail > 0.7 ? '|' : ':') : RAMP[Math.min(8, Math.floor(bright * 9 + hash2(row, col) * 1.5))], tone, trail > 0.8 ? 0.3 : bright * 0.25);

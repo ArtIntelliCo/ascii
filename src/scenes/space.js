@@ -20,7 +20,7 @@ export default {
     const resize = (next) => {
       v = next;
       grid = new Grid(v, look);
-      greeting = placeGreeting(String(params.text ?? ''), v);
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.19);
     };
     resize(viewport);
 
@@ -35,7 +35,7 @@ export default {
           const z = 1 - ((hash2(i, 1) + travelled) % 1), a = hash2(i, 2) * TAU, r = 0.15 + hash2(i, 3) * 1.2, far = Math.max(v.width, v.height) * 0.35;
           for (let k = 0; k < 1 + speed * 7; k++) {
             const d = z + k * 0.012, x = cx + (Math.cos(a) * r * far) / d, y = cy + (Math.sin(a) * r * far) / d;
-            if (d > 1 || greeting.hides(x, y)) continue;
+            if (d > 1) continue;
             plot(grid, x, y, -10 - k, k ? '.' : z < 0.35 ? '*' : z < 0.65 ? '+' : '.', lit([0.8, 0.88, 1], (1.35 - z) * (1 - k / 11)), k ? 0 : (1 - z) * 0.35);
           }
         }

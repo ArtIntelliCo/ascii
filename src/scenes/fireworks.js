@@ -64,7 +64,7 @@ export default {
         }
         // The river repeats the lights above it.
         for (let y = shore; y < grid.rows; y++) {
-          if (hash2(col, y) > 0.42 || greeting.hides((col + 0.5) * grid.cellW, (y + 0.5) * grid.cellH)) continue;
+          if (hash2(col, y) > 0.42) continue;
           const shimmer = 0.5 + 0.5 * Math.sin(t * 2 + y * 1.7 + col * 0.35);
           grid.put(col, y, 1, shimmer > 0.6 ? '~' : '-', lit([0.35, 0.42, 0.7], 0.3 + 0.5 * shimmer + flash * 0.5), 0);
         }

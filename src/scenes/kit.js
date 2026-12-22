@@ -23,34 +23,35 @@ export const LOOK = { type: 'choice', options: LOOKS, default: 'original' };
 export const color = (byDefault) => ({ type: 'choice', options: Object.keys(COLORS), default: byDefault });
 
 /**
- * Finds a place for the greeting and says what is left for the picture.
- * 'aside': below the picture on a tall screen, to the right of it on a wide one.
- * 'below': over the bottom of the picture. 'middle': over the middle of it.
+ * Finds a place for the greeting on the picture.
+ * A number says how far below the middle of the screen it goes, in parts of the shorter side.
+ * 'below': along the bottom edge; `stage` is then what is left above it.
  */
-export function placeGreeting(text, v, where = 'aside') {
-  const wide = where === 'aside' && v.width > v.height * 1.15, pad = Math.min(v.width, v.height) * 0.05;
-  const roomW = wide ? v.width * 0.46 - pad * 2 : Math.min(v.width - pad * 2, 860);
-  const roomH = wide ? v.height - pad * 2 : v.height * (where === 'middle' ? 0.6 : 0.3) - pad;
-  const t = layoutText(text, roomW, roomH, { min: 14, max: v.width > 700 ? 48 : 40 });
-  const used = t.lines.length ? (wide ? v.width * 0.46 : t.height + pad) : 0;
-  const stage = wide ? { w: v.width - used, h: v.height } : { w: v.width, h: v.height - used };
-  const cx = wide ? stage.w + used / 2 - pad / 2 : v.width / 2;
-  const cy = wide || where === 'middle' ? v.height / 2 : v.height - pad - t.height / 2;
+export function placeGreeting(text, v, where = 0) {
+  const short = Math.min(v.width, v.height), pad = short * 0.05;
+  const t = layoutText(text, Math.min(v.width - pad * 2, 860), v.height * (where === 'below' ? 0.3 : 0.34) - pad, { min: 14, max: v.width > 700 ? 60 : 40 });
+  const lowest = v.height - pad - t.height / 2;
+  const cx = v.width / 2, cy = where === 'below' ? lowest : Math.min(lowest, v.height / 2 + where * short);
   const letters = t.lines.flatMap((line, row) => {
     const chars = graphemes(line);
     return chars.map((ch, i) => ({ ch, x: cx + (i - (chars.length - 1) / 2) * t.size * ADVANCE, y: cy + (row - (t.lines.length - 1) / 2) * t.lineHeight }));
   }).filter((l) => l.ch !== ' ');
-  const box = { left: cx - t.width / 2 - t.size, right: cx + t.width / 2 + t.size, top: cy - t.height / 2 - t.size / 2, bottom: cy + t.height / 2 + t.size / 2 };
   return {
-    letters, size: t.size, stage, wide,
-    /** Is this point behind the greeting? Scenes keep it dark there, so the text is easy to read. */
-    hides: (x, y) => letters.length > 0 && x > box.left && x < box.right && y > box.top && y < box.bottom,
+    letters, size: t.size, cx, cy, width: t.width, height: t.height,
+    stage: { w: v.width, h: where === 'below' && letters.length ? v.height - t.height - pad : v.height },
   };
 }
 
 /** Letters appear one by one from `start`, optionally flying in from `from(i)`, then stay still. */
 export function drawGreeting(out, greeting, t, { start, span = 1.6, fly = 0.7, color: c = [1, 0.96, 0.82], from }) {
-  const { letters, size } = greeting;
+  const { letters, size, cx, cy, width, height } = greeting, dark = letters.length ? smooth(start, start + span * 0.6 + 0.3, t) : 0;
+  // The picture goes dim behind the words, softly towards the edges, so that they are easy to read.
+  if (dark > 0) for (let i = 0; i < out.count; i++) {
+    const away = Math.hypot(Math.max(0, Math.abs(out.x[i] - cx) - width / 2 - size * 0.2), Math.max(0, Math.abs(out.y[i] - cy) - height / 2)) / size;
+    if (away > 1.6) continue;
+    const keep = 1 - 0.76 * dark * (1 - smooth(0.1, 1.6, away));
+    out.alpha[i] *= keep; out.glow[i] *= keep * keep;
+  }
   letters.forEach((l, i) => {
     const k = smooth(0, fly, t - start - (i / letters.length) * span);
     if (k <= 0) return;

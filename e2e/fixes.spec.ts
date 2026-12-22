@@ -66,7 +66,7 @@ test.describe('телефон на боку', () => {
     const box = async (id: string) => (await page.locator(id).boundingBox())!;
     const stage = await box('#stage'), lang = await box('#lang'), play = await box('#play');
     expect(lang.y + lang.height).toBeLessThanOrEqual(stage.y);
-    expect(play.x + play.width).toBeLessThanOrEqual(stage.x + stage.width * 0.54);
+    expect(play.y + play.height).toBeLessThanOrEqual(stage.y + stage.height * 0.5);
   });
 });
 

@@ -43,7 +43,7 @@ export default {
     let v, greeting, petals, step;
     const resize = (next) => {
       v = next;
-      greeting = placeGreeting(String(params.text ?? ''), v);
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.16);
       step = v.cell / 7;
       petals = grow(words, step);
     };

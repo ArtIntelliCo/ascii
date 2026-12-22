@@ -49,9 +49,3 @@ test('исходник сцены доступен, параметры разб�
   expect(sceneSource.tree).toContain('export');
   expect(parseCall('tree({ text: "Катя", look: "dots" })', specs).ok).toBe(true);
 });
-
-test('земля не заходит на полосу с текстом', () => {
-  const b = shot('Катя', tree.intro);
-  const top = Math.min(...['К', 'а', 'т', 'я'].flatMap((c) => glyphsOf(b, c).map((g) => g.y - g.size)));
-  expect(glyphsOf(b, '-').filter((g) => g.y > top + 8)).toEqual([]);
-});

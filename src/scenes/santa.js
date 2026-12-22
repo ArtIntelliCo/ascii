@@ -129,7 +129,7 @@ export default {
     const resize = (next) => {
       v = next;
       grid = new Grid({ ...v, cell: Math.max(4.5, v.cell * 0.72) }, params.look ?? 'original');
-      greeting = placeGreeting(String(params.text ?? ''), v);
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.21);
     };
     resize(viewport);
 
@@ -140,7 +140,6 @@ export default {
       const ct = Math.cos(p.tilt), st = Math.sin(p.tilt);
       for (let row = y0; row <= y1; row++) for (let col = x0; col <= x1; col++) {
         const sx = (col + 0.5) * cellW, sy = (row + 0.5) * cellH;
-        if (greeting.hides(sx, sy)) continue;
         const dx = (sx - cx) / size - p.x, dy = (cy - sy) / size - p.y;
         const a = (dx * ct + dy * st) / p.rx, b = (dy * ct - dx * st) / p.ry;
         let nx, ny, nz, color = p.color;
@@ -187,7 +186,7 @@ export default {
         for (let row = 0; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
           const x = (col + 0.5) * grid.cellW, y = (row + 0.5) * grid.cellH;
           const d = Math.hypot((x - cx) / size, (y - cy + size * 0.3) / size) / 1.5, light = Math.exp(-d * d * 1.6) * glow * (0.62 + 0.5 * noise(hash2, x / 38, y / 26 + t * 0.05));
-          if (light < 0.08 || greeting.hides(x, y)) continue;
+          if (light < 0.08) continue;
           grid.put(col, row, -50, light > 0.62 ? '+' : light > 0.4 ? '-' : light > 0.2 ? ':' : '.', [0.05 * light, 0.62 * light, 0.42 * light], 0);
         }
         const { parts, mouth } = pose(t);
@@ -200,7 +199,7 @@ export default {
         }
         for (let i = 0; i < 150; i++) { // snow, near and far
           const near = hash2(i, 3), x = ((hash2(i, 4) + 0.02 * Math.sin(t * 0.7 + i)) * v.width) % v.width, y = ((hash2(i, 5) + t * (0.03 + 0.07 * near)) % 1) * v.height;
-          if (!greeting.hides(x, y)) plot(grid, x, y, near > 0.9 ? 3 : -20, near > 0.6 ? '*' : '.', lit(FUR, 0.4 + 0.6 * near), near > 0.9 ? 0.3 : 0);
+          plot(grid, x, y, near > 0.9 ? 3 : -20, near > 0.6 ? '*' : '.', lit(FUR, 0.4 + 0.6 * near), near > 0.9 ? 0.3 : 0);
         }
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 4, fly: 1.3, color: [1, 0.92, 0.6], from: (i) => ({ x: top.x + Math.sin(i * TAU * 0.3) * 12, y: top.y - 10 }) });

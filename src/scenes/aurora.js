@@ -72,7 +72,7 @@ export default {
           } else {
             const deep = (y - shoreRow) / (rows - shoreRow), ripple = Math.round(Math.sin(y * 1.9 + t * 1.7) * (1 + deep * 5) + Math.sin(y * 0.7 - t) * 2);
             const from = (Math.max(0, Math.floor(shoreRow - (y - shoreRow) * 2.1)) * cols + Math.min(cols - 1, Math.max(0, x + ripple))) * 3;
-            const dim = 0.42 * (1 - deep * 0.7) * (0.7 + 0.6 * hash2((x + ripple) >> 2, y)) * (greeting.hides((x + 0.5) * grid.cellW, (y + 0.5) * grid.cellH) ? 0.45 : 1);
+            const dim = 0.42 * (1 - deep * 0.7) * (0.7 + 0.6 * hash2((x + ripple) >> 2, y));
             put(x, y, sky[from] * dim + 0.012 * v0, sky[from + 1] * dim + 0.02 * v0, sky[from + 2] * dim + 0.03 * v0, 0.001);
           }
         }

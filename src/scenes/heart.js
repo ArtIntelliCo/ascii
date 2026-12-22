@@ -23,7 +23,7 @@ export default {
     const resize = (next) => {
       v = next;
       grid = new Grid(v, params.look ?? 'original');
-      greeting = placeGreeting(String(params.text ?? ''), v);
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.02);
     };
     resize(viewport);
 
@@ -52,7 +52,7 @@ export default {
         for (let i = 0; i < 70; i++) {
           const life = 3 + 3 * hash2(i, 1), k = ((t + life * hash2(i, 2)) % life) / life, a = hash2(i, 3) * Math.PI * 2;
           const x = cx + Math.cos(a) * size * mix(0.7, 1.7, k), y = cy + Math.sin(a) * size * 0.8 - k * h * 0.28;
-          if (t < 3 || greeting.hides(x, y)) continue;
+          if (t < 3) continue;
           plot(grid, x, y, 1, i % 4 ? '·' : '♥', lit(c, 0.9 * Math.sin(k * Math.PI), 0.25), i % 4 ? 0 : 0.5 * Math.sin(k * Math.PI));
         }
         grid.flush(out);

@@ -3,10 +3,9 @@
 // projected onto a grid, and the nearest point in each cell decides which character you see.
 
 import { Grid } from '../engine/grid';
-import { layoutText, ADVANCE } from '../engine/layout';
 import { hash2, mulberry } from '../engine/random';
-import { graphemes } from '../card/text';
 import { LOOKS } from '../engine/types';
+import { placeGreeting, drawGreeting } from './kit';
 
 /** @typedef {import('../engine/types').RGB} RGB */
 /** @typedef {import('../engine/types').Viewport} Viewport */
@@ -235,42 +234,24 @@ export default {
     const text = String(params.text ?? '');
     const style = /** @type {import('../engine/types').Look} */ (params.look ?? 'original');
     /** @type {Grid} */ let grid;
-    /** @type {{ ch: string, x: number, y: number }[]} */ let letters = [];
-    let view = viewport, size = 0, scale = 1, centre = 0, floor = 0;
-    let box = { left: 0, top: 0, right: 0, bottom: 0 }, groundEnd = 0;
+    let view = viewport, greeting = placeGreeting(text, viewport, 0.27), scale = 1, centre = 0, floor = 0;
 
-    /** Give the greeting its place first, then fit the tree into what is left. */
     const resize = (/** @type {Viewport} */ v) => {
       view = v;
       grid = new Grid(v, style);
-      const wide = v.width > v.height * 1.15, pad = Math.min(v.width, v.height) * 0.05;
-      const room = wide ? { w: v.width * 0.46 - pad * 2, h: v.height - pad * 2 } : { w: v.width - pad * 2, h: v.height * 0.3 - pad };
-      const t = layoutText(text, room.w, room.h, { min: 14, max: wide ? 48 : 40 });
-      size = t.size;
-      const used = t.lines.length ? (wide ? v.width * 0.46 : t.height + pad) : 0;
-      const w = wide ? v.width - used : v.width, h = wide ? v.height : v.height - used;
-      scale = Math.min((h * 0.94) / 1.36, (w * 0.94) / 1.34);
-      centre = w / 2;
-      floor = (h - 1.36 * scale) / 2 + 1.2 * scale;
-      const cx = wide ? w + used / 2 - pad / 2 : v.width / 2, cy = wide ? v.height / 2 : v.height - pad - t.height / 2;
-      letters = t.lines.flatMap((line, row) => {
-        const chars = graphemes(line);
-        return chars.map((ch, i) => ({ ch, x: cx + (i - (chars.length - 1) / 2) * size * ADVANCE, y: cy + (row - (t.lines.length - 1) / 2) * t.lineHeight }));
-      }).filter((l) => l.ch !== ' ');
-      box = { left: cx - t.width / 2 - size, right: cx + t.width / 2 + size, top: cy - t.height / 2 - size / 2, bottom: v.height };
-      groundEnd = letters.length && !wide ? box.top : v.height;
+      greeting = placeGreeting(text, v, 0.27);
+      scale = Math.min((v.height * 0.94) / 1.36, (v.width * 0.94) / 1.34);
+      centre = v.width / 2;
+      floor = (v.height - 1.36 * scale) / 2 + 1.2 * scale;
     };
-    const behindText = (/** @type {number} */ x, /** @type {number} */ y) =>
-      letters.length > 0 && x > box.left && x < box.right && y > box.top && y < box.bottom;
     const cell = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ z, /** @type {string} */ ch, /** @type {RGB} */ c, glow = 0) =>
       grid.put(Math.floor(x / grid.cellW), Math.floor(y / grid.cellH), z, ch, c, glow);
 
     const drawGround = () => {
       const horizon = Math.max(0, Math.floor((floor - 0.13 * scale) / grid.cellH));
-      const rows = Math.min(grid.rows, Math.floor(groundEnd / grid.cellH));
-      for (let row = horizon; row < rows; row++) for (let col = 0; col < grid.cols; col++) {
+      for (let row = horizon; row < grid.rows; row++) for (let col = 0; col < grid.cols; col++) {
         const near = (row - horizon) / Math.max(1, grid.rows - horizon), v = hash2(col, row);
-        if (v > 0.27 + 0.08 * near || behindText((col + 0.5) * grid.cellW, (row + 0.5) * grid.cellH)) continue;
+        if (v > 0.27 + 0.08 * near) continue;
         grid.put(col, row, -1e8, v < 0.2 + 0.08 * near ? '-' : '.', GROUND[Math.min(7, 2 + Math.round(near * 3))], 0);
       }
     };
@@ -281,7 +262,7 @@ export default {
         const size = hash2(i, 1), layer = size < 0.55 ? 0 : size < 0.86 ? 1 : 2, speed = [9, 16, 27][layer] * (0.75 + 0.5 * hash2(i, 2));
         const y = (hash2(i, 3) * (view.height + 20) + t * speed) % (view.height + 20) - 10;
         const x = hash2(i, 4) * view.width + Math.sin(t * (0.3 + 0.7 * hash2(i, 5)) + i) * (4 + 12 * hash2(i, 6));
-        if (!behindText(x, y)) cell(x, y, layer === 2 ? 1e5 : -1e7, '.+*'[layer], SNOW[[0, 2, 6][layer]]);
+        cell(x, y, layer === 2 ? 1e5 : -1e7, '.+*'[layer], SNOW[[0, 2, 6][layer]]);
       }
     };
 
@@ -328,11 +309,7 @@ export default {
         drawStar(t);
         grid.flush(out);
         // The greeting lights up letter by letter and then stays still.
-        const step = Math.min(0.085, 2.1 / Math.max(1, letters.length));
-        letters.forEach((l, i) => {
-          const on = clamp((t - GREETING - i * step) / 0.4);
-          if (on > 0) out.push(l.ch, l.x, l.y, size, on < 1 ? SNOW[7] : WARM[7], on, 1 + 1.5 * (1 - on));
-        });
+        drawGreeting(out, greeting, t, { start: GREETING, span: 2.1, fly: 0.4, color: WARM[7] });
       },
     };
   },

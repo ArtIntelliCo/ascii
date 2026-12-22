@@ -63,7 +63,7 @@ export default {
     const resize = (next) => {
       v = next;
       grid = new Grid(v, params.look ?? 'original');
-      greeting = placeGreeting(String(params.text ?? ''), v);
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.3);
     };
     resize(viewport);
 
@@ -106,7 +106,7 @@ export default {
         }
         for (let i = 0; i < 90; i++) {
           const x = hash2(i, 60) * v.width, y = hash2(i, 61) * v.height;
-          if (!greeting.hides(x, y)) plot(grid, x, y, -50, '.', lit([0.7, 0.78, 1], 0.2 + 0.2 * Math.sin(t + i)));
+          plot(grid, x, y, -50, '.', lit([0.7, 0.78, 1], 0.2 + 0.2 * Math.sin(t + i)));
         }
         grid.flush(out);
         drawGreeting(out, greeting, t, { start: 6.6, fly: 1.4, color: [0.93, 0.97, 1], from: (i, n) => ({ x: greeting.letters[i].x + (hash2(i, n) - 0.5) * 80, y: greeting.letters[i].y - h * (0.4 + 0.4 * hash2(n, i)) }) });

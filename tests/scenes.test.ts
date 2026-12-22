@@ -108,3 +108,17 @@ test('параметры сцен разбираются и печатаются
   expect(parseCall('cake({ candles: 0 })', specs).ok).toBe(false);
   expect(parseCall('tree({ color: "red" })', specs).ok).toBe(false);
 });
+
+describe.each(['tree', 'santa', 'flower', 'heart', 'cake', 'globe', 'space'])('%s: надпись на картинке', (name) => {
+  test.each([[1440, 900], [1000, 770], [844, 340], [390, 700]])('%i×%i', (width, height) => {
+    const b = at(name, scenes[name]!.intro, { text: 'ЖЖЖЖ ЖЖЖ' }, { width, height, cell: 8 });
+    const seen = letters(b, 'Ж');
+    const left = Math.min(...seen.map((l) => l.x)), right = Math.max(...seen.map((l) => l.x));
+    const top = Math.min(...seen.map((l) => l.y)), bottom = Math.max(...seen.map((l) => l.y));
+    expect(Math.abs((left + right) / 2 - width / 2)).toBeLessThan(width * 0.03);
+    // Под буквами есть картинка, и она притемнена.
+    const under = charsOf(b).flatMap((_, i) => (b.size[i]! < seen[0]!.size * 0.9 && b.x[i]! > left && b.x[i]! < right && b.y[i]! > top - 8 && b.y[i]! < bottom + 8 ? [b.alpha[i]!] : []));
+    expect(under.length).toBeGreaterThan(8);
+    expect(Math.max(...under)).toBeLessThan(0.4);
+  });
+});

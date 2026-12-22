@@ -65,7 +65,7 @@ export default {
     const resize = (next) => {
       v = next;
       grid = new Grid(v, params.look ?? 'original');
-      greeting = placeGreeting(String(params.text ?? ''), v);
+      greeting = placeGreeting(String(params.text ?? ''), v, 0.16);
     };
     resize(viewport);
 
@@ -74,7 +74,7 @@ export default {
       for (let i = 0; i < 150; i++) {
         const a = -Math.PI / 2 + (hash2(i, 1) - 0.5) * 2.6, d = reach * (0.4 + hash2(i, 2)) * (1 - Math.exp(-since * 2.4));
         const x = x0 + Math.cos(a) * d + Math.sin(since * 3 + i) * 6, y = y0 + Math.sin(a) * d + 46 * since * since;
-        if (!greeting.hides(x, y)) plot(grid, x, y, 50, '*+~"o'[(i + Math.floor(since * 8)) % 5], lit(PARTY[i % 6], 1 - since / 6), 0.25 * (1 - since / 5));
+        plot(grid, x, y, 50, '*+~"o'[(i + Math.floor(since * 8)) % 5], lit(PARTY[i % 6], 1 - since / 6), 0.25 * (1 - since / 5));
       }
     };
 
