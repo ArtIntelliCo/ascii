@@ -1,5 +1,5 @@
 import type { Value } from '../card/call';
-import { Batch } from './batch';
+import { Batch, Words } from './batch';
 import type { Renderer } from './renderer';
 import type { Scene, SceneDef, Viewport } from './types';
 
@@ -35,7 +35,7 @@ export class Player {
   load(def: SceneDef, params: Record<string, Value>, opt: { keepTime?: boolean } = {}): void {
     this.def = def;
     this.scene = def.create(params, this.viewport());
-    if (!opt.keepTime) { this.time = 0; this.ended = false; }
+    if (!opt.keepTime) { this.time = 0; this.ended = false; this.batch.words = new Words(); } else this.batch.words!.edited = true;
     if (this.o.reducedMotion && !this.playing) this.time = def.poster;
     this.redraw();
     this.schedule();
@@ -43,13 +43,13 @@ export class Player {
 
   play(): void {
     // Неподвижный кадр «меньше движения» запускаем с начала, обычную паузу — с того же места.
-    if (this.o.reducedMotion && !this.playing && this.def && this.time === this.def.poster) this.time = 0;
+    if (this.o.reducedMotion && !this.playing && this.def && this.time === this.def.poster) { this.time = 0; this.batch.words = new Words(); }
     this.playing = true;
     this.last = -1;
     this.schedule();
   }
   pause(): void { this.playing = false; }
-  restart(): void { this.time = 0; this.ended = false; this.play(); }
+  restart(): void { this.time = 0; this.batch.words = new Words(); this.ended = false; this.play(); }
 
   skipIntro(): void {
     if (!this.def || this.time >= this.def.intro) return;
@@ -83,15 +83,19 @@ export class Player {
     this.due = Math.max(this.due + FRAME, ms);
     const gap = ms - this.last;
     this.last = ms;
-    this.time += Math.min(0.1, gap / 1000);
+    const dt = Math.min(0.1, gap / 1000);
+    this.time += dt;
     this.watchSpeed(gap);
-    this.redraw();
+    this.redraw(dt);
   }
 
   /** Рисует текущий момент ещё раз, например после потери WebGL-контекста. */
-  redraw(): void {
+  redraw(dt = 0): void {
     if (!this.scene || !this.def || !this.view.width) return;
     this.batch.clear();
+    const words = (this.batch.words ??= new Words());
+    words.dt = dt; words.now += dt;
+    words.still = !this.playing;
     this.scene.draw(this.time, this.batch);
     this.renderer.draw(this.batch);
     if (!this.ended && this.time >= this.def.intro) { this.ended = true; this.o.onIntroEnd?.(); }
@@ -108,6 +112,7 @@ export class Player {
   private applySize(): void {
     this.renderer.resize(this.viewport(), Math.min(2, globalThis.devicePixelRatio || 1));
     this.scene?.resize(this.viewport());
+    if (this.batch.words) this.batch.words.list = this.batch.words.list.map((l) => ({ ...l, size: 0 })); // встать на новое место сразу
     this.redraw();
   }
 

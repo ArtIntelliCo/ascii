@@ -72,7 +72,6 @@ function start(): void {
     await fontReady(words + '@#░●');
     if (turn !== shows) return; // пока ждали, текст снова изменился
     player.load(def, { ...call.params, text: words }, { keepTime: !first });
-    if (!first) player.skipIntro();
     syncPlayButtons();
   };
 

@@ -3,6 +3,22 @@ import type { RGB } from './types';
 /** Мягкий цвет под знаками: маленькая картинка, пиксель на ячейку сетки, RGBA с умноженной прозрачностью. */
 export interface Backdrop { cols: number; rows: number; cellW: number; cellH: number; data: Uint8Array }
 
+/** Буква поздравления на экране: где она сейчас и когда появилась. */
+export interface Letter { ch: string; x: number; y: number; size: number; born: number }
+/** Поздравление, которое меняют на ходу. Живёт в проигрывателе, рисует его drawGreeting. */
+export class Words {
+  /** Свои часы: не зависят от времени сцены. */
+  now = 0;
+  dt = 0;
+  /** Текст правили: дальше он проявляется по этим часам, а не по вступлению сцены. */
+  edited = false;
+  /** Без движения: сразу готовый вид. */
+  still = false;
+  list: Letter[] = [];
+  gone: (Letter & { left: number })[] = [];
+  box = { cx: 0, cy: 0, width: 0, height: 0, size: 1, dark: 0 };
+}
+
 /** Список знаков одного кадра. x, y — центр знака в CSS-пикселях, size — кегль. */
 export class Batch {
   count = 0;
@@ -23,6 +39,7 @@ export class Batch {
   glyph = new Uint16Array(1024);
   readonly chars: string[] = [];
   backdrop: Backdrop | null = null;
+  words: Words | null = null;
   private ids = new Map<string, number>();
 
   clear(): void { this.count = 0; this.backdrop = null; }

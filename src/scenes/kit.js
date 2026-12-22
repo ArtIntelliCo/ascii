@@ -42,10 +42,9 @@ export function placeGreeting(text, v, where = 0) {
   };
 }
 
-/** Letters appear one by one from `start`, optionally flying in from `from(i)`, then stay still. */
-export function drawGreeting(out, greeting, t, { start, span = 1.6, fly = 0.7, color: c = [1, 0.96, 0.82], from }) {
-  const { letters, size, cx, cy, width, height } = greeting, dark = letters.length ? smooth(start, start + span * 0.6 + 0.3, t) : 0;
-  // The picture goes dim behind the words, softly towards the edges, so that they are easy to read.
+/** The picture goes dim behind the words, softly towards the edges, so that they are easy to read. */
+function dimBehind(out, { cx, cy, width, height, size, dark }) {
+  if (dark <= 0.002) return;
   const dim = (x, y) => {
     const ax = Math.max(0, Math.abs(x - cx) - width / 2 - size * 0.2), ay = Math.max(0, Math.abs(y - cy) - height / 2);
     if (ax > size * 1.6 || ay > size * 1.6) return 1;
@@ -53,20 +52,61 @@ export function drawGreeting(out, greeting, t, { start, span = 1.6, fly = 0.7, c
     return away > 1.6 ? 1 : 1 - 0.76 * dark * (1 - smooth(0.1, 1.6, away));
   };
   const under = out.backdrop;
-  if (dark > 0 && under) for (let i = 0; i < under.cols * under.rows; i++) {
+  if (under) for (let i = 0; i < under.cols * under.rows; i++) {
     const keep = dim(((i % under.cols) + 0.5) * under.cellW, (Math.floor(i / under.cols) + 0.5) * under.cellH);
     if (keep < 1) for (let j = 0; j < 4; j++) under.data[i * 4 + j] *= keep;
   }
-  if (dark > 0) for (let i = 0; i < out.count; i++) {
+  for (let i = 0; i < out.count; i++) {
     const keep = dim(out.x[i], out.y[i]);
     if (keep === 1) continue;
     out.alpha[i] *= keep; out.glow[i] *= keep * keep;
   }
+}
+
+/** Letters appear one by one from `start`, optionally flying in from `from(i)`, then stay still. */
+export function drawGreeting(out, greeting, t, { start, span = 1.6, fly = 0.7, color: c = [1, 0.96, 0.82], from }) {
+  const { letters, size, cx, cy, width, height } = greeting, words = out.words;
+  if (words?.edited) return drawEdited(out, greeting, words, c);
+  const box = { cx, cy, width, height, size, dark: letters.length ? smooth(start, start + span * 0.6 + 0.3, t) : 0 }, seen = [];
+  dimBehind(out, box);
   letters.forEach((l, i) => {
     const k = smooth(0, fly, t - start - (i / letters.length) * span);
     if (k <= 0) return;
-    const o = from ? from(i, letters.length) : l;
-    out.push(l.ch, mix(o.x, l.x, k), mix(o.y, l.y, k), size * (from ? mix(0.4, 1, k) : 1), k < 1 ? [1, 1, 1] : c, clamp(k * 2), 1 + (1 - k));
+    const o = from ? from(i, letters.length) : l, x = mix(o.x, l.x, k), y = mix(o.y, l.y, k), s = size * (from ? mix(0.4, 1, k) : 1);
+    out.push(l.ch, x, y, s, k < 1 ? blend([1, 1, 1], c, smooth(0.5, 1, k)) : c, clamp(k * 1.6), 1 + (1 - k));
+    seen.push({ ch: l.ch, x, y, size: s, born: -99 });
+  });
+  if (words) { words.list = seen; words.box = box; }
+}
+
+/** The words are being changed right now: new letters fade in, deleted ones fade out, the rest glide to their new places. */
+function drawEdited(out, { letters, size, cx, cy, width, height }, words, c) {
+  const { now, dt, still, box } = words, old = words.list, glide = still ? 1 : 1 - Math.exp(-dt * 11);
+  if (old.length !== letters.length || old.some((l, i) => l.ch !== letters[i].ch)) {
+    const least = Math.min(old.length, letters.length);
+    let head = 0, tail = 0;
+    while (head < least && old[head].ch === letters[head].ch) head++;
+    while (tail < least - head && old[old.length - 1 - tail].ch === letters[letters.length - 1 - tail].ch) tail++;
+    const fresh = letters.length - head - tail, pause = Math.min(0.06, 0.8 / Math.max(1, fresh));
+    if (!still) for (const l of old.slice(head, old.length - tail)) if (l.born < now) words.gone.push({ ...l, left: now });
+    words.list = letters.map((l, i) => i < head ? old[i] : i >= letters.length - tail ? old[old.length - letters.length + i]
+      : { ch: l.ch, x: l.x, y: l.y, size, born: now + (i - head) * pause });
+  }
+  if (letters.length) { // the shade glides too; the first words get it at once in the right place
+    const k = box.dark < 0.02 ? 1 : glide;
+    Object.assign(box, { cx: mix(box.cx, cx, k), cy: mix(box.cy, cy, k), width: mix(box.width, width, k), height: mix(box.height, height, k), size: mix(box.size, size, k) });
+  }
+  box.dark = mix(box.dark, letters.length ? 1 : 0, still ? 1 : 1 - Math.exp(-dt * 4.5));
+  dimBehind(out, box);
+
+  words.gone = still ? [] : words.gone.filter((l) => now - l.left < 0.5);
+  for (const l of words.gone) { const k = 1 - smooth(0, 0.5, now - l.left); out.push(l.ch, l.x, l.y, l.size, c, k, k); }
+  words.list.forEach((l, i) => {
+    const to = letters[i], g = l.size ? glide : 1;
+    l.x = mix(l.x, to.x, g); l.y = mix(l.y, to.y, g); l.size = mix(l.size, size, g);
+    const k = still ? 1 : smooth(0, 0.7, now - l.born);
+    if (still) l.born = -99;
+    if (k > 0) out.push(l.ch, l.x, l.y + size * 0.3 * (1 - k), l.size, k < 1 ? blend([1, 1, 1], c, k) : c, k, k);
   });
 }
 
