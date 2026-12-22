@@ -57,13 +57,14 @@ const page = { scene, alt: d.sceneAlt[key], errors: d.errors, badLink: d.badLink
       </div>
       {scene === 'cake' && <p class="tip">{d.tapHint}</p>}
       <div class="actions">
+        <button id="settings" class="edit"><span aria-hidden="true">⚙&#xFE0E; </span>{d.settings}</button>
         <button id="share" class="main edit">{d.share}</button>
+        <button id="pause" class="edit icon" aria-label={d.pause} title={d.pause}>❚❚</button>
+        <button id="again" class="edit icon" aria-label={d.again} title={d.again}>↻</button>
         <a id="makeYours" class="main" href={localePath(locale, path)}>{d.makeYours}</a>
         <a id="all" href={localePath(locale, '/')}>{d.all}</a>
         <button id="codeBtn" aria-expanded="false" aria-controls="code">{'{ }'} {d.code}</button>
         <a id="next" class="edit" href={localePath(locale, `/s/${next}/`)}>{d.next}</a>
-        <button id="pause" class="edit icon" aria-label={d.pause} title={d.pause}>❚❚</button>
-        <button id="again" class="edit icon" aria-label={d.again} title={d.again}>↻</button>
       </div>
       <nav id="cards" class="edit" aria-label={d.all}>
         {all.map((n) => (

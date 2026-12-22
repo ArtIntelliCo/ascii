@@ -33,7 +33,13 @@ function start(): void {
   document.body.classList.add(isCard ? 'card' : 'editor');
   const reveal = () => document.body.classList.add('revealed');
   if (!isCard) reveal();
-  if (opened && !isCard) $('status').textContent = page.badLink;
+  let hush: ReturnType<typeof setTimeout>;
+  const say = (words: string) => {
+    $('status').textContent = words;
+    clearTimeout(hush);
+    hush = setTimeout(() => { $('status').textContent = ''; }, 7000);
+  };
+  if (opened && !isCard) say(page.badLink);
 
   // ---------- сцена
   const renderer = Renderer.create(canvas, () => player?.redraw());
@@ -167,6 +173,12 @@ function start(): void {
   $('pause').addEventListener('click', () => { if (player?.paused) player.play(); else player?.pause(); syncPlayButtons(); });
   $('again').addEventListener('click', () => { player?.restart(); syncPlayButtons(); });
 
+  // Телефон: «Настроить» прокручивает к полям, повторное нажатие возвращает к картинке.
+  $('settings').addEventListener('click', () => {
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    scrollTo({ top: scrollY > 40 ? 0 : innerHeight / 2, behavior });
+  });
+
   $('share').addEventListener('click', async () => {
     // Адрес без языка: страница сама откроется на языке получателя.
     const url = `${location.origin}/s/${call.scene}/${encodeCard(call)}`;
@@ -176,9 +188,9 @@ function start(): void {
     link.value = url;
     try {
       await navigator.clipboard.writeText(url);
-      $('status').textContent = page.copied;
+      say(page.copied);
     } catch {
-      $('status').textContent = page.copyLink;
+      say(page.copyLink);
       link.hidden = false;
       link.focus();
       link.select();

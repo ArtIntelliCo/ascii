@@ -4,6 +4,7 @@
   "textLabel": "Votre message (facultatif)",
   "emojiRemoved": "Émojis retirés : l'image n'est faite que de lettres et de signes.",
   "badLink": "Le lien est endommagé, voici donc la carte sans son texte.",
+  "settings": "Modifier",
   "share": "Partager",
   "copied": "Lien copié",
   "copyLink": "Copiez le lien :",

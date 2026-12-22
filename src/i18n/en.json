@@ -4,6 +4,7 @@
   "textLabel": "Your greeting (optional)",
   "emojiRemoved": "Emoji removed: the picture is made of letters and signs only.",
   "badLink": "The link is damaged, so here is the card without its text.",
+  "settings": "Customize",
   "share": "Share",
   "copied": "Link copied",
   "copyLink": "Copy the link:",

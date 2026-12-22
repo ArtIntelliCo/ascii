@@ -105,6 +105,23 @@ pre { max-height: 60dvh; overflow: auto; padding: 12px; font: 13px/1.5 var(--mon
   .editor #controls { padding-top: 54px; }
   .editor .actions { order: -1; }
 }
+#settings { display: none; }
+/* Телефон: картинка на 90 % экрана, под ней строка кнопок, остальное — прокруткой */
+@media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 561px) {
+  html { height: auto; }
+  body:not(.gallery) { --bar: max(10vh, 60px); --bar: max(10svh, 60px); --screen: 100vh; --screen: 100svh; display: block; position: relative; height: auto; min-height: 100%; overflow: visible; }
+  body:not(.gallery) header { position: absolute; inset: 0 0 auto; padding-bottom: 18px; background: linear-gradient(#04060bcc, transparent); pointer-events: none; }
+  header > * { pointer-events: auto; }
+  #lang summary { background: #04060b99; }
+  main { display: block; }
+  /* При длинной прокрутке низ картинки с надписью остаётся на виду */
+  #stage { position: sticky; top: calc(var(--screen) * -.5); height: calc(var(--screen) - var(--bar)); }
+  #controls, .with-code #controls { position: relative; display: flex; flex-direction: column; max-height: none; overflow: visible; background: var(--bg); }
+  .actions { order: -1; margin-bottom: 10px; }
+  .editor #settings { display: block; flex: 1 0 auto; }
+  #status:not(:empty) { position: fixed; z-index: 3; left: 14px; right: 14px; bottom: calc(var(--bar) + 8px); padding: 9px 12px; background: #0a0e18; border: 1px solid var(--gold); }
+}
+@media (max-width: 340px) { .actions button, .actions a { padding: 0 5px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* Галерея */
