@@ -41,7 +41,12 @@
     "globe": "Calor e aconchego!",
     "balloons": "Parabéns!",
     "space": "És o meu universo",
-    "rain": "Penso em ti"
+    "rain": "Penso em ti",
+    "cat": "Miau! É para ti",
+    "sakura": "Feliz primavera!",
+    "seasons": "Que cada dia te traga alegria!",
+    "whale": "Vai correr tudo bem",
+    "train": "Boa viagem!"
   },
   "sceneAlt": {
     "tree": "Uma árvore de Natal em ASCII a rodar, com fitas douradas, bolas, luzes a piscar, uma estrela no topo e presentes por baixo",
@@ -54,7 +59,12 @@
     "globe": "Um globo de neve: lá dentro, um casal dança sob um candeeiro enquanto neva",
     "balloons": "Balões coloridos a subir no céu do amanhecer",
     "space": "Um voo entre as estrelas até um planeta com um anel de palavras",
-    "rain": "Gotas numa janela à noite, com as luzes desfocadas da cidade atrás"
+    "rain": "Gotas numa janela à noite, com as luzes desfocadas da cidade atrás",
+    "cat": "Um gato ruivo no parapeito segura um coração luminoso, lá fora brilha a lua",
+    "sakura": "Uma cerejeira em flor junto a um lago ao pôr do sol, um comboio passa na outra margem",
+    "seasons": "A mesma árvore passa pela primavera, pelo verão, pelo outono e pelo inverno",
+    "whale": "Uma baleia coberta de estrelas nada nas profundezas entre raios de luz",
+    "train": "Uma locomotiva a vapor puxa as carruagens pela noite de inverno sob uma nuvem de fumo"
   },
   "intro": "Imagens vivas feitas de letras e sinais. Veja-as apenas ou escreva uma mensagem e envie a ligação.",
   "all": "Todos os postais",
@@ -81,6 +91,11 @@
     "globe": "Globo de neve",
     "balloons": "Balões",
     "space": "Planeta",
-    "rain": "Chuva na janela"
+    "rain": "Chuva na janela",
+    "cat": "Gato com coração",
+    "sakura": "Cerejeira e comboio",
+    "seasons": "Quatro estações",
+    "whale": "Baleia de estrelas",
+    "train": "Comboio noturno"
   }
 }

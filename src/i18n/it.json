@@ -41,7 +41,12 @@
     "globe": "Calore e serenità!",
     "balloons": "Congratulazioni!",
     "space": "Sei il mio universo",
-    "rain": "Ti penso"
+    "rain": "Ti penso",
+    "cat": "Miao! È per te",
+    "sakura": "Buona primavera!",
+    "seasons": "Che ogni giorno ti porti gioia!",
+    "whale": "Andrà tutto bene",
+    "train": "Buon viaggio!"
   },
   "sceneAlt": {
     "tree": "Un albero di Natale in ASCII che ruota, con festoni, palline, luci scintillanti, una stella in cima e regali sotto",
@@ -54,7 +59,12 @@
     "globe": "Una palla di neve: dentro, una coppia balla sotto un lampione mentre nevica",
     "balloons": "Palloncini colorati che salgono nel cielo dell’alba",
     "space": "Un volo tra le stelle verso un pianeta con un anello di parole",
-    "rain": "Gocce su una finestra di notte, con le luci sfocate della città dietro"
+    "rain": "Gocce su una finestra di notte, con le luci sfocate della città dietro",
+    "cat": "Un gatto rosso sul davanzale tiene un cuore luminoso, fuori splende la luna",
+    "sakura": "Un ciliegio in fiore vicino a un lago al tramonto, un treno passa sull’altra riva",
+    "seasons": "Lo stesso albero attraversa primavera, estate, autunno e inverno",
+    "whale": "Una balena coperta di stelle nuota negli abissi tra raggi di luce",
+    "train": "Una locomotiva a vapore traina i vagoni nella notte d’inverno sotto una nuvola di fumo"
   },
   "intro": "Immagini vive fatte di lettere e segni. Le guardi e basta, oppure scriva un augurio e invii il link.",
   "all": "Tutte le cartoline",
@@ -81,6 +91,11 @@
     "globe": "Palla di neve",
     "balloons": "Palloncini",
     "space": "Pianeta",
-    "rain": "Pioggia alla finestra"
+    "rain": "Pioggia alla finestra",
+    "cat": "Gatto con cuore",
+    "sakura": "Ciliegio e treno",
+    "seasons": "Quattro stagioni",
+    "whale": "Balena di stelle",
+    "train": "Treno di notte"
   }
 }

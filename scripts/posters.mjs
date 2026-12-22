@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
 
-const names = readdirSync('src/scenes').filter((f) => f.endsWith('.js') && f !== 'kit.js').map((f) => f.slice(0, -3));
+const names = readdirSync('src/scenes').filter((f) => f.endsWith('.js') && !['kit.js', 'clay.js'].includes(f)).map((f) => f.slice(0, -3));
 const server = await createServer({ configFile: false, logLevel: 'error', server: { port: 4398 } });
 await server.listen();
 const browser = await chromium.launch();

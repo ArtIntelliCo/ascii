@@ -5,7 +5,7 @@ import { locales, t as dict } from '../src/i18n';
 import { scenes, specs, sceneSource } from '../src/scenes';
 import { charsOf } from './helpers';
 
-const names = ['tree', 'santa', 'flower', 'aurora', 'fireworks', 'heart', 'cake', 'globe', 'balloons', 'space', 'rain'];
+const names = ['tree', 'santa', 'flower', 'aurora', 'fireworks', 'heart', 'cake', 'globe', 'balloons', 'space', 'rain', 'cat', 'sakura', 'seasons', 'whale', 'train'];
 const phone: Viewport = { width: 390, height: 700, cell: 7 };
 const make = (name: string, params: Record<string, string | number>, v = phone) => scenes[name]!.create(params, v);
 const at = (name: string, t: number, params: Record<string, string | number> = { text: 'Катя, ура!' }, v = phone) => {

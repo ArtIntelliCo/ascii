@@ -41,7 +41,12 @@
     "globe": "¡Calor de hogar para ti!",
     "balloons": "¡Enhorabuena!",
     "space": "Eres mi universo",
-    "rain": "Pienso en ti"
+    "rain": "Pienso en ti",
+    "cat": "¡Miau! Es para ti",
+    "sakura": "¡Feliz primavera!",
+    "seasons": "¡Que cada día te traiga alegría!",
+    "whale": "Todo irá bien",
+    "train": "¡Buen viaje!"
   },
   "sceneAlt": {
     "tree": "Un árbol de Navidad en ASCII que gira, con espumillón, bolas, luces parpadeantes, una estrella en la punta y regalos debajo",
@@ -54,7 +59,12 @@
     "globe": "Una bola de nieve: dentro, una pareja baila bajo una farola mientras nieva",
     "balloons": "Globos de colores que suben hacia el cielo del amanecer",
     "space": "Un vuelo entre las estrellas hasta un planeta con un anillo de palabras",
-    "rain": "Gotas en una ventana de noche, con las luces borrosas de la ciudad detrás"
+    "rain": "Gotas en una ventana de noche, con las luces borrosas de la ciudad detrás",
+    "cat": "Un gato pelirrojo en el alféizar sostiene un corazón luminoso, fuera brilla la luna",
+    "sakura": "Un cerezo en flor junto a un lago al atardecer, un tren pasa por la otra orilla",
+    "seasons": "Un mismo árbol pasa por la primavera, el verano, el otoño y el invierno",
+    "whale": "Una ballena cubierta de estrellas nada en las profundidades entre rayos de luz",
+    "train": "Una locomotora de vapor tira de sus vagones en la noche de invierno bajo una nube de humo"
   },
   "intro": "Imágenes vivas hechas de letras y signos. Mírelas sin más o escriba una felicitación y envíe el enlace.",
   "all": "Todas las tarjetas",
@@ -81,6 +91,11 @@
     "globe": "Bola de nieve",
     "balloons": "Globos",
     "space": "Planeta",
-    "rain": "Lluvia en la ventana"
+    "rain": "Lluvia en la ventana",
+    "cat": "Gato con corazón",
+    "sakura": "Cerezo y tren",
+    "seasons": "Cuatro estaciones",
+    "whale": "Ballena de estrellas",
+    "train": "Tren nocturno"
   }
 }

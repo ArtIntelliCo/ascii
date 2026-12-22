@@ -47,7 +47,7 @@ export class Grid {
 
   clear(): void { this.z.fill(-Infinity); }
 
-  put(col: number, row: number, z: number, ch: string, c: RGB, glow: number): void {
+  put(col: number, row: number, z: number, ch: string, c: RGB, glow = 0): void {
     if (col < 0 || row < 0 || col >= this.cols || row >= this.rows) return;
     const i = row * this.cols + col;
     if (z < this.z[i]!) return;

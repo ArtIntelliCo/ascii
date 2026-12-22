@@ -41,7 +41,12 @@
     "globe": "Hab es warm und gemütlich!",
     "balloons": "Herzlichen Glückwunsch!",
     "space": "Du bist mein Universum",
-    "rain": "Ich denke an dich"
+    "rain": "Ich denke an dich",
+    "cat": "Miau! Für dich",
+    "sakura": "Schönen Frühling!",
+    "seasons": "Möge dir jeder Tag Freude bringen!",
+    "whale": "Alles wird gut",
+    "train": "Gute Reise!"
   },
   "sceneAlt": {
     "tree": "Ein sich drehender ASCII-Weihnachtsbaum mit Lametta, Kugeln, funkelnden Lichtern, einem Stern an der Spitze und Geschenken darunter",
@@ -54,7 +59,12 @@
     "globe": "Eine Schneekugel: Darin tanzt ein Paar im Schnee unter einer Laterne",
     "balloons": "Bunte Luftballons steigen in den Morgenhimmel",
     "space": "Ein Flug durch die Sterne zu einem Planeten mit einem Ring aus Worten",
-    "rain": "Regentropfen an einem nächtlichen Fenster, dahinter verschwommene Lichter der Stadt"
+    "rain": "Regentropfen an einem nächtlichen Fenster, dahinter verschwommene Lichter der Stadt",
+    "cat": "Eine rote Katze auf der Fensterbank hält ein leuchtendes Herz, draußen scheint der Mond",
+    "sakura": "Blühender Kirschbaum an einem See bei Sonnenuntergang, am fernen Ufer fährt ein Zug",
+    "seasons": "Ein Baum erlebt Frühling, Sommer, Herbst und Winter",
+    "whale": "Ein mit Sternen übersäter Wal schwimmt in der Tiefe zwischen Lichtstrahlen",
+    "train": "Eine Dampflok zieht ihre Wagen durch die Winternacht, darüber quillt Rauch"
   },
   "intro": "Lebendige Bilder aus Buchstaben und Zeichen. Einfach ansehen oder einen Gruß eintragen und den Link verschicken.",
   "all": "Alle Karten",
@@ -81,6 +91,11 @@
     "globe": "Schneekugel",
     "balloons": "Luftballons",
     "space": "Planet",
-    "rain": "Regen am Fenster"
+    "rain": "Regen am Fenster",
+    "cat": "Katze mit Herz",
+    "sakura": "Kirschblüte und Zug",
+    "seasons": "Vier Jahreszeiten",
+    "whale": "Sternenwal",
+    "train": "Nachtzug"
   }
 }

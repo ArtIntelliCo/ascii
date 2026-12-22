@@ -41,7 +41,12 @@
     "globe": "Stay warm and cosy!",
     "balloons": "Congratulations!",
     "space": "You are my universe",
-    "rain": "Thinking of you"
+    "rain": "Thinking of you",
+    "cat": "Purr! For you",
+    "sakura": "Happy spring!",
+    "seasons": "May every day bring you joy!",
+    "whale": "It will all be fine",
+    "train": "Have a good journey!"
   },
   "sceneAlt": {
     "tree": "A rotating ASCII Christmas tree with tinsel, baubles, twinkling lights, a star on top and presents underneath",
@@ -54,7 +59,12 @@
     "globe": "A snow globe: inside, a couple dances under a street lamp in the snow",
     "balloons": "Colourful balloons rising into a sunrise sky",
     "space": "A flight through the stars to a planet with a ring of words",
-    "rain": "Raindrops on a night window with blurred city lights behind it"
+    "rain": "Raindrops on a night window with blurred city lights behind it",
+    "cat": "A ginger cat on a windowsill holds a glowing heart, with the moon outside",
+    "sakura": "Cherry blossom by a lake at sunset, with a train running along the far shore",
+    "seasons": "One tree goes through spring, summer, autumn and winter",
+    "whale": "A whale covered in stars swims through the deep among rays of light",
+    "train": "A steam engine pulls its carriages through a winter night under billowing smoke"
   },
   "intro": "Living pictures made of letters and symbols. Just watch them, or add a greeting and send the link.",
   "all": "All cards",
@@ -81,6 +91,11 @@
     "globe": "Snow globe",
     "balloons": "Balloons",
     "space": "Planet",
-    "rain": "Rain on the window"
+    "rain": "Rain on the window",
+    "cat": "Cat with a heart",
+    "sakura": "Sakura and a train",
+    "seasons": "Four seasons",
+    "whale": "Star whale",
+    "train": "Night train"
   }
 }

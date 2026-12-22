@@ -41,7 +41,12 @@
     "globe": "Chaleur et douceur !",
     "balloons": "Félicitations !",
     "space": "Tu es mon univers",
-    "rain": "Je pense à toi"
+    "rain": "Je pense à toi",
+    "cat": "Miaou ! C’est pour toi",
+    "sakura": "Joyeux printemps !",
+    "seasons": "Que chaque jour t’apporte de la joie !",
+    "whale": "Tout ira bien",
+    "train": "Bon voyage !"
   },
   "sceneAlt": {
     "tree": "Un sapin de Noël en ASCII qui tourne, avec guirlande, boules, lumières scintillantes, une étoile au sommet et des cadeaux au pied",
@@ -54,7 +59,12 @@
     "globe": "Une boule à neige : un couple y danse sous un réverbère, il neige",
     "balloons": "Des ballons colorés s’élèvent dans le ciel de l’aube",
     "space": "Un vol parmi les étoiles vers une planète à l’anneau de mots",
-    "rain": "Des gouttes sur une fenêtre la nuit, les lumières floues de la ville derrière"
+    "rain": "Des gouttes sur une fenêtre la nuit, les lumières floues de la ville derrière",
+    "cat": "Un chat roux sur le rebord de la fenêtre tient un cœur lumineux, la lune brille dehors",
+    "sakura": "Un cerisier en fleurs près d’un lac au coucher du soleil, un train passe sur l’autre rive",
+    "seasons": "Un même arbre traverse le printemps, l’été, l’automne et l’hiver",
+    "whale": "Une baleine couverte d’étoiles nage dans les profondeurs parmi les rayons de lumière",
+    "train": "Une locomotive à vapeur tire ses wagons dans la nuit d’hiver sous un panache de fumée"
   },
   "intro": "Des images vivantes faites de lettres et de signes. Regardez-les, ou ajoutez un message et envoyez le lien.",
   "all": "Toutes les cartes",
@@ -81,6 +91,11 @@
     "globe": "Boule à neige",
     "balloons": "Ballons",
     "space": "Planète",
-    "rain": "Pluie à la fenêtre"
+    "rain": "Pluie à la fenêtre",
+    "cat": "Chat au cœur",
+    "sakura": "Cerisier et train",
+    "seasons": "Quatre saisons",
+    "whale": "Baleine étoilée",
+    "train": "Train de nuit"
   }
 }

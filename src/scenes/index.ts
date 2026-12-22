@@ -22,6 +22,16 @@ import space from './space.js';
 import spaceSource from './space.js?raw';
 import rain from './rain.js';
 import rainSource from './rain.js?raw';
+import cat from './cat.js';
+import catSource from './cat.js?raw';
+import sakura from './sakura.js';
+import sakuraSource from './sakura.js?raw';
+import seasons from './seasons.js';
+import seasonsSource from './seasons.js?raw';
+import whale from './whale.js';
+import whaleSource from './whale.js?raw';
+import train from './train.js';
+import trainSource from './train.js?raw';
 
 /** Порядок задаёт галерею и кнопку «ещё одну». */
 const all: [SceneDef, string][] = [
@@ -36,6 +46,11 @@ const all: [SceneDef, string][] = [
   [balloons as SceneDef, balloonsSource],
   [space as SceneDef, spaceSource],
   [rain as SceneDef, rainSource],
+  [cat as SceneDef, catSource],
+  [sakura as SceneDef, sakuraSource],
+  [seasons as SceneDef, seasonsSource],
+  [whale as SceneDef, whaleSource],
+  [train as SceneDef, trainSource],
 ];
 export const scenes: Record<string, SceneDef> = Object.fromEntries(all.map(([s]) => [s.name, s]));
 export const specs: Specs = Object.fromEntries(all.map(([s]) => [s.name, s.params]));

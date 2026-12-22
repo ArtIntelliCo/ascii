@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { encodeCard } from '../src/card/link';
 
-const names = ['tree', 'santa', 'flower', 'aurora', 'fireworks', 'heart', 'cake', 'globe', 'balloons', 'space', 'rain'];
+const names = ['tree', 'santa', 'flower', 'aurora', 'fireworks', 'heart', 'cake', 'globe', 'balloons', 'space', 'rain', 'cat', 'sakura', 'seasons', 'whale', 'train'];
 
 test('галерея: все сцены, оживает одна, каждая открывается', async ({ page }) => {
   await page.goto('/ru/');
@@ -58,7 +58,7 @@ test('«Ещё одну» меняет сцену и сохраняет текс
 });
 
 test('после последней сцены «Ещё одну» ведёт к первой', async ({ page }) => {
-  await page.goto('/ru/s/rain/');
+  await page.goto('/ru/s/train/');
   await page.click('#next');
   await expect(page).toHaveURL(/\/ru\/s\/tree\/$/);
 });
