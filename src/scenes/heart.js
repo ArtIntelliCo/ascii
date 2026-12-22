@@ -17,7 +17,7 @@ export default {
   poster: 7.65,
 
   create(params, viewport) {
-    const words = graphemes((String(params.text ?? '').replace(/\s+/g, ' ').trim() || 'love').concat(' ')).map((ch) => (ch === ' ' ? '·' : ch));
+    const words = graphemes((String(params.text ?? '').replace(/\s+/g, ' ').trim() || '♥').concat(' ')).map((ch) => (ch === ' ' ? '·' : ch));
     const c = COLORS[params.color ?? 'red'];
     let v, grid, greeting;
     const resize = (next) => {

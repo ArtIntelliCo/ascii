@@ -1,7 +1,7 @@
 {
   "title": "ASCII cards",
   "description": "Animated pictures made of letters and symbols: pick one, add your greeting and send the link. The picture is code that the browser draws.",
-  "textLabel": "Your greeting",
+  "textLabel": "Your greeting (optional)",
   "emojiRemoved": "Emoji removed: the picture is made of letters and signs only.",
   "badLink": "The link is damaged, so here is the card without its text.",
   "share": "Share",

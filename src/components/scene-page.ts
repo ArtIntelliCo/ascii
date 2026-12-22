@@ -8,7 +8,7 @@ import { scenes, specs } from '../scenes';
 import { fontReady, local, session, switchLocale } from './browser';
 
 interface PageData {
-  scene: string; greeting: string; alt: string; errors: Record<CallErrorCode, string>;
+  scene: string; alt: string; errors: Record<CallErrorCode, string>;
   badLink: string; copied: string; copyLink: string; pause: string; play: string;
 }
 const DRAFT = 'aic-draft', CODE_OPEN = 'aic-code';
@@ -41,7 +41,9 @@ function start(): void {
     reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
     onIntroEnd: reveal,
   });
-  const greeting = () => String(call.params.text ?? '').trim() || page.greeting;
+  // Что в поле, то и на картинке; пустое поле — картинка без надписи.
+  const greeting = () => String(call.params.text ?? '').trim();
+  const describe = () => canvas.setAttribute('aria-label', [page.alt, greeting()].filter(Boolean).join('. '));
   const syncPlayButtons = () => {
     if (!player) return;
     $('play').hidden = !player.paused;
@@ -53,7 +55,7 @@ function start(): void {
   let shows = 0;
   const show = async (first: boolean) => {
     const words = greeting();
-    canvas.setAttribute('aria-label', `${page.alt}. ${words}`);
+    describe();
     if (!player) { $('plain').textContent = words; return; }
     const turn = ++shows;
     await fontReady(words + '@#░●');
@@ -99,7 +101,7 @@ function start(): void {
     $('status').textContent = '';
     syncFields(from);
     clearTimeout(wait);
-    canvas.setAttribute('aria-label', `${page.alt}. ${greeting()}`);
+    describe();
     wait = setTimeout(() => void show(false), 150);
   };
   let composing = false;
