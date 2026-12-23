@@ -17,9 +17,9 @@
   "play": "Lancer",
   "pause": "Pause",
   "again": "Recommencer",
-  "consentText": "Pouvons-nous utiliser les cookies de Google Analytics pour compter les visites ? Le texte de vos cartes n’est pas envoyé à Google.",
-  "consentYes": "Accepter",
-  "consentNo": "Refuser",
+  "consentText": "Nous aimerions utiliser des cookies pour savoir combien de personnes nous rendent visite. Ça vous va ? Le texte de vos cartes n’est pas collecté.",
+  "consentYes": "D’accord",
+  "consentNo": "Non, merci",
   "language": "Langue",
   "lookLabel": "Style",
   "looks": {
