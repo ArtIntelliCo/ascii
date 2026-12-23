@@ -98,7 +98,8 @@ test('смена языка не теряет набранный текст', as
   await page.fill('#text', 'Катя');
   await page.click('#lang summary');
   await page.click('#lang a[hreflang=en]');
-  await expect(page).toHaveURL(/\/en\/s\/tree\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveURL(/:\d+\/s\/tree\/$/);
   await expect(page.locator('#text')).toHaveValue('Катя');
 });
 
@@ -185,4 +186,35 @@ test('ничего не вылезает за экран', async ({ page }) => {
       expect(await y('#again')).toBe(await y('#share'));
     }
   }
+});
+
+test.describe('язык по умолчанию', () => {
+  test.describe('язык браузера нам незнаком', () => {
+    test.use({ locale: 'ja-JP', timezoneId: 'Asia/Tokyo' });
+    test('открывается английский, адрес не меняется', async ({ page }) => {
+      await page.goto(card('Катя'));
+      await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page).toHaveURL(/:\d+\/s\/tree\/#c=1\./);
+    });
+  });
+  test('зрителю из Украины — украинский, но выбранный английский запоминается', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/uk\/$/);
+    await page.click('#lang summary');
+    await page.click('#lang a[hreflang=en]');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.goto('/s/tree/');
+    await expect(page.locator('#scene')).toHaveAttribute('aria-label', /./);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+  test('прежняя ссылка /en/ переводит на адрес без языка, открытка и английский остаются', async ({ page }) => {
+    await page.goto('/en' + card('Катя'));
+    await expect(page).toHaveURL(/:\d+\/s\/tree\/#c=1\./);
+    await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.goto('/en/');
+    await expect(page).toHaveURL(/:\d+\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
 });

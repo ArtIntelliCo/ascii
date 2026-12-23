@@ -30,3 +30,13 @@ test('домен и запасной кадр на месте', () => {
   }
   expect(readFileSync('dist/robots.txt', 'utf8')).toContain('Allow: /');
 });
+
+test('без языка в адресе — английский; прежние адреса /en/ открываются и ведут поисковик на основной', () => {
+  for (const p of ['/', '/s/santa/']) {
+    expect(readFileSync(`dist${p}index.html`, 'utf8')).toContain('<html lang="en"');
+    expect(readFileSync(`dist/uk${p}index.html`, 'utf8')).toContain('<html lang="uk"');
+    const old = readFileSync(`dist/en${p}index.html`, 'utf8');
+    expect(old).toContain('<html lang="en"');
+    expect(old).toContain(`<link rel="canonical" href="https://ascii.artintellico.com${p}"`);
+  }
+});

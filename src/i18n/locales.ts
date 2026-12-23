@@ -1,7 +1,7 @@
-/** Языки и правила адресов — те же, что на artintellico.com. Порядок задаёт переключатель. */
+/** Языки те же, что на artintellico.com, но без префикса в адресе здесь английский. Порядок задаёт переключатель. */
 export const locales = ['en', 'de', 'fr', 'es', 'pt', 'it', 'uk', 'ru'] as const;
 export type Locale = (typeof locales)[number];
-export const DEFAULT_LOCALE: Locale = 'uk';
+export const DEFAULT_LOCALE: Locale = 'en';
 export const STORAGE_KEY = 'aic-lang';
 
 export const localeNative: Record<Locale, string> = {
@@ -23,6 +23,7 @@ export function pickLocale(i: { path: string; stored: string | null; timeZone: s
   const prefix = i.path.split('/')[1];
   if (isLocale(prefix)) return prefix;
   if (isLocale(i.stored)) return i.stored;
-  if (i.bot || UA_ZONES.includes(i.timeZone)) return DEFAULT_LOCALE;
-  return i.languages.map((l) => l.toLowerCase().split('-')[0]).find(isLocale) ?? 'en';
+  if (i.bot) return DEFAULT_LOCALE;
+  if (UA_ZONES.includes(i.timeZone)) return 'uk';
+  return i.languages.map((l) => l.toLowerCase().split('-')[0]).find(isLocale) ?? DEFAULT_LOCALE;
 }

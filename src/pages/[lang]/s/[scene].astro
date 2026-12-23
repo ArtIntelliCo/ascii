@@ -1,9 +1,10 @@
 ---
 import ScenePage from '../../../components/ScenePage.astro';
-import { DEFAULT_LOCALE, locales, type Locale } from '../../../i18n';
+import { locales, type Locale } from '../../../i18n';
 import { scenes } from '../../../scenes';
+// /en/… остаётся для уже отправленных ссылок: скрипт переводит оттуда на адрес без префикса, он же указан в canonical.
 export const getStaticPaths = () =>
-  locales.filter((l) => l !== DEFAULT_LOCALE).flatMap((lang) => Object.keys(scenes).map((scene) => ({ params: { lang, scene } })));
+  locales.flatMap((lang) => Object.keys(scenes).map((scene) => ({ params: { lang, scene } })));
 const { lang, scene } = Astro.params;
 ---
 

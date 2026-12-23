@@ -9,16 +9,18 @@ const store = (kind: 'localStorage' | 'sessionStorage') => ({
 });
 export const local = store('localStorage'), session = store('sessionStorage');
 
-/** Адрес без префикса открываем на языке зрителя. true — уходим на другую страницу. */
+/** Адрес без префикса открываем на языке зрителя, прежний /en/… — без префикса. true — уходим на другую страницу. */
 export function switchLocale(): boolean {
   const { pathname, search, hash } = location;
   const want = pickLocale({
     path: pathname, stored: local.get(STORAGE_KEY), languages: navigator.languages ?? [navigator.language],
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone ?? '', bot: /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent),
   });
-  if (isLocale(pathname.split('/')[1])) local.set(STORAGE_KEY, want);
-  if (want === document.documentElement.lang) return false;
-  location.replace(localePath(want, pathname) + search + hash);
+  const prefix = pathname.split('/')[1];
+  if (isLocale(prefix)) local.set(STORAGE_KEY, want);
+  const target = localePath(want, isLocale(prefix) ? pathname.slice(prefix.length + 1) || '/' : pathname);
+  if (target === pathname) return false;
+  location.replace(target + search + hash);
   return true;
 }
 

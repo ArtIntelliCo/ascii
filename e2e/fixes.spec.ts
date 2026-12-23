@@ -55,7 +55,7 @@ test('пока скрипт грузится, получатель не види
   await page.waitForSelector('#share', { state: 'attached' });
   await page.waitForTimeout(400);
   for (const id of ['#text', '#share', '#makeYours']) expect(await page.locator(id).isVisible()).toBe(false);
-  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/);
+  await expect(page.locator('#scene')).toHaveAttribute('aria-label', /Катя/, { timeout: 15_000 }); // переход на /uk/ грузит скрипты дважды
 });
 
 test.describe('телефон на боку', () => {
