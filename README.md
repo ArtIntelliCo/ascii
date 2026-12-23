@@ -27,4 +27,3 @@
 2. Добавить её в `src/scenes/index.ts`, а в словари — `names.<имя>`, `greeting.<имя>` и `sceneAlt.<имя>`.
 3. `npm run posters`.
 
-Устройство и планы — в `docs/superpowers/`.
