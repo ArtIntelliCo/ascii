@@ -17,6 +17,9 @@
   "play": "Abspielen",
   "pause": "Pause",
   "again": "Neu",
+  "consentText": "Dürfen wir mit Cookies von Google Analytics Besuche zählen? Der Text Ihrer Karten wird nicht an Google gesendet.",
+  "consentYes": "Erlauben",
+  "consentNo": "Ablehnen",
   "language": "Sprache",
   "lookLabel": "Stil",
   "looks": {

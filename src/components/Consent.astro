@@ -1,0 +1,13 @@
+---
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const d = t(Astro.props.locale);
+---
+
+<section id="consent" aria-label="Cookies" hidden>
+  <p>{d.consentText}</p>
+  <div>
+    <button id="consentYes">{d.consentYes}</button>
+    <button id="consentNo">{d.consentNo}</button>
+  </div>
+</section>

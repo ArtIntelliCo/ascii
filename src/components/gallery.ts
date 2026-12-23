@@ -4,6 +4,7 @@ import { Renderer } from '../engine/renderer';
 import { STORAGE_KEY } from '../i18n/locales';
 import { scenes, specs } from '../scenes';
 import { fontReady, local, switchLocale } from './browser';
+import { askConsent } from './consent';
 
 function start(): void {
   // Открытка, приклеенная к адресу главной, живёт на странице своей сцены.
@@ -13,6 +14,7 @@ function start(): void {
     return;
   }
   document.documentElement.classList.remove('booting');
+  askConsent();
   for (const a of document.querySelectorAll<HTMLAnchorElement>('#lang a')) a.addEventListener('click', () => local.set(STORAGE_KEY, a.hreflang));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

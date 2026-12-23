@@ -17,6 +17,9 @@
   "play": "Запустить",
   "pause": "Пауза",
   "again": "Заново",
+  "consentText": "Можно считать посещения с помощью cookie Google Analytics? Текст ваших открыток в Google не отправляется.",
+  "consentYes": "Разрешить",
+  "consentNo": "Отказаться",
   "language": "Язык",
   "lookLabel": "Вид",
   "looks": {

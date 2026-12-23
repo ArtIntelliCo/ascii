@@ -17,6 +17,9 @@
   "play": "Avvia",
   "pause": "Pausa",
   "again": "Di nuovo",
+  "consentText": "Possiamo usare i cookie di Google Analytics per contare le visite? Il testo delle tue cartoline non viene inviato a Google.",
+  "consentYes": "Consenti",
+  "consentNo": "Rifiuta",
   "language": "Lingua",
   "lookLabel": "Stile",
   "looks": {

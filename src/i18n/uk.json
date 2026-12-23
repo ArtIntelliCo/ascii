@@ -17,6 +17,9 @@
   "play": "Запустити",
   "pause": "Пауза",
   "again": "Спочатку",
+  "consentText": "Можна рахувати відвідування за допомогою cookie Google Analytics? Текст ваших листівок у Google не надсилається.",
+  "consentYes": "Дозволити",
+  "consentNo": "Відмовитися",
   "language": "Мова",
   "lookLabel": "Вигляд",
   "looks": {

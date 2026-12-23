@@ -2,6 +2,7 @@
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/site.css';
+import Consent from '../components/Consent.astro';
 import { DEFAULT_LOCALE, localePath, locales, ogLocale, type Locale } from '../i18n';
 
 interface Props { locale: Locale; path: string; ogImage: string; title: string; description: string; bodyClass?: string }
@@ -41,5 +42,5 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
-  <body class={bodyClass}><slot /></body>
+  <body class={bodyClass}><slot /><Consent locale={locale} /></body>
 </html>

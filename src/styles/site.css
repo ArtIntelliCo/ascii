@@ -129,6 +129,14 @@ pre { max-height: 60dvh; overflow: auto; padding: 12px; font: 13px/1.5 var(--mon
 @media (max-width: 340px) { .actions button, .actions a { padding: 0 5px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* Вопрос о cookie: сверху картинки, чтобы не закрыть надпись и кнопки; получателю — после вступления */
+#consent { position: fixed; z-index: 1; left: 14px; top: calc(env(safe-area-inset-top) + 64px); width: min(420px, 100% - 28px); padding: 12px; font-size: 13px; background: #0a0e18f2; border: 1px solid var(--line); }
+#consent div { display: flex; gap: 8px; margin-top: 10px; }
+#consent button { flex: 1; }
+.gallery #consent { top: auto; bottom: calc(env(safe-area-inset-bottom) + 14px); }
+.card:not(.revealed) #consent { visibility: hidden; }
+#cookies { display: block; margin: 12px auto 0; font-size: 13px; color: var(--dim); background: none; border: 0; text-decoration: underline; }
+
 /* Галерея */
 body.gallery { display: block; height: auto; min-height: 100dvh; overflow: visible; }
 .gallery main { display: block; max-width: 1240px; margin: 0 auto; padding: 18px 14px 48px; }

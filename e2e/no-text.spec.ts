@@ -8,6 +8,7 @@ const alone = uk.sceneAlt.sakura;
 
 test('пустое поле — картинка без надписи, стёртый текст исчезает', async ({ page }) => {
   await page.goto('/s/sakura/');
+  await expect(page.locator('body')).toHaveClass(/editor/); // скрипт готов принимать текст
   await expect(page.locator('#scene')).toHaveAttribute('aria-label', alone);
   await page.fill('#text', 'Катя');
   await expect(page.locator('#scene')).toHaveAttribute('aria-label', `${alone}. Катя`);

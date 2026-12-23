@@ -17,6 +17,9 @@
   "play": "Play",
   "pause": "Pause",
   "again": "Again",
+  "consentText": "May we use Google Analytics cookies to count visits? The text of your cards is not sent to Google.",
+  "consentYes": "Allow",
+  "consentNo": "Decline",
   "language": "Language",
   "lookLabel": "Look",
   "looks": {

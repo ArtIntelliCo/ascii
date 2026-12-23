@@ -17,6 +17,9 @@
   "play": "Reproduzir",
   "pause": "Pausa",
   "again": "De novo",
+  "consentText": "Podemos usar cookies do Google Analytics para contar as visitas? O texto dos seus cartões não é enviado à Google.",
+  "consentYes": "Permitir",
+  "consentNo": "Recusar",
   "language": "Idioma",
   "lookLabel": "Estilo",
   "looks": {

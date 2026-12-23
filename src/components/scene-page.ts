@@ -6,6 +6,7 @@ import { Renderer } from '../engine/renderer';
 import { localePath, STORAGE_KEY, type Locale } from '../i18n/locales';
 import { scenes, specs } from '../scenes';
 import { fontReady, local, session, switchLocale } from './browser';
+import { askConsent } from './consent';
 
 interface PageData {
   scene: string; greeting: string; alt: string; errors: Record<CallErrorCode, string>;
@@ -35,6 +36,7 @@ function start(): void {
   let written = String(call.params.text ?? '') || (isCard ? '' : session.get(WORDS) ?? '');
 
   document.documentElement.classList.remove('booting');
+  askConsent();
   document.body.classList.add(isCard ? 'card' : 'editor');
   const reveal = () => document.body.classList.add('revealed');
   if (!isCard) reveal();
